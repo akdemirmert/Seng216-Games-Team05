@@ -1,0 +1,12 @@
+{
+  "course": "SENG 216 - Introduction to Game Design and Development",
+  "instructor": "Sacip Toker",
+  "date": "27 October 2026",
+  "members": [
+    { "name": "Mert AKDEMİR", "id": "202428001" },
+    { "name": "Mehmet BELEN", "id": "202428008" },
+    { "name": "Cem ÇİFTÇİ", "id": "202428013" },
+    { "name": "Ahmet Buğra KARA", "id": "202228026" },
+    { "name": "Derviş Can TAM", "id": "202328051" }
+  ]
+}

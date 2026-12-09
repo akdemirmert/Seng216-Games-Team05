@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1814" height="1562" viewBox="0 0 1814 1562">
+<rect x="0" y="0" width="1814" height="1562" fill="#FFFFFF"/>
+<text x="40.0" y="52.0" font-family="Arial" font-size="36" font-weight="bold" text-anchor="start" fill="#1F3A5F">The arena</text>
+<text x="224.1" y="52.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">portrait, seen from above: your side at the bottom, the opponent's at the top</text>
+<rect x="76.0" y="86.0" width="648.0" height="540.0" rx="0" ry="0" fill="#F8E3E1" stroke="none" stroke-width="2"/>
+<rect x="76.0" y="698.0" width="648.0" height="540.0" rx="0" ry="0" fill="#E4EBF4" stroke="none" stroke-width="2"/>
+<rect x="76.0" y="280.4" width="324.0" height="345.6" rx="0" ry="0" fill="#E4EBF4" stroke="none" stroke-width="2"/>
+<rect x="148.0" y="402.8" width="108.0" height="223.2" rx="0" ry="0" fill="#CCD9EA" stroke="none" stroke-width="2"/>
+<rect x="148.0" y="698.0" width="108.0" height="223.2" rx="0" ry="0" fill="#CCD9EA" stroke="none" stroke-width="2"/>
+<rect x="544.0" y="402.8" width="108.0" height="223.2" rx="0" ry="0" fill="#EFCBC7" stroke="none" stroke-width="2"/>
+<rect x="544.0" y="698.0" width="108.0" height="223.2" rx="0" ry="0" fill="#CCD9EA" stroke="none" stroke-width="2"/>
+<rect x="76.0" y="626.0" width="648.0" height="72.0" rx="0" ry="0" fill="#DCEFEC" stroke="none" stroke-width="2"/>
+<line x1="76.0" y1="626.0" x2="724.0" y2="626.0" stroke="#1B7470" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="76.0" y1="698.0" x2="724.0" y2="698.0" stroke="#1B7470" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="400.0" y="673.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#1B7470">River</text>
+<rect x="148.0" y="609.8" width="108.0" height="104.4" rx="4" ry="4" fill="#FBEBD0" stroke="#8A5A00" stroke-width="2"/>
+<text x="202.0" y="672.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#8A5A00">bridge</text>
+<rect x="544.0" y="609.8" width="108.0" height="104.4" rx="4" ry="4" fill="#FBEBD0" stroke="#8A5A00" stroke-width="2"/>
+<text x="598.0" y="672.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#8A5A00">bridge</text>
+<line x1="76.0" y1="280.4" x2="90.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="99.0" y1="280.4" x2="113.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="122.0" y1="280.4" x2="136.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="145.0" y1="280.4" x2="159.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="168.0" y1="280.4" x2="182.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="191.0" y1="280.4" x2="205.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="214.0" y1="280.4" x2="228.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="237.0" y1="280.4" x2="251.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="260.0" y1="280.4" x2="274.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="283.0" y1="280.4" x2="297.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="306.0" y1="280.4" x2="320.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="329.0" y1="280.4" x2="343.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="352.0" y1="280.4" x2="366.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="375.0" y1="280.4" x2="389.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="398.0" y1="280.4" x2="400.0" y2="280.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="280.4" x2="400.0" y2="292.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="301.4" x2="400.0" y2="315.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="324.4" x2="400.0" y2="338.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="347.4" x2="400.0" y2="361.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="370.4" x2="400.0" y2="384.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="393.4" x2="400.0" y2="407.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="416.4" x2="400.0" y2="430.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="439.4" x2="400.0" y2="453.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="462.4" x2="400.0" y2="476.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="485.4" x2="400.0" y2="499.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="508.4" x2="400.0" y2="522.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="531.4" x2="400.0" y2="545.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="554.4" x2="400.0" y2="568.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="577.4" x2="400.0" y2="591.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="600.4" x2="400.0" y2="614.4" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<line x1="400.0" y1="623.4" x2="400.0" y2="626.0" stroke="#1F3A5F" stroke-width="3" stroke-linecap="butt"/>
+<rect x="76.0" y="86.0" width="648.0" height="1152.0" rx="0" ry="0" fill="none" stroke="#5E6A75" stroke-width="2.5"/>
+<text x="44.0" y="356.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#B3261E" transform="rotate(-90 44.0 356.0)">OPPONENT'S SIDE</text>
+<text x="44.0" y="968.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#1F3A5F" transform="rotate(-90 44.0 968.0)">YOUR SIDE</text>
+<rect x="328.0" y="122.0" width="144.0" height="144.0" rx="8" ry="8" fill="#B3261E" stroke="#B3261E" stroke-width="2"/>
+<polygon points="378.0,171.8 378.0,145.9 389.0,158.5 400.0,140.2 411.0,158.5 422.0,145.9 422.0,171.8" fill="#FBEBD0" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="400.0" y="208.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#FFFFFF">King</text>
+<text x="400.0" y="244.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Tower</text>
+<rect x="544.0" y="294.8" width="108.0" height="108.0" rx="8" ry="8" fill="#B3261E" stroke="#B3261E" stroke-width="2"/>
+<polygon points="578.0,363.2 578.0,339.6 588.0,351.1 598.0,334.4 608.0,351.1 618.0,339.6 618.0,363.2" fill="#FBEBD0" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="598.0" y="434.8" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#B3261E">Princess</text>
+<text x="598.0" y="470.8" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#B3261E">Tower</text>
+<rect x="148.0" y="294.8" width="108.0" height="108.0" rx="0" ry="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<line x1="148.0" y1="294.8" x2="160.0" y2="294.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="168.0" y1="294.8" x2="180.0" y2="294.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="188.0" y1="294.8" x2="200.0" y2="294.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="208.0" y1="294.8" x2="220.0" y2="294.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="228.0" y1="294.8" x2="240.0" y2="294.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="248.0" y1="294.8" x2="256.0" y2="294.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="256.0" y1="294.8" x2="256.0" y2="298.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="256.0" y1="306.8" x2="256.0" y2="318.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="256.0" y1="326.8" x2="256.0" y2="338.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="256.0" y1="346.8" x2="256.0" y2="358.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="256.0" y1="366.8" x2="256.0" y2="378.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="256.0" y1="386.8" x2="256.0" y2="398.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="252.0" y1="402.8" x2="240.0" y2="402.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="232.0" y1="402.8" x2="220.0" y2="402.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="212.0" y1="402.8" x2="200.0" y2="402.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="192.0" y1="402.8" x2="180.0" y2="402.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="172.0" y1="402.8" x2="160.0" y2="402.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="152.0" y1="402.8" x2="148.0" y2="402.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="148.0" y1="402.8" x2="148.0" y2="394.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="148.0" y1="386.8" x2="148.0" y2="374.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="148.0" y1="366.8" x2="148.0" y2="354.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="148.0" y1="346.8" x2="148.0" y2="334.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="148.0" y1="326.8" x2="148.0" y2="314.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="148.0" y1="306.8" x2="148.0" y2="294.8" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<text x="202.0" y="359.8" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#B3261E">fallen</text>
+<text x="238.0" y="485.6" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#1F3A5F">pocket</text>
+<text x="238.0" y="523.6" font-family="Arial" font-size="30" text-anchor="middle" fill="#1F3A5F">you may deploy</text>
+<text x="238.0" y="559.6" font-family="Arial" font-size="30" text-anchor="middle" fill="#1F3A5F">here now</text>
+<ellipse cx="493.6" cy="537.8" rx="79.2" ry="79.2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<path d="M 572.8 537.8 A 79.2 79.2 0 0 1 571.4 552.6" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 568.9 562.3 A 79.2 79.2 0 0 1 563.0 576.0" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 557.7 584.4 A 79.2 79.2 0 0 1 547.8 595.5" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 540.2 601.9 A 79.2 79.2 0 0 1 527.3 609.5" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 518.1 613.1 A 79.2 79.2 0 0 1 503.5 616.4" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 493.6 617.0 A 79.2 79.2 0 0 1 478.8 615.6" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 469.1 613.1 A 79.2 79.2 0 0 1 455.4 607.2" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 447.0 601.9 A 79.2 79.2 0 0 1 435.9 592.0" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 429.5 584.4 A 79.2 79.2 0 0 1 421.9 571.5" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 418.3 562.3 A 79.2 79.2 0 0 1 415.0 547.7" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 414.4 537.8 A 79.2 79.2 0 0 1 415.8 523.0" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 418.3 513.3 A 79.2 79.2 0 0 1 424.2 499.6" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 429.5 491.2 A 79.2 79.2 0 0 1 439.4 480.1" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 447.0 473.7 A 79.2 79.2 0 0 1 459.9 466.1" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 469.1 462.5 A 79.2 79.2 0 0 1 483.7 459.2" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 493.6 458.6 A 79.2 79.2 0 0 1 508.4 460.0" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 518.1 462.5 A 79.2 79.2 0 0 1 531.8 468.4" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 540.2 473.7 A 79.2 79.2 0 0 1 551.3 483.6" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 557.7 491.2 A 79.2 79.2 0 0 1 565.3 504.1" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 568.9 513.3 A 79.2 79.2 0 0 1 572.2 527.9" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<text x="493.6" y="529.8" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#1F3A5F">spell</text>
+<text x="493.6" y="565.8" font-family="Arial" font-size="30" text-anchor="middle" fill="#1F3A5F">anywhere</text>
+<rect x="328.0" y="1058.0" width="144.0" height="144.0" rx="8" ry="8" fill="#1F3A5F" stroke="#1F3A5F" stroke-width="2"/>
+<polygon points="378.0,1107.8 378.0,1081.9 389.0,1094.5 400.0,1076.2 411.0,1094.5 422.0,1081.9 422.0,1107.8" fill="#FBEBD0" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="400.0" y="1144.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#FFFFFF">King</text>
+<text x="400.0" y="1180.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Tower</text>
+<rect x="148.0" y="921.2" width="108.0" height="108.0" rx="8" ry="8" fill="#1F3A5F" stroke="#1F3A5F" stroke-width="2"/>
+<polygon points="182.0,989.6 182.0,966.0 192.0,977.5 202.0,960.8 212.0,977.5 222.0,966.0 222.0,989.6" fill="#FBEBD0" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="202.0" y="1061.2" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#1F3A5F">Princess</text>
+<text x="202.0" y="1097.2" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#1F3A5F">Tower</text>
+<rect x="544.0" y="921.2" width="108.0" height="108.0" rx="8" ry="8" fill="#1F3A5F" stroke="#1F3A5F" stroke-width="2"/>
+<polygon points="578.0,989.6 578.0,966.0 588.0,977.5 598.0,960.8 608.0,977.5 618.0,966.0 618.0,989.6" fill="#FBEBD0" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="598.0" y="1061.2" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#1F3A5F">Princess</text>
+<text x="598.0" y="1097.2" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#1F3A5F">Tower</text>
+<text x="400.0" y="759.2" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#1F3A5F">your deploy zone</text>
+<text x="400.0" y="797.2" font-family="Arial" font-size="30" text-anchor="middle" fill="#1F3A5F">troops and buildings</text>
+<text x="210.5" y="809.6" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#1F3A5F" transform="rotate(-90 210.5 809.6)">left lane</text>
+<text x="606.5" y="809.6" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#1F3A5F" transform="rotate(-90 606.5 809.6)">right lane</text>
+<rect x="76.0" y="1256.0" width="648.0" height="284.0" rx="12" ry="12" fill="#F1F3F5" stroke="#C9D1D9" stroke-width="2"/>
+<text x="130.0" y="1292.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#5E6A75">Next</text>
+<text x="196.0" y="1292.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="start" fill="#5E6A75">Hand: 4 cards</text>
+<rect x="88.0" y="1332.0" width="84.0" height="104.0" rx="10" ry="10" fill="#FFFFFF" stroke="#5E6A75" stroke-width="2"/>
+<ellipse cx="110.0" cy="1354.0" rx="17.0" ry="17.0" fill="#7A3E8F" stroke="none" stroke-width="2"/>
+<text x="110.0" y="1365.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2</text>
+<text x="130.0" y="1406.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#1E252B">Spell</text>
+<rect x="190.0" y="1308.0" width="123.0" height="128.0" rx="10" ry="10" fill="#FFFFFF" stroke="#5E6A75" stroke-width="2"/>
+<ellipse cx="212.0" cy="1330.0" rx="17.0" ry="17.0" fill="#7A3E8F" stroke="none" stroke-width="2"/>
+<text x="212.0" y="1341.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3</text>
+<text x="251.5" y="1406.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#1E252B">Troop</text>
+<rect x="323.0" y="1308.0" width="123.0" height="128.0" rx="10" ry="10" fill="#FFFFFF" stroke="#5E6A75" stroke-width="2"/>
+<ellipse cx="345.0" cy="1330.0" rx="17.0" ry="17.0" fill="#7A3E8F" stroke="none" stroke-width="2"/>
+<text x="345.0" y="1341.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#FFFFFF">4</text>
+<text x="384.5" y="1406.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#1E252B">Spell</text>
+<rect x="456.0" y="1308.0" width="123.0" height="128.0" rx="10" ry="10" fill="#FFFFFF" stroke="#5E6A75" stroke-width="2"/>
+<ellipse cx="478.0" cy="1330.0" rx="17.0" ry="17.0" fill="#7A3E8F" stroke="none" stroke-width="2"/>
+<text x="478.0" y="1341.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2</text>
+<text x="517.5" y="1406.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#1E252B">Troop</text>
+<rect x="589.0" y="1308.0" width="123.0" height="128.0" rx="10" ry="10" fill="#FFFFFF" stroke="#5E6A75" stroke-width="2"/>
+<ellipse cx="611.0" cy="1330.0" rx="17.0" ry="17.0" fill="#7A3E8F" stroke="none" stroke-width="2"/>
+<text x="611.0" y="1341.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#FFFFFF">5</text>
+<text x="650.5" y="1406.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#1E252B">Building</text>
+<ellipse cx="112.0" cy="1469.0" rx="24.0" ry="24.0" fill="#7A3E8F" stroke="none" stroke-width="2"/>
+<text x="112.0" y="1480.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#FFFFFF">7</text>
+<rect x="142.0" y="1454.0" width="50.7" height="30.0" rx="6" ry="6" fill="#7A3E8F" stroke="#7A3E8F" stroke-width="2"/>
+<rect x="199.7" y="1454.0" width="50.7" height="30.0" rx="6" ry="6" fill="#7A3E8F" stroke="#7A3E8F" stroke-width="2"/>
+<rect x="257.4" y="1454.0" width="50.7" height="30.0" rx="6" ry="6" fill="#7A3E8F" stroke="#7A3E8F" stroke-width="2"/>
+<rect x="315.1" y="1454.0" width="50.7" height="30.0" rx="6" ry="6" fill="#7A3E8F" stroke="#7A3E8F" stroke-width="2"/>
+<rect x="372.8" y="1454.0" width="50.7" height="30.0" rx="6" ry="6" fill="#7A3E8F" stroke="#7A3E8F" stroke-width="2"/>
+<rect x="430.5" y="1454.0" width="50.7" height="30.0" rx="6" ry="6" fill="#7A3E8F" stroke="#7A3E8F" stroke-width="2"/>
+<rect x="488.2" y="1454.0" width="50.7" height="30.0" rx="6" ry="6" fill="#7A3E8F" stroke="#7A3E8F" stroke-width="2"/>
+<rect x="545.9" y="1454.0" width="50.7" height="30.0" rx="6" ry="6" fill="#EFE3F4" stroke="#7A3E8F" stroke-width="2"/>
+<rect x="603.6" y="1454.0" width="50.7" height="30.0" rx="6" ry="6" fill="#EFE3F4" stroke="#7A3E8F" stroke-width="2"/>
+<rect x="661.3" y="1454.0" width="50.7" height="30.0" rx="6" ry="6" fill="#EFE3F4" stroke="#7A3E8F" stroke-width="2"/>
+<text x="427.0" y="1522.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#7A3E8F">Elixir bar (max 10)</text>
+<ellipse cx="517.5" cy="856.4" rx="26.0" ry="26.0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<path d="M 543.5 856.4 A 26 26 0 0 1 541.7 866.0" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 538.5 871.7 A 26 26 0 0 1 531.4 878.4" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 525.5 881.1 A 26 26 0 0 1 515.9 882.3" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 509.5 881.1 A 26 26 0 0 1 500.9 876.4" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 496.5 871.7 A 26 26 0 0 1 492.3 862.9" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 491.5 856.4 A 26 26 0 0 1 493.3 846.8" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 496.5 841.1 A 26 26 0 0 1 503.6 834.4" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 509.5 831.7 A 26 26 0 0 1 519.1 830.5" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 525.5 831.7 A 26 26 0 0 1 534.1 836.4" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M 538.5 841.1 A 26 26 0 0 1 542.7 849.9" fill="none" stroke="#1F3A5F" stroke-width="3"/>
+<ellipse cx="517.5" cy="856.4" rx="6.0" ry="6.0" fill="#1F3A5F" stroke="none" stroke-width="2"/>
+<path d="M 517.5 1300.0 L 517.5 902.9" fill="none" stroke="#1F3A5F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="517.5,886.4 526.8,905.1 508.2,905.1" fill="#1F3A5F" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="535.5" y="1155.2" font-family="Arial" font-size="30" font-weight="bold" text-anchor="start" fill="#1F3A5F">drag a card</text>
+<text x="535.5" y="1191.2" font-family="Arial" font-size="30" font-weight="bold" text-anchor="start" fill="#1F3A5F">to deploy it</text>
+<rect x="786.0" y="86.0" width="988.0" height="426.0" rx="12" ry="12" fill="#FFFFFF" stroke="#C9D1D9" stroke-width="2"/>
+<text x="810.0" y="132.0" font-family="Arial" font-size="36" font-weight="bold" text-anchor="start" fill="#1F3A5F">Where cards can be placed</text>
+<rect x="810.0" y="154.0" width="64.0" height="40.0" rx="0" ry="0" fill="#E4EBF4" stroke="#C9D1D9" stroke-width="1.5"/>
+<text x="894.0" y="185.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#1F3A5F">Your half: </text>
+<text x="1052.2" y="185.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">troops and buildings</text>
+<rect x="810.0" y="210.0" width="64.0" height="40.0" rx="0" ry="0" fill="#F8E3E1" stroke="#C9D1D9" stroke-width="1.5"/>
+<text x="894.0" y="241.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#B3261E">Opponent's half: </text>
+<text x="1155.9" y="241.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">no troops or buildings</text>
+<ellipse cx="842.0" cy="296.0" rx="22.0" ry="22.0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<path d="M 864.0 296.0 A 22 22 0 0 1 862.5 304.1" fill="none" stroke="#1F3A5F" stroke-width="2.5"/>
+<path d="M 859.8 308.9 A 22 22 0 0 1 853.8 314.6" fill="none" stroke="#1F3A5F" stroke-width="2.5"/>
+<path d="M 848.8 316.9 A 22 22 0 0 1 840.6 318.0" fill="none" stroke="#1F3A5F" stroke-width="2.5"/>
+<path d="M 835.2 316.9 A 22 22 0 0 1 828.0 313.0" fill="none" stroke="#1F3A5F" stroke-width="2.5"/>
+<path d="M 824.2 308.9 A 22 22 0 0 1 820.7 301.5" fill="none" stroke="#1F3A5F" stroke-width="2.5"/>
+<path d="M 820.0 296.0 A 22 22 0 0 1 821.5 287.9" fill="none" stroke="#1F3A5F" stroke-width="2.5"/>
+<path d="M 824.2 283.1 A 22 22 0 0 1 830.2 277.4" fill="none" stroke="#1F3A5F" stroke-width="2.5"/>
+<path d="M 835.2 275.1 A 22 22 0 0 1 843.4 274.0" fill="none" stroke="#1F3A5F" stroke-width="2.5"/>
+<path d="M 848.8 275.1 A 22 22 0 0 1 856.0 279.0" fill="none" stroke="#1F3A5F" stroke-width="2.5"/>
+<path d="M 859.8 283.1 A 22 22 0 0 1 863.3 290.5" fill="none" stroke="#1F3A5F" stroke-width="2.5"/>
+<text x="894.0" y="288.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#1F3A5F">Spells: </text>
+<text x="1007.8" y="288.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">most can go anywhere, as</text>
+<text x="894.0" y="328.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">can the Miner and the Goblin Drill</text>
+<rect x="810.0" y="368.0" width="64.0" height="40.0" rx="0" ry="0" fill="#E4EBF4" stroke="none" stroke-width="2"/>
+<line x1="810.0" y1="368.0" x2="820.0" y2="368.0" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="826.0" y1="368.0" x2="836.0" y2="368.0" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="842.0" y1="368.0" x2="852.0" y2="368.0" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="858.0" y1="368.0" x2="868.0" y2="368.0" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="874.0" y1="368.0" x2="874.0" y2="378.0" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="874.0" y1="384.0" x2="874.0" y2="394.0" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="874.0" y1="400.0" x2="874.0" y2="408.0" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="894.0" y="384.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#1F3A5F">Pocket: </text>
+<text x="1018.5" y="384.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">destroying a Princess Tower opens</text>
+<text x="894.0" y="424.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">extra placement space on that side</text>
+<text x="810.0" y="480.0" font-family="Arial" font-size="30" font-style="italic" text-anchor="start" fill="#5E6A75">Shown here: the opponent's left Princess Tower has fallen.</text>
+<rect x="786.0" y="548.0" width="988.0" height="410.0" rx="12" ry="12" fill="#FFFFFF" stroke="#C9D1D9" stroke-width="2"/>
+<text x="810.0" y="594.0" font-family="Arial" font-size="36" font-weight="bold" text-anchor="start" fill="#1F3A5F">Match clock</text>
+<line x1="820.0" y1="660.0" x2="1348.0" y2="660.0" stroke="#5E6A75" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="820.0" y1="659.0" x2="820.0" y2="670.0" stroke="#5E6A75" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1348.0" y1="659.0" x2="1348.0" y2="670.0" stroke="#5E6A75" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="1084.0" y="648.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#1E252B">regulation: 3 minutes</text>
+<line x1="1360.0" y1="660.0" x2="1710.0" y2="660.0" stroke="#5E6A75" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1360.0" y1="659.0" x2="1360.0" y2="670.0" stroke="#5E6A75" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1710.0" y1="659.0" x2="1710.0" y2="670.0" stroke="#5E6A75" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="1535.0" y="648.0" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#1E252B">overtime: 2 minutes</text>
+<rect x="820.0" y="674.0" width="356.0" height="48.0" rx="0" ry="0" fill="#EFE3F4" stroke="none" stroke-width="2"/>
+<text x="998.0" y="709.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#7A3E8F">Elixir ×1</text>
+<rect x="1176.0" y="674.0" width="178.0" height="48.0" rx="0" ry="0" fill="#CDB0DA" stroke="none" stroke-width="2"/>
+<text x="1265.0" y="709.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#7A3E8F">×2</text>
+<rect x="1354.0" y="674.0" width="178.0" height="48.0" rx="0" ry="0" fill="#CDB0DA" stroke="none" stroke-width="2"/>
+<text x="1443.0" y="709.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#7A3E8F">×2</text>
+<rect x="1532.0" y="674.0" width="178.0" height="48.0" rx="0" ry="0" fill="#7A3E8F" stroke="none" stroke-width="2"/>
+<text x="1621.0" y="709.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#FFFFFF">×3</text>
+<line x1="1176.0" y1="674.0" x2="1176.0" y2="722.0" stroke="#FFFFFF" stroke-width="4" stroke-linecap="butt"/>
+<line x1="1354.0" y1="674.0" x2="1354.0" y2="722.0" stroke="#FFFFFF" stroke-width="4" stroke-linecap="butt"/>
+<line x1="1532.0" y1="674.0" x2="1532.0" y2="722.0" stroke="#FFFFFF" stroke-width="4" stroke-linecap="butt"/>
+<rect x="820.0" y="674.0" width="890.0" height="48.0" rx="0" ry="0" fill="none" stroke="#7A3E8F" stroke-width="2"/>
+<line x1="820.0" y1="722.0" x2="820.0" y2="732.0" stroke="#5E6A75" stroke-width="2" stroke-linecap="butt"/>
+<text x="820.0" y="762.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#5E6A75">0</text>
+<line x1="998.0" y1="722.0" x2="998.0" y2="732.0" stroke="#5E6A75" stroke-width="2" stroke-linecap="butt"/>
+<text x="998.0" y="762.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#5E6A75">1</text>
+<line x1="1176.0" y1="722.0" x2="1176.0" y2="732.0" stroke="#5E6A75" stroke-width="2" stroke-linecap="butt"/>
+<text x="1176.0" y="762.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#5E6A75">2</text>
+<line x1="1354.0" y1="722.0" x2="1354.0" y2="732.0" stroke="#5E6A75" stroke-width="2" stroke-linecap="butt"/>
+<text x="1354.0" y="762.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#5E6A75">3</text>
+<line x1="1532.0" y1="722.0" x2="1532.0" y2="732.0" stroke="#5E6A75" stroke-width="2" stroke-linecap="butt"/>
+<text x="1532.0" y="762.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#5E6A75">4</text>
+<line x1="1710.0" y1="722.0" x2="1710.0" y2="732.0" stroke="#5E6A75" stroke-width="2" stroke-linecap="butt"/>
+<text x="1710.0" y="762.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#5E6A75">5 min</text>
+<text x="810.0" y="812.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#7A3E8F">Double Elixir </text>
+<text x="1014.5" y="812.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">in the last minute of regulation time</text>
+<text x="810.0" y="852.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#1F3A5F">Overtime </text>
+<text x="957.6" y="852.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">only if crowns are level: sudden death,</text>
+<text x="810.0" y="892.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">the first tower destroyed wins</text>
+<text x="810.0" y="932.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#1F3A5F">Tiebreaker </text>
+<text x="980.8" y="932.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">if still level: decided on remaining tower health</text>
+<rect x="786.0" y="994.0" width="988.0" height="230.0" rx="12" ry="12" fill="#FFFFFF" stroke="#C9D1D9" stroke-width="2"/>
+<text x="810.0" y="1040.0" font-family="Arial" font-size="36" font-weight="bold" text-anchor="start" fill="#1F3A5F">Crowns and winning</text>
+<polygon points="862.0,1098.4 862.0,1074.8 872.0,1086.3 882.0,1069.6 892.0,1086.3 902.0,1074.8 902.0,1098.4" fill="#C27C0E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="970.0" y="1095.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#8A5A00">1 crown </text>
+<text x="1099.8" y="1095.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">for each Princess Tower destroyed</text>
+<polygon points="816.0,1150.4 816.0,1126.8 826.0,1138.3 836.0,1121.6 846.0,1138.3 856.0,1126.8 856.0,1150.4" fill="#C27C0E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="862.0,1150.4 862.0,1126.8 872.0,1138.3 882.0,1121.6 892.0,1138.3 902.0,1126.8 902.0,1150.4" fill="#C27C0E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="908.0,1150.4 908.0,1126.8 918.0,1138.3 928.0,1121.6 938.0,1138.3 948.0,1126.8 948.0,1150.4" fill="#C27C0E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="970.0" y="1147.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#8A5A00">3 crowns </text>
+<text x="1117.6" y="1147.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">for the King Tower; the match ends</text>
+<text x="970.0" y="1199.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#8A5A00">At time-out, </text>
+<text x="1156.7" y="1199.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">the player with more crowns wins</text>
+<rect x="786.0" y="1260.0" width="988.0" height="280.0" rx="12" ry="12" fill="#FFFFFF" stroke="#C9D1D9" stroke-width="2"/>
+<text x="810.0" y="1306.0" font-family="Arial" font-size="36" font-weight="bold" text-anchor="start" fill="#1F3A5F">Hand and Elixir</text>
+<text x="810.0" y="1354.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#7A3E8F">Deck of 8: </text>
+<text x="971.8" y="1354.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">4 cards in the hand, the next one shown</text>
+<text x="810.0" y="1394.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#7A3E8F">Card cycle: </text>
+<text x="991.4" y="1394.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">a played card returns after 4 others</text>
+<text x="810.0" y="1434.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#7A3E8F">Elixir: </text>
+<text x="907.8" y="1434.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">every card costs Elixir; the bar refills</text>
+<text x="810.0" y="1474.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">over time and holds at most 10</text>
+<text x="810.0" y="1514.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#7A3E8F">Card types: </text>
+<text x="994.9" y="1514.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">troops, spells and buildings</text>
+</svg>

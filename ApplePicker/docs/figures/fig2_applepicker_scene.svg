@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1814" height="1262" viewBox="0 0 1814 1262">
+<rect x="0" y="0" width="1814" height="1262" fill="#FFFFFF"/>
+<text x="122.0" y="42.0" font-family="Arial" font-size="36" font-weight="bold" text-anchor="start" fill="#1F3A5F">Main Camera view</text>
+<text x="448.1" y="42.0" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">orthographic, size 16: y from –16 to +16, x from about –28.4 to +28.4 (16:9)</text>
+<text x="122.0" y="82.0" font-family="Arial" font-size="30" font-style="italic" text-anchor="start" fill="#5E6A75">All values are the script defaults; world units.</text>
+<rect x="122.0" y="150.0" width="1649.8" height="928.0" rx="0" ry="0" fill="#EAF0F7" stroke="#1F3A5F" stroke-width="3"/>
+<text x="946.9" y="190.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#1F3A5F">High Score: 1,000</text>
+<text x="1755.8" y="190.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="end" fill="#1F3A5F">800</text>
+<text x="786.9" y="126.0" font-family="Arial" font-size="30" text-anchor="end" fill="#5E6A75">HighScore text (top-centre)</text>
+<line x1="792.9" y1="118.0" x2="826.9" y2="162.0" stroke="#5E6A75" stroke-width="2" stroke-linecap="butt"/>
+<text x="1697.8" y="126.0" font-family="Arial" font-size="30" text-anchor="end" fill="#5E6A75">ScoreCounter text (top-right)</text>
+<line x1="1703.8" y1="118.0" x2="1727.8" y2="162.0" stroke="#5E6A75" stroke-width="2" stroke-linecap="butt"/>
+<rect x="917.9" y="266.0" width="58.0" height="116.0" rx="0" ry="0" fill="#6B4226" stroke="none" stroke-width="2"/>
+<ellipse cx="946.9" cy="280.5" rx="87.0" ry="58.0" fill="#2E8B3A" stroke="none" stroke-width="2"/>
+<line x1="656.9" y1="190.6" x2="656.9" y2="200.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="207.6" x2="656.9" y2="217.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="224.6" x2="656.9" y2="234.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="241.6" x2="656.9" y2="251.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="258.6" x2="656.9" y2="268.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="275.6" x2="656.9" y2="285.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="292.6" x2="656.9" y2="302.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="309.6" x2="656.9" y2="319.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="326.6" x2="656.9" y2="336.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="343.6" x2="656.9" y2="353.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="360.6" x2="656.9" y2="370.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="377.6" x2="656.9" y2="387.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="394.6" x2="656.9" y2="404.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="411.6" x2="656.9" y2="421.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="656.9" y1="428.6" x2="656.9" y2="434.2" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="656.9" y="470.2" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#1F3A5F">x = –10</text>
+<line x1="1236.9" y1="190.6" x2="1236.9" y2="200.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="207.6" x2="1236.9" y2="217.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="224.6" x2="1236.9" y2="234.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="241.6" x2="1236.9" y2="251.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="258.6" x2="1236.9" y2="268.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="275.6" x2="1236.9" y2="285.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="292.6" x2="1236.9" y2="302.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="309.6" x2="1236.9" y2="319.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="326.6" x2="1236.9" y2="336.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="343.6" x2="1236.9" y2="353.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="360.6" x2="1236.9" y2="370.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="377.6" x2="1236.9" y2="387.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="394.6" x2="1236.9" y2="404.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="411.6" x2="1236.9" y2="421.6" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1236.9" y1="428.6" x2="1236.9" y2="434.2" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="1236.9" y="470.2" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle" fill="#1F3A5F">x = +10</text>
+<path d="M 686.1 405.2 L 1207.7 405.2" fill="none" stroke="#1F3A5F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="1225.3,405.2 1205.3,415.1 1205.3,395.3" fill="#1F3A5F" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="668.5,405.2 688.5,395.3 688.5,415.1" fill="#1F3A5F" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1033.9" y1="463.2" x2="1033.9" y2="471.2" stroke="#9AA5B1" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1033.9" y1="477.2" x2="1033.9" y2="485.2" stroke="#9AA5B1" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1033.9" y1="491.2" x2="1033.9" y2="499.2" stroke="#9AA5B1" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="1033.9" y1="505.2" x2="1033.9" y2="513.2" stroke="#9AA5B1" stroke-width="2.5" stroke-linecap="butt"/>
+<ellipse cx="1033.9" cy="538.6" rx="14.5" ry="14.5" fill="#D62828" stroke="none" stroke-width="2"/>
+<line x1="917.9" y1="631.4" x2="917.9" y2="639.4" stroke="#9AA5B1" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="917.9" y1="645.4" x2="917.9" y2="653.4" stroke="#9AA5B1" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="917.9" y1="659.4" x2="917.9" y2="667.4" stroke="#9AA5B1" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="917.9" y1="673.4" x2="917.9" y2="681.4" stroke="#9AA5B1" stroke-width="2.5" stroke-linecap="butt"/>
+<ellipse cx="917.9" cy="706.8" rx="14.5" ry="14.5" fill="#D62828" stroke="none" stroke-width="2"/>
+<line x1="801.9" y1="782.2" x2="801.9" y2="790.2" stroke="#9AA5B1" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="801.9" y1="796.2" x2="801.9" y2="804.2" stroke="#9AA5B1" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="801.9" y1="810.2" x2="801.9" y2="818.2" stroke="#9AA5B1" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="801.9" y1="824.2" x2="801.9" y2="832.2" stroke="#9AA5B1" stroke-width="2.5" stroke-linecap="butt"/>
+<ellipse cx="801.9" cy="857.6" rx="14.5" ry="14.5" fill="#D62828" stroke="none" stroke-width="2"/>
+<rect x="743.9" y="1005.5" width="116.0" height="29.0" rx="0" ry="0" fill="#E8B83A" stroke="#9C7413" stroke-width="1.5"/>
+<rect x="743.9" y="947.5" width="116.0" height="29.0" rx="0" ry="0" fill="#E8B83A" stroke="#9C7413" stroke-width="1.5"/>
+<rect x="743.9" y="889.5" width="116.0" height="29.0" rx="0" ry="0" fill="#E8B83A" stroke="#9C7413" stroke-width="1.5"/>
+<path d="M 685.0 1053.3 L 918.8 1053.3" fill="none" stroke="#1B7470" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="935.3,1053.3 916.5,1062.6 916.5,1044.0" fill="#1B7470" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="668.5,1053.3 687.2,1044.0 687.2,1062.6" fill="#1B7470" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="955.6" y="1063.3" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#1B7470">basket x = mouse x</text>
+<rect x="140.0" y="219.6" width="418.0" height="290.0" rx="8" ry="8" fill="#FFFFFF" stroke="#C9D1D9" stroke-width="1.5"/>
+<text x="154.0" y="257.6" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#6B4226">AppleTree</text>
+<text x="154.0" y="295.6" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">speed 1 unit per second</text>
+<text x="154.0" y="333.6" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">turns back at x = ±10</text>
+<text x="154.0" y="371.6" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">random turn: chance 0.1</text>
+<text x="154.0" y="409.6" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">per FixedUpdate (50 per s)</text>
+<text x="154.0" y="447.6" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">drops an apple every 1 s</text>
+<text x="154.0" y="485.6" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">(first drop after 2 s)</text>
+<line x1="558.0" y1="289.2" x2="871.5" y2="289.2" stroke="#5E6A75" stroke-width="2" stroke-linecap="butt"/>
+<ellipse cx="871.5" cy="289.2" rx="4.0" ry="4.0" fill="#5E6A75" stroke="none" stroke-width="2"/>
+<rect x="1283.3" y="486.4" width="466.0" height="176.0" rx="8" ry="8" fill="#FFFFFF" stroke="#C9D1D9" stroke-width="1.5"/>
+<text x="1297.3" y="524.4" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#D62828">Apples</text>
+<text x="1297.3" y="562.4" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">spawn at the tree's position</text>
+<text x="1297.3" y="600.4" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">and fall under gravity</text>
+<text x="1297.3" y="638.4" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">(Rigidbody)</text>
+<line x1="1283.3" y1="538.6" x2="1051.3" y2="538.6" stroke="#5E6A75" stroke-width="2" stroke-linecap="butt"/>
+<ellipse cx="1051.3" cy="538.6" rx="4.0" ry="4.0" fill="#5E6A75" stroke="none" stroke-width="2"/>
+<rect x="1283.3" y="764.8" width="466.0" height="176.0" rx="8" ry="8" fill="#FFFFFF" stroke="#C9D1D9" stroke-width="1.5"/>
+<text x="1297.3" y="802.8" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#8A6510">Baskets: 3 = lives</text>
+<text x="1297.3" y="840.8" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">at y = –14, –12, –10</text>
+<text x="1297.3" y="878.8" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">catch an apple: +100 points</text>
+<text x="1297.3" y="916.8" font-family="Arial" font-size="32" text-anchor="start" fill="#1E252B">a miss removes the top basket</text>
+<line x1="1283.3" y1="904.0" x2="865.7" y2="904.0" stroke="#5E6A75" stroke-width="2" stroke-linecap="butt"/>
+<ellipse cx="865.7" cy="904.0" rx="4.0" ry="4.0" fill="#5E6A75" stroke="none" stroke-width="2"/>
+<text x="136.0" y="1116.0" font-family="Arial" font-size="30" font-style="italic" text-anchor="start" fill="#5E6A75">Below the camera view (the player never sees this area)</text>
+<line x1="122.0" y1="1194.0" x2="138.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="148.0" y1="1194.0" x2="164.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="174.0" y1="1194.0" x2="190.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="200.0" y1="1194.0" x2="216.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="226.0" y1="1194.0" x2="242.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="252.0" y1="1194.0" x2="268.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="278.0" y1="1194.0" x2="294.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="304.0" y1="1194.0" x2="320.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="330.0" y1="1194.0" x2="346.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="356.0" y1="1194.0" x2="372.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="382.0" y1="1194.0" x2="398.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="408.0" y1="1194.0" x2="424.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="434.0" y1="1194.0" x2="450.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="460.0" y1="1194.0" x2="476.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="486.0" y1="1194.0" x2="502.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="512.0" y1="1194.0" x2="528.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="538.0" y1="1194.0" x2="554.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="564.0" y1="1194.0" x2="580.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="590.0" y1="1194.0" x2="606.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="616.0" y1="1194.0" x2="632.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="642.0" y1="1194.0" x2="658.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="668.0" y1="1194.0" x2="684.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="694.0" y1="1194.0" x2="710.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="720.0" y1="1194.0" x2="736.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="746.0" y1="1194.0" x2="762.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="772.0" y1="1194.0" x2="788.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="798.0" y1="1194.0" x2="814.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="824.0" y1="1194.0" x2="840.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="850.0" y1="1194.0" x2="866.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="876.0" y1="1194.0" x2="892.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="902.0" y1="1194.0" x2="918.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="928.0" y1="1194.0" x2="944.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="954.0" y1="1194.0" x2="970.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="980.0" y1="1194.0" x2="996.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1006.0" y1="1194.0" x2="1022.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1032.0" y1="1194.0" x2="1048.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1058.0" y1="1194.0" x2="1074.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1084.0" y1="1194.0" x2="1100.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1110.0" y1="1194.0" x2="1126.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1136.0" y1="1194.0" x2="1152.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1162.0" y1="1194.0" x2="1178.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1188.0" y1="1194.0" x2="1204.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1214.0" y1="1194.0" x2="1230.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1240.0" y1="1194.0" x2="1256.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1266.0" y1="1194.0" x2="1282.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1292.0" y1="1194.0" x2="1308.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1318.0" y1="1194.0" x2="1334.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1344.0" y1="1194.0" x2="1360.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1370.0" y1="1194.0" x2="1386.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1396.0" y1="1194.0" x2="1412.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1422.0" y1="1194.0" x2="1438.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1448.0" y1="1194.0" x2="1464.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1474.0" y1="1194.0" x2="1490.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1500.0" y1="1194.0" x2="1516.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1526.0" y1="1194.0" x2="1542.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1552.0" y1="1194.0" x2="1568.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1578.0" y1="1194.0" x2="1594.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1604.0" y1="1194.0" x2="1620.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1630.0" y1="1194.0" x2="1646.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1656.0" y1="1194.0" x2="1672.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1682.0" y1="1194.0" x2="1698.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1708.0" y1="1194.0" x2="1724.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1734.0" y1="1194.0" x2="1750.0" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1760.0" y1="1194.0" x2="1771.8" y2="1194.0" stroke="#B3261E" stroke-width="3" stroke-linecap="butt"/>
+<text x="136.0" y="1234.0" font-family="Arial" font-size="32" font-weight="bold" text-anchor="start" fill="#B3261E">Miss line: Apple.bottomY = –20</text>
+<line x1="1033.9" y1="1089.6" x2="1033.9" y2="1097.6" stroke="#9AA5B1" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1033.9" y1="1103.6" x2="1033.9" y2="1111.6" stroke="#9AA5B1" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1033.9" y1="1117.6" x2="1033.9" y2="1125.6" stroke="#9AA5B1" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1033.9" y1="1131.6" x2="1033.9" y2="1139.6" stroke="#9AA5B1" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1033.9" y1="1145.6" x2="1033.9" y2="1153.6" stroke="#9AA5B1" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1033.9" y1="1159.6" x2="1033.9" y2="1167.6" stroke="#9AA5B1" stroke-width="2" stroke-linecap="butt"/>
+<ellipse cx="1033.9" cy="1194.0" rx="14.5" ry="14.5" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<path d="M 1048.4 1194.0 A 14.5 14.5 0 0 1 1047.4 1199.3" fill="none" stroke="#B3261E" stroke-width="2.5"/>
+<path d="M 1045.6 1202.5 A 14.5 14.5 0 0 1 1041.7 1206.2" fill="none" stroke="#B3261E" stroke-width="2.5"/>
+<path d="M 1038.4 1207.8 A 14.5 14.5 0 0 1 1033.0 1208.5" fill="none" stroke="#B3261E" stroke-width="2.5"/>
+<path d="M 1029.4 1207.8 A 14.5 14.5 0 0 1 1024.6 1205.2" fill="none" stroke="#B3261E" stroke-width="2.5"/>
+<path d="M 1022.2 1202.5 A 14.5 14.5 0 0 1 1019.8 1197.6" fill="none" stroke="#B3261E" stroke-width="2.5"/>
+<path d="M 1019.4 1194.0 A 14.5 14.5 0 0 1 1020.4 1188.7" fill="none" stroke="#B3261E" stroke-width="2.5"/>
+<path d="M 1022.2 1185.5 A 14.5 14.5 0 0 1 1026.1 1181.8" fill="none" stroke="#B3261E" stroke-width="2.5"/>
+<path d="M 1029.4 1180.2 A 14.5 14.5 0 0 1 1034.8 1179.5" fill="none" stroke="#B3261E" stroke-width="2.5"/>
+<path d="M 1038.4 1180.2 A 14.5 14.5 0 0 1 1043.1 1182.8" fill="none" stroke="#B3261E" stroke-width="2.5"/>
+<path d="M 1045.6 1185.5 A 14.5 14.5 0 0 1 1047.9 1190.4" fill="none" stroke="#B3261E" stroke-width="2.5"/>
+<text x="1068.7" y="1115.7" font-family="Arial" font-size="30" text-anchor="start" fill="#1E252B">Missed: all apples destroyed, top basket removed;</text>
+<text x="1068.7" y="1151.7" font-family="Arial" font-size="30" text-anchor="start" fill="#1E252B">the scene reloads after the third miss</text>
+<line x1="110.0" y1="150.0" x2="122.0" y2="150.0" stroke="#1E252B" stroke-width="2" stroke-linecap="butt"/>
+<text x="104.0" y="160.0" font-family="Arial" font-size="30" text-anchor="end" fill="#1E252B">16</text>
+<line x1="110.0" y1="324.0" x2="122.0" y2="324.0" stroke="#1E252B" stroke-width="2" stroke-linecap="butt"/>
+<text x="104.0" y="334.0" font-family="Arial" font-size="30" text-anchor="end" fill="#1E252B">10</text>
+<line x1="110.0" y1="614.0" x2="122.0" y2="614.0" stroke="#1E252B" stroke-width="2" stroke-linecap="butt"/>
+<text x="104.0" y="624.0" font-family="Arial" font-size="30" text-anchor="end" fill="#1E252B">0</text>
+<line x1="110.0" y1="904.0" x2="122.0" y2="904.0" stroke="#1E252B" stroke-width="2" stroke-linecap="butt"/>
+<text x="104.0" y="914.0" font-family="Arial" font-size="30" text-anchor="end" fill="#1E252B">–10</text>
+<line x1="110.0" y1="962.0" x2="122.0" y2="962.0" stroke="#1E252B" stroke-width="2" stroke-linecap="butt"/>
+<text x="104.0" y="972.0" font-family="Arial" font-size="30" text-anchor="end" fill="#1E252B">–12</text>
+<line x1="110.0" y1="1020.0" x2="122.0" y2="1020.0" stroke="#1E252B" stroke-width="2" stroke-linecap="butt"/>
+<text x="104.0" y="1030.0" font-family="Arial" font-size="30" text-anchor="end" fill="#1E252B">–14</text>
+<line x1="110.0" y1="1078.0" x2="122.0" y2="1078.0" stroke="#1E252B" stroke-width="2" stroke-linecap="butt"/>
+<text x="104.0" y="1088.0" font-family="Arial" font-size="30" text-anchor="end" fill="#1E252B">–16</text>
+<line x1="110.0" y1="1194.0" x2="122.0" y2="1194.0" stroke="#1E252B" stroke-width="2" stroke-linecap="butt"/>
+<text x="104.0" y="1204.0" font-family="Arial" font-size="30" text-anchor="end" fill="#1E252B">–20</text>
+<text x="38.0" y="614.0" font-family="Arial" font-size="30" text-anchor="middle" fill="#5E6A75" transform="rotate(-90 38.0 614.0)">y (world units)</text>
+</svg>
