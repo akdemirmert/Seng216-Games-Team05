@@ -46,8 +46,8 @@ CHANGES SINCE MILESTONE 2
 
 
 ASSETS WE DID NOT CREATE
-  Music   "Achilles" by Zane Little Music, CC0. Plays for the Death Empress; we shortened it and changed its opening.
-          https://opengameart.org/content/achilles
+  Music   "Unholy Surge" by Vitalezzz, CC0. Plays for the Death Empress; we shortened it and changed its opening.
+          https://opengameart.org/content/unholy-surge
   Font    Fredoka, SIL Open Font License (Assets/Fonts/OFL.txt)
           https://fonts.google.com/specimen/Fredoka
   Unity   Universal Render Pipeline, Input System and TextMesh Pro (with its Liberation Sans font and EmojiOne sample)

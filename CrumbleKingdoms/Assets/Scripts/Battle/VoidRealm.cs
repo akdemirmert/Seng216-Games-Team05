@@ -56,7 +56,7 @@ public class VoidRealm : MonoBehaviour {
     public bool scene;                                  // the rebirth is playing
     public float songVolume = 1f;
 
-    public static void Preload() { if (theme == null) theme = Resources.Load<AudioClip>("Empress/Achilles"); if (theme != null) theme.LoadAudioData(); }
+    public static void Preload() { if (theme == null) theme = Resources.Load<AudioClip>("Empress/UnholySurge"); if (theme != null) theme.LoadAudioData(); }
 
     public static VoidRealm Open() {
         if (I != null) return I;
