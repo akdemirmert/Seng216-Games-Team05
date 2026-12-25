@@ -65,6 +65,7 @@ public class Commander : MonoBehaviour, IDamageable {
     public float maxHP, hp;
     public bool dead;
     public string deathCause;
+    public bool killedByOwnHand;         // the last blow came from his own side (the Empress's Blood Price)
     public Rigidbody rb;
     public CapsuleCollider col;
     public CommanderRig rig;
@@ -104,7 +105,7 @@ public class Commander : MonoBehaviour, IDamageable {
         c.fortress = f;
         c.rb = rb;
         c.col = col;
-        c.maxHP = c.hp = f.setup.commanderHP;
+        c.maxHP = c.hp = HealthOf(f);
         c.spawnTime = Time.time;
         c.rig = CommanderModel.Build(f.setup.heroClass, f.setup.teamColor, f.Facing, go.transform);
         if (c.rig != null) {
@@ -113,6 +114,12 @@ public class Commander : MonoBehaviour, IDamageable {
         }
         rb.Sleep();
         return c;
+    }
+
+    static float HealthOf(Fortress f) {
+        if (f.setup.forcedHP > 0f) return f.setup.forcedHP;
+        float fixedHealth = ClassDefs.Get(f.setup.heroClass).health;
+        return fixedHealth > 0f ? fixedHealth : f.setup.commanderHP;
     }
 
     public void ApplyDamage(DamageInfo d) {
@@ -129,7 +136,10 @@ public class Commander : MonoBehaviour, IDamageable {
         if (Time.time > hurtSfxTime + 0.25f) { hurtSfxTime = Time.time; SFX.Play(SoundId.Hurt, transform.position, 0.8f); }
         if (d.impulse.sqrMagnitude > 0.01f && !rb.isKinematic)
             rb.AddForce(Vector3.ClampMagnitude(d.impulse, 12f) * 0.25f, ForceMode.Impulse);
-        if (hp <= 0f) Die(CauseFor(d.type));
+        if (hp <= 0f) {
+            killedByOwnHand = d.source != null && d.source == fortress;
+            Die(CauseFor(d.type));
+        }
     }
 
     void OnCollisionEnter(Collision c) {
@@ -204,6 +214,27 @@ public class Commander : MonoBehaviour, IDamageable {
         transform.SetPositionAndRotation(position, Quaternion.identity);
         spawnTime = Time.time;   // no crush damage while the restored fortress settles
         rb.Sleep();
+    }
+
+    // Turns him (and his model) to the other side: the Empress's Exile swaps two commanders' islands.
+    public void Face(int dir) {
+        if (rig != null) rig.transform.localScale = new Vector3(dir >= 0 ? 1f : -1f, 1f, 1f);
+    }
+
+    // Gets up again as another class, with that class's health and model (the Empress's second form).
+    public void RiseAs(HeroClass form, Vector3 feet) {
+        if (throwing != null) StopCoroutine(throwing);
+        throwing = null;
+        if (rig != null) { rig.gameObject.SetActive(false); Destroy(rig.gameObject); }
+        fortress.setup.heroClass = form;
+        rig = CommanderModel.Build(form, fortress.setup.teamColor, fortress.Facing, transform);
+        ModelKit.SetLayer(rig.gameObject, Layers.Commander);
+        rig.SetArm(rig.armRest);
+        maxHP = HealthOf(fortress);
+        shield = null;
+        killedByOwnHand = false;
+        rb.isKinematic = false;
+        Restore(feet, maxHP);
     }
 
     // ------------------------------------------------------------------ animation

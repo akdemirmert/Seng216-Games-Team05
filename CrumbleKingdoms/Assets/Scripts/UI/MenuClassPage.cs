@@ -24,15 +24,15 @@ public class MenuClassPage {
 
     public MenuClassPage(MainMenuUI menu, RectTransform page) {
         this.menu = menu;
-        int columns = Classes.Count > 6 ? 4 : 3;
-        int rows = (Classes.Count + columns - 1) / columns;
+        int columns = Classes.Playable > 6 ? 4 : 3;
+        int rows = (Classes.Playable + columns - 1) / columns;
         Vector2 size = new Vector2(columns * CardW + (columns - 1) * GapX, rows * CardH + (rows - 1) * GapY);
         RectTransform grid = UIKit.Column(page, GapY, TextAnchor.MiddleCenter);
         grid.name = "Cards";
         grid.Place(new Vector2(0.5f, 0.5f), new Vector2(0f, 2f), size);
         grid.localScale = Vector3.one * Mathf.Min(1f, MaxWidth / size.x, MaxHeight / size.y);
         RectTransform row = null;
-        for (int i = 0; i < Classes.Count; i++) {
+        for (int i = 0; i < Classes.Playable; i++) {
             if (i % columns == 0) {               // a new row; a short last row stays centred
                 row = UIKit.Row(grid, GapX);
                 row.Size(size.x, CardH);

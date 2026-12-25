@@ -24,7 +24,9 @@ public class BattleSnapshot {
         public float commanderHP;
         public bool defeated;
         public readonly int[] cooldowns = new int[4];
-        public int selectedSlot;
+        public int selectedSlot, facing;
+        public Vector3 basePosition;             // where its walls stood: an Exile since then is undone first
+        public float launchHeight;
     }
 
     readonly List<FortressRecord> records = new List<FortressRecord>();
@@ -34,7 +36,7 @@ public class BattleSnapshot {
         BattleSnapshot s = new BattleSnapshot { turn = bm.Turn };
         foreach (TurnEffect e in TurnEffect.All) if (e != null) s.effects[e] = e.RewindState;
         foreach (Fortress f in bm.fortresses) {
-            FortressRecord r = new FortressRecord { fortress = f, defeated = f.defeated, selectedSlot = f.selectedSlot };
+            FortressRecord r = new FortressRecord { fortress = f, defeated = f.defeated, selectedSlot = f.selectedSlot, facing = f.Facing, basePosition = f.transform.position };
             System.Array.Copy(f.cooldowns, r.cooldowns, 4);
             foreach (Block b in f.blocks) {
                 if (b == null || !b.IsAlive) continue;
@@ -47,6 +49,7 @@ public class BattleSnapshot {
             }
             if (f.commander != null) {
                 r.commanderPosition = f.commander.transform.position;
+                r.launchHeight = f.commander.launchHeight;
                 r.commanderHP = f.commander.IsAlive ? f.commander.hp : 0f;
             }
             s.records.Add(r);
@@ -64,6 +67,11 @@ public class BattleSnapshot {
         foreach (Debris d in Object.FindObjectsByType<Debris>()) Object.Destroy(d.gameObject);
         foreach (Embedded e in Object.FindObjectsByType<Embedded>()) Object.Destroy(e.gameObject);
 
+        foreach (FortressRecord r in records) {
+            if (r.fortress == null || r.fortress.transform.position == r.basePosition) continue;
+            FortressRecord there = records.Find(x => x.fortress != null && x.fortress.transform.position == r.basePosition);
+            if (there != null) Fortress.SwapBases(r.fortress, there.fortress);
+        }
         foreach (FortressRecord r in records) {
             Fortress f = r.fortress;
             if (f == null) continue;
@@ -109,7 +117,11 @@ public class BattleSnapshot {
                 System.Array.Copy(r.cooldowns, f.cooldowns, 4);
                 f.selectedSlot = r.selectedSlot;
             }
-            if (f.commander != null && r.commanderHP > 0f) f.commander.Restore(r.commanderPosition, r.commanderHP);
+            if (f.commander != null && r.commanderHP > 0f) {
+                f.commander.Restore(r.commanderPosition, r.commanderHP);
+                f.commander.launchHeight = r.launchHeight;
+            }
+            f.Face(r.facing);
         }
     }
 }

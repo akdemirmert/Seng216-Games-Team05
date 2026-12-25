@@ -5,8 +5,8 @@ using UnityEngine.UI;
 // Duel set-up: both players' classes, Human/Bot for player 2 (with bot skill), arena theme, night and wind.
 // Starts from the last duel's options so a rematch from the menu keeps the choices.
 public class MenuDuelPage {
-    const int TileColumns = 3;
-    const float TileW = 226f, TileH = 108f, CompactTileH = 70f, TileGap = 12f;   // compact: three rows still fit the panel
+    const int TileColumns = Classes.Playable > 9 ? 4 : 3;
+    const float TileW = TileColumns == 4 ? 170f : 226f, TileH = 108f, CompactTileH = 70f, TileGap = 12f;   // compact: three rows still fit the panel
 
     readonly DuelOptions options;
     TextMeshProUGUI p1Tagline, p2Tagline;
@@ -16,7 +16,7 @@ public class MenuDuelPage {
         DuelOptions last = GameSession.Duel ?? new DuelOptions();
         options = new DuelOptions {
             p1Class = last.p1Class, p2Class = last.p2Class, p2Controller = last.p2Controller, botDifficulty = last.botDifficulty,
-            theme = last.theme, night = last.night, wind = last.wind,
+            theme = last.theme, night = last.night, wind = last.wind, p2Health200 = last.p2Health200,
         };
 
         RectTransform players = UIKit.Row(page, 24f);
@@ -41,6 +41,10 @@ public class MenuDuelPage {
              .Place(new Vector2(0f, 1f), new Vector2(30f, -22f), new Vector2(360f, 54f));
 
         if (player == 1) {
+            RectTransform health = UIKit.Row(panel, 10f);
+            health.Place(new Vector2(0f, 1f), new Vector2(228f, -20f), new Vector2(210f, 54f));
+            UIKit.Label(health, "200 HP", 26f, UIKit.TextColor, TextAlignmentOptions.Right, false).Size(100f, 54f);
+            UISwitch.Create(health, options.p2Health200, UIKit.Good, v => options.p2Health200 = v);
             RectTransform who = UIKit.Rect(panel, "Controller").Place(new Vector2(1f, 1f), new Vector2(-24f, -20f), new Vector2(300f, 60f));
             UIChoice.Row(who, new[] { "Human", "Bot" }, (int)options.p2Controller, UIKit.Gold, new Vector2(140f, 54f), 26f,
                          i => { options.p2Controller = (ControllerType)i; RefreshTaglines(); });
@@ -48,17 +52,17 @@ public class MenuDuelPage {
 
         // Compact grid of class tiles: centred rows of three (a short last row stays centred); with a third row the
         // tiles are shorter so it still fits.
-        int rows = (Classes.Count + TileColumns - 1) / TileColumns;
+        int rows = (Classes.Playable + TileColumns - 1) / TileColumns;
         float tileH = rows > 2 ? CompactTileH : TileH;
         float width = TileColumns * TileW + (TileColumns - 1) * TileGap;
         RectTransform tiles = UIKit.Column(panel, TileGap, TextAnchor.UpperCenter);
         tiles.name = "Classes";
         tiles.Place(new Vector2(0.5f, 1f), new Vector2(0f, -86f), new Vector2(width, rows * tileH + (rows - 1) * TileGap));
         UIChoice classes = new UIChoice(Color.white);
-        Image[] backs = new Image[Classes.Count];
-        GameObject[] rings = new GameObject[Classes.Count];
+        Image[] backs = new Image[Classes.Playable];
+        GameObject[] rings = new GameObject[Classes.Playable];
         RectTransform row = null;
-        for (int i = 0; i < Classes.Count; i++) {
+        for (int i = 0; i < Classes.Playable; i++) {
             if (i % TileColumns == 0) {
                 row = UIKit.Row(tiles, TileGap);
                 row.Size(width, tileH);
@@ -181,6 +185,7 @@ public class MenuDuelPage {
         GameSession.Duel = new DuelOptions {
             p1Class = options.p1Class, p2Class = options.p2Class, p2Controller = options.p2Controller,
             botDifficulty = options.botDifficulty, theme = options.theme, night = options.night, wind = options.wind,
+            p2Health200 = options.p2Health200,
             seed = Random.Range(1, 1000000),
         };
         GameSession.StartDuel();

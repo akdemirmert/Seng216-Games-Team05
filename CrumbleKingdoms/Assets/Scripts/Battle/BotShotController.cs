@@ -21,6 +21,7 @@ public class BotShotController : MonoBehaviour {
 
         Fortress target = ChooseTarget(f);
         if (target == null) { done(null); yield break; }
+        if (f.displaced && target.CommanderAlive && f.CommanderAlive) f.Face(target.commander.transform.position.x >= f.commander.transform.position.x ? 1 : -1);
         int slot = ChooseSlot(f);
         WeaponDef def = f.Weapon(slot);
 
@@ -89,6 +90,9 @@ public class BotShotController : MonoBehaviour {
         if (id == WeaponId.BoneDragon) return BoneDragon.Of(f) == null;
         if (id == WeaponId.LuckyDice) return GamblerLuck.Of(f) == null;
         if (id == WeaponId.RallyShout) return CandidateShield.On(f) == null;
+        if (id == WeaponId.WatchingEye) return EmpressEye.Of(f) == null;
+        if (id == WeaponId.UmbralShell) return EmpressShell.Of(f) == null;
+        if (id == WeaponId.BloodPrice) return f.CommanderAlive && f.commander.hp > 20f && UnityEngine.Random.value < 0.3f;   // she wants to be killed, but not by herself
         return true;
     }
 

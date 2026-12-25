@@ -273,6 +273,26 @@ public static class SiegeBuilder {
         if (Application.isBatchMode && report.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);
     }
 
+    [MenuItem("Crumble Kingdoms/5. Build macOS player")]
+    public static void BuildMac() {
+        // Intel + Apple silicon. Set by reflection: the type only exists when Mac Build Support is installed.
+        foreach (System.Reflection.Assembly a in System.AppDomain.CurrentDomain.GetAssemblies()) {
+            System.Type t = a.GetType("UnityEditor.OSXStandalone.UserBuildSettings");
+            System.Reflection.PropertyInfo p = t == null ? null : t.GetProperty("architecture");
+            if (p != null) p.SetValue(null, System.Enum.Parse(p.PropertyType, "x64ARM64"));
+        }
+        BuildPlayerOptions o = new BuildPlayerOptions {
+            scenes = new[] { MenuScene, BattleScene },
+            locationPathName = "Builds/Mac/Crumble Kingdoms.app",
+            target = BuildTarget.StandaloneOSX,
+            options = BuildOptions.None,
+        };
+        BuildReport report = BuildPipeline.BuildPlayer(o);
+        Debug.Log("[Siege] Build " + report.summary.result + ": " + o.locationPathName + " (" + report.summary.totalErrors + " errors, " +
+                  (report.summary.totalSize / (1024 * 1024)) + " MB)");
+        if (Application.isBatchMode && report.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);
+    }
+
     // Everything in order (batch mode entry point).
     public static void All() {
         SetupProject();

@@ -60,6 +60,15 @@ public class Fortress : MonoBehaviour {
 
     public HeroClass HeroClass => setup.heroClass;
     public int Facing => setup.facing;
+
+    // True while the Empress's Exile has this commander on another island than he started on: he may then have enemies on
+    // both sides, so he turns towards whoever he aims at.
+    public bool displaced => Mathf.Abs(transform.position.x - setup.x) > 1f;
+    public void Face(int dir) {
+        setup.facing = dir >= 0 ? 1 : -1;
+        if (commander != null) commander.Face(setup.facing);
+    }
+
     public string DisplayName => setup.name;
     public Color TeamColor => setup.teamColor;
     public bool IsHuman => setup.controller == ControllerType.Human && !GameSession.AutoPlay;
@@ -81,6 +90,33 @@ public class Fortress : MonoBehaviour {
         f.commander.launchHeight = f.blueprint.launchHeight;
         FortressGenerator.Decorate(f);
         return f;
+    }
+
+    // Exile: the two commanders have changed islands and each takes over the walls he now stands in. Everything that asks
+    // whose a block is, or where a fortress is, follows. Nothing moves in the world.
+    public static void SwapBases(Fortress a, Fortress b) {
+        List<Transform> ofA = a.DetachParts(), ofB = b.DetachParts();
+        (a.transform.position, b.transform.position) = (b.transform.position, a.transform.position);
+        foreach (Transform t in ofA) t.SetParent(b.transform, true);
+        foreach (Transform t in ofB) t.SetParent(a.transform, true);
+        List<Block> blocksOfA = new List<Block>(a.blocks);
+        a.blocks.Clear();
+        a.blocks.AddRange(b.blocks);
+        b.blocks.Clear();
+        b.blocks.AddRange(blocksOfA);
+        foreach (Block x in a.blocks) if (x != null) x.fortress = a;
+        foreach (Block x in b.blocks) if (x != null) x.fortress = b;
+        (a.initialHP, b.initialHP) = (b.initialHP, a.initialHP);
+        (a.blueprint, b.blueprint) = (b.blueprint, a.blueprint);
+        a.MarkDirty();
+        b.MarkDirty();
+    }
+
+    List<Transform> DetachParts() {
+        List<Transform> parts = new List<Transform>();
+        foreach (Transform t in transform) parts.Add(t);
+        foreach (Transform t in parts) t.SetParent(null, true);
+        return parts;
     }
 
     // ------------------------------------------------------------------ health
@@ -151,7 +187,8 @@ public class Fortress : MonoBehaviour {
     public Bounds GetBounds() {
         Bounds b = new Bounds(transform.position + Vector3.up, Vector3.one * 2f);
         foreach (Block bl in blocks) if (bl != null && bl.IsAlive) b.Encapsulate(bl.rend.bounds);
-        if (commander != null) b.Encapsulate(commander.transform.position + Vector3.up * 2f);
+        // A defeated commander is left out: one who sinks into the sea would drag the camera's view down with him.
+        if (commander != null && !commander.dead) b.Encapsulate(commander.transform.position + Vector3.up * 2f);
         return b;
     }
 

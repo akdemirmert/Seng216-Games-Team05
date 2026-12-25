@@ -41,7 +41,7 @@ public static class WeaponDefs {
         Add(new WeaponDef { id = WeaponId.GrapplingHook, name = "Hook", title = "Grappling Hook",
             description = "A hook on a rope: it catches the first block or commander it hits and yanks it out towards you.",
             cooldown = 0, minSpeed = 16, maxSpeed = 40, gravityScale = 0.8f, windFactor = 0.3f,
-            damage = 32, force = 18, arc = ArcPreference.Low, color = Hex("C9B07A") });
+            damage = 45, force = 18, arc = ArcPreference.Low, color = Hex("C9B07A") });
         Add(new WeaponDef { id = WeaponId.Bomb, name = "Bomb", title = "Fuse Bomb",
             description = "Bouncing fuse bomb with a big blast. Click to detonate it early.",
             activateHint = "Click to DETONATE",
@@ -54,7 +54,7 @@ public static class WeaponDefs {
             damage = 88, radius = 3.4f, force = 10, arc = ArcPreference.Low, color = Hex("5ED0FF") });
         Add(new WeaponDef { id = WeaponId.Airstrike, name = "Airstrike", title = "Airstrike",
             description = "Throw a red smoke flare: a bomber sweeps over and drops a row of five bombs across it.",
-            cooldown = 3, minSpeed = 12, maxSpeed = 32, gravityScale = 1f, windFactor = 0.5f,
+            cooldown = 2, minSpeed = 12, maxSpeed = 32, gravityScale = 1f, windFactor = 0.5f,
             damage = 64, radius = 3.4f, force = 9, arc = ArcPreference.Any, color = Hex("FF4B3E") });
         // ---------------------------------------------------------------- Wizard
         Add(new WeaponDef { id = WeaponId.Fireball, name = "Fireball", title = "Fireball",
@@ -159,7 +159,7 @@ public static class WeaponDefs {
             cooldown = 2, minSpeed = 12, maxSpeed = 32, gravityScale = 1f, windFactor = 0.5f,
             damage = 200, arc = ArcPreference.Any, color = Hex("E3DCC2") });   // per skeleton, over its three swings
         Add(new WeaponDef { id = WeaponId.BoneDragon, name = "Dragon", title = "Bone Dragon",
-            description = "A dragon skull: where it lands (or on a click) the bone dragon rises and breathes soulfire, then perches on your fortress and strikes again on your next two turns.",
+            description = "A dragon skull: where it lands (or on a click) the bone dragon rises and breathes soulfire, then perches on your fortress and strikes again on your next turn.",
             activateHint = "Click to RAISE the dragon",
             cooldown = 3, minSpeed = 12, maxSpeed = 32, gravityScale = 0.8f, windFactor = 0.6f,
             damage = 28, radius = 2.2f, force = 7, arc = ArcPreference.Any, color = Hex("7DFF6A") });
@@ -192,7 +192,7 @@ public static class WeaponDefs {
             damage = 30, radius = 2.6f, force = 10, pierce = 4f, arc = ArcPreference.High, color = Hex("8E5BE8") });   // the giant stamp; lobbed onto the roof
         Add(new WeaponDef { id = WeaponId.RallyShout, name = "Shout", title = "Rally Shout",
             description = "He shouts at the nearest enemy: the wave shoves his fortress about (no damage) and echoes back as a shield that blocks one enemy hit or lasts two turns.",
-            selfCast = true, cooldown = 2, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
+            selfCast = true, cooldown = 3, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
             damage = 0, radius = 6f, force = 9, arc = ArcPreference.Any, color = Hex("FF9F43") });   // radius, force: the shove
         Add(new WeaponDef { id = WeaponId.CampaignBus, name = "Bus", title = "Campaign Bus",
             description = "The campaign bus, thrown dead straight (no arc, no wind): it blows up on what it hits.",
@@ -202,6 +202,40 @@ public static class WeaponDefs {
             description = "He signs a decree in the air with a giant pen: every enemy is silenced for a turn (he keeps only one weapon). With many votes the ink burns and the silence lasts longer.",
             selfCast = true, cooldown = 4, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
             damage = 3.5f, arc = ArcPreference.Any, color = Hex("F5C04A") });   // damage: ink burn per vote tier (at most 17.5), to each enemy commander
+        // ---------------------------------------------------------------- Empress (weak on purpose: see EmpressRebirth)
+        Add(new WeaponDef { id = WeaponId.PoisonVial, name = "Poison", title = "Poison Vial",
+            description = "A glass vial that shatters where it lands. The blocks it touches rot for two turns. A commander it touches takes 7-8 damage now and on each of the next two turns.",
+            cooldown = 0, minSpeed = 13, maxSpeed = 34, gravityScale = 1f, windFactor = 0.6f,
+            damage = 7.5f, radius = 1.7f, arc = ArcPreference.Any, color = Hex("7BD63C") });
+        Add(new WeaponDef { id = WeaponId.LightBeam, name = "Beam", title = "Beam of Light",
+            description = "A straight beam of light: no arc, no wind. It pushes what it touches and bursts on it, up to four times.",
+            cooldown = 1, minSpeed = 70, maxSpeed = 90, gravityScale = 0f, windFactor = 0f,
+            damage = 34, radius = 1.5f, force = 8, pierce = 4f, arc = ArcPreference.Low, color = Hex("FFF1C9") });
+        Add(new WeaponDef { id = WeaponId.BloodPrice, name = "Blood", title = "Blood Price",
+            description = "She cuts herself for 10-15 health. That is all it does. If this kills her, she stays dead.",
+            selfCast = true, cooldown = 0, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
+            damage = 0, arc = ArcPreference.Any, color = Hex("B5121B") });
+        Add(new WeaponDef { id = WeaponId.WatchingEye, name = "Eye", title = "Watching Eye",
+            description = "A flying eye guards her for two enemy turns. Every enemy throw has a 50 % chance to be burned out of the air.",
+            selfCast = true, cooldown = 3, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
+            damage = 0, arc = ArcPreference.Any, color = Hex("D94B6A") });
+        // ---------------------------------------------------------------- Death Empress (the Empress, risen)
+        Add(new WeaponDef { id = WeaponId.ShadowGrasp, name = "Grasp", title = "Shadow Grasp",
+            description = "She raises her hand and the five foremost things of the enemy turn to shadow. If his commander is among them: 30 % chance that he is gone, otherwise he is badly hurt.",
+            selfCast = true, cooldown = 0, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
+            damage = 28, arc = ArcPreference.Any, color = Hex("C1121F") });
+        Add(new WeaponDef { id = WeaponId.Descend, name = "Descend", title = "Descend",
+            description = "She throws a shard. Where it lands she rises into the sky and comes down on it like a blade.",
+            cooldown = 2, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0.2f,
+            damage = 76, radius = 3.4f, force = 15, arc = ArcPreference.Any, color = Hex("FF2A3A") });
+        Add(new WeaponDef { id = WeaponId.UmbralShell, name = "Shell", title = "Umbral Shell",
+            description = "She draws in every shadow around her and closes them into a shell: it takes every hit of one enemy turn, or lasts two turns.",
+            selfCast = true, cooldown = 3, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
+            damage = 0, arc = ArcPreference.Any, color = Hex("8A0F1E") });
+        Add(new WeaponDef { id = WeaponId.Exile, name = "Exile", title = "Exile",
+            description = "She flies at the nearest enemy commander, seizes him and hurls him into her own walls: about 20 damage, and whatever he hits breaks. She takes his place.",
+            selfCast = true, cooldown = 4, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
+            damage = 20, arc = ArcPreference.Any, color = Hex("F0E6E8") });
     }
 
     static void Add(WeaponDef d) {
@@ -221,6 +255,7 @@ public class ClassDef {
     public HeroClass id;
     public string name, tagline, description;
     public Color color;
+    public float health;   // > 0: this class always starts with this much, whatever the level gives the others
 }
 
 public static class ClassDefs {
@@ -252,6 +287,12 @@ public static class ClassDefs {
         new ClassDef { id = HeroClass.Candidate, name = "Candidate", tagline = "Every vote counts.",
             description = "A campaigner whose skills grow with his votes (won by every hit): a ballot stamp that calls down a giant stamp, a rally shout that shoves walls and echoes back as a shield, a campaign bus and a signature that silences the enemy.",
             color = WeaponDefs.Hex("27B5C4") },
+        new ClassDef { id = HeroClass.Empress, name = "Empress", tagline = "Kill her. Go on.",
+            description = "A frail young queen with 50 health and simple tricks: a vial of poison, a beam of light, her own blood and a watching eye. Whatever you do, do not let a rival be the one who kills her.",
+            color = WeaponDefs.Hex("C2415E"), health = 50f },
+        new ClassDef { id = HeroClass.DeathEmpress, name = "Death Empress", tagline = "You should not have done that.",
+            description = "What gets up when a rival has killed the Empress.",
+            color = WeaponDefs.Hex("E01228"), health = 120f },
     };
 
     public static ClassDef Get(HeroClass c) { return all[(int)c]; }

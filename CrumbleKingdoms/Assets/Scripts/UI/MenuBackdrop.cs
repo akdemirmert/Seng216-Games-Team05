@@ -30,7 +30,7 @@ public class MenuBackdrop : MonoBehaviour {
         s.islands.Add(new IslandSpec(9f, 31f, 0f));
         HeroClass mine = SaveData.LastClass;
         s.fortresses.Add(Side(0, -20f, mine, FortressStyle.Keep));
-        s.fortresses.Add(Side(1, 20f, (HeroClass)(((int)mine + 1) % Classes.Count), FortressStyle.Watchtower));
+        s.fortresses.Add(Side(1, 20f, (HeroClass)(((int)mine + 1) % Classes.Playable), FortressStyle.Watchtower));
         try {
             ArenaBuilder.Build(s);
             for (int i = 0; i < s.fortresses.Count; i++) Fortress.Build(s.fortresses[i], i);

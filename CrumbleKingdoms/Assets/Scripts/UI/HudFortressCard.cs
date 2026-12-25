@@ -20,7 +20,8 @@ public class HudFortressCard : MonoBehaviour {
     Image glow;
     CanvasGroup group;
     GameObject skull;
-    RectTransform root, body, chipRow;
+    RectTransform root, body, chipRow, portraitHolder;
+    HeroClass shownClass;
     float cardWidth;
     readonly List<Chip> chips = new List<Chip>();
     Meter meter;
@@ -54,7 +55,8 @@ public class HudFortressCard : MonoBehaviour {
              .Place(new Vector2(0.5f, 1f), new Vector2(0f, -3f), new Vector2(width - 40f, 5f));
 
         UIKit.Img(panel, UIKit.Circle, team, "Ring").rectTransform.Place(new Vector2(0f, 0.5f), new Vector2(10f, 0f), new Vector2(88f, 88f));
-        UIKit.PortraitIcon(panel, fortress.HeroClass, 80f).Place(new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(80f, 80f));
+        portraitHolder = UIKit.Rect(panel, "Portrait").Place(new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(80f, 80f));
+        ShowPortrait();
         RectTransform skullBack = UIKit.Img(panel, UIKit.Circle, new Color(0.05f, 0.05f, 0.08f, 0.75f), "Defeated").rectTransform
                                        .Place(new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(80f, 80f));
         UIKit.Img(skullBack, UIKit.Icon(UIIcon.Skull), WeaponDefs.Hex("F1E9DA"), "Skull").rectTransform.Fill(16f, 16f, 16f, 16f);
@@ -92,8 +94,15 @@ public class HudFortressCard : MonoBehaviour {
         return bar;
     }
 
+    void ShowPortrait() {
+        shownClass = fortress.HeroClass;
+        foreach (Transform child in portraitHolder) Destroy(child.gameObject);
+        UIKit.PortraitIcon(portraitHolder, shownClass, 80f).Fill();
+    }
+
     void Update() {
         if (fortress == null) return;
+        if (fortress.HeroClass != shownClass) ShowPortrait();   // the Empress has risen
         Commander c = fortress.commander;
         float hp = c != null ? Mathf.Max(0f, c.hp) : 0f;
         float maxHP = c != null && c.maxHP > 0f ? c.maxHP : 1f;

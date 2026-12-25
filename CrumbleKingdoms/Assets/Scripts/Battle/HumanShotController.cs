@@ -105,6 +105,7 @@ public class HumanShotController : MonoBehaviour {
             if (IsDragging) {
                 Vector2 pull = pressPos - mouse.position.ReadValue();
                 if (pull.magnitude >= MinPullPixels) {
+                    if (Active.displaced && Mathf.Abs(pull.x) > MinPullPixels) Active.Face(pull.x >= 0f ? 1 : -1);
                     float fx = pull.x * Active.Facing, fy = pull.y;
                     float ang = Mathf.Atan2(fy, fx) * Mathf.Rad2Deg;
                     if (ang < -100f) ang = 89f;   // pulled backwards and down: treat as straight up

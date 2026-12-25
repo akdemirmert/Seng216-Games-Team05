@@ -16,6 +16,8 @@ public class BattleHUD : MonoBehaviour {
     const float BannerIn = 0.35f, BannerHold = 2.3f, BannerOut = 0.45f, CardGap = 10f;
     const string DragHint = "Press anywhere, drag back and release to fire", CastHint = "Click (or Space) to cast";
 
+    public static bool Cinematic;   // the Empress's rebirth: everything but the banner steps aside
+
     BattleManager bm;
     bool subscribed, cardsBuilt, resultShown, draggedLastFrame, introBanner;
     float resultAt = -1f, calloutUntil, hotSeatUntil, bannerT = -1f, turnPunch;
@@ -158,8 +160,8 @@ public class BattleHUD : MonoBehaviour {
         bool humanTurn = cur != null && cur.IsHuman && (s == BattleState.TurnStart || s == BattleState.Aiming);
         if (human != null && human.Active != null) weaponBar.Bind(human.Active);
 
-        Set(top, playing && !resultShown);
-        weaponBar.SetVisible(humanTurn && !resultShown);
+        Set(top, playing && !resultShown && !Cinematic);
+        weaponBar.SetVisible(humanTurn && !resultShown && !Cinematic);
         bool aiming = s == BattleState.Aiming && human != null && human.Active != null;
         Set(aimPanel, aiming && human.HasAim);
         UpdateTutorialHint(aiming ? human : null);
@@ -171,7 +173,7 @@ public class BattleHUD : MonoBehaviour {
         AnimateBanner(s);
         if (callout.Visible && Time.unscaledTime > calloutUntil) Set(callout, false);
         if (hotSeat.Visible && Time.unscaledTime > hotSeatUntil) Set(hotSeat, false);
-        pauseButton.gameObject.SetActive(!resultShown && s != BattleState.Finished && s != BattleState.Building);
+        pauseButton.gameObject.SetActive(!resultShown && !Cinematic && s != BattleState.Finished && s != BattleState.Building);
         if (resultAt > 0f && Time.unscaledTime >= resultAt) ShowResult();
     }
 
@@ -186,7 +188,7 @@ public class BattleHUD : MonoBehaviour {
             if (!pauseMenu.BackFromSettings()) Resume();
             return;
         }
-        if (human != null && (human.IsDragging || draggedLastFrame)) return;   // Esc cancels the aim instead
+        if (Cinematic || (human != null && (human.IsDragging || draggedLastFrame))) return;   // Esc cancels the aim (or skips the scene) instead
         Pause();
     }
 

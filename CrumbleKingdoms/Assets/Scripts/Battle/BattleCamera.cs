@@ -52,6 +52,16 @@ public class BattleCamera : MonoBehaviour {
         if (instant) { center = targetCenter; distance = targetDistance; centerVel = Vector2.zero; distanceVel = 0f; }
     }
 
+    // A shot of a scene: the camera glides there in about `seconds` and stays until the next automatic move.
+    public void Shot(Vector2 at, float far, float seconds) {
+        following = false;
+        userControl = false;
+        overviewAt = -1f;
+        targetCenter = at;
+        targetDistance = far;
+        smooth = seconds * 0.4f;
+    }
+
     public void Overview() {
         if (battle == null) return;
         Bounds b = battle.ArenaBounds();
@@ -122,7 +132,7 @@ public class BattleCamera : MonoBehaviour {
 
     void HandleInput() {
         Mouse m = Mouse.current;
-        if (m == null || TimeFX.Paused) return;
+        if (m == null || TimeFX.Paused || BattleHUD.Cinematic) return;
         float scroll = m.scroll.ReadValue().y;
         if (Mathf.Abs(scroll) > 0.01f && !PointerOverUI()) {
             userControl = true;

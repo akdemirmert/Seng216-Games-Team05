@@ -226,8 +226,14 @@ public class BattleManager : MonoBehaviour {
 
     IEnumerator CheckDefeats() {
         List<(Fortress f, string reason)> fallen = new List<(Fortress, string)>();
-        foreach (Fortress f in fortresses)
-            if (f.ShouldBeDefeated(out string reason)) fallen.Add((f, reason));
+        foreach (Fortress f in fortresses) {
+            if (!f.ShouldBeDefeated(out string reason)) continue;
+            if (EmpressRebirth.Awaits(f)) {              // a rival killed the Empress: she does not stay down
+                SetState(BattleState.Collapse);
+                Banner?.Invoke(f.DisplayName + " defeated!", reason);
+                yield return EmpressRebirth.Play(f);
+            } else fallen.Add((f, reason));
+        }
         if (fallen.Count > 0) {
             SetState(BattleState.Collapse);
             foreach (var x in fallen) {

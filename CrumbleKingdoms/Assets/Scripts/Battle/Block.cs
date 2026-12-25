@@ -176,6 +176,12 @@ public class Block : MonoBehaviour, IDamageable {
     // Counts as lost for the fortress like a block that fell into the sea.
     public void Vanish() { Lose(); }
 
+    // The fortress took on another class's look (the Death Empress's).
+    public void Reskin(HeroClass look) {
+        skin = look;
+        rend.sharedMaterial = BlockVisuals.Get(material, Stage, skin);
+    }
+
     // Time rewind: set health without any hit effects.
     public void RestoreHP(float health) {
         hp = Mathf.Clamp(health, 1f, maxHP);

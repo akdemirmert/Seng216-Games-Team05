@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum HeroClass { Soldier, Wizard, God, Vampire, Alien, Dali, Lich, Gambler, Candidate }
+public enum HeroClass { Soldier, Wizard, God, Vampire, Alien, Dali, Lich, Gambler, Candidate, Empress, DeathEmpress }
 public enum ControllerType { Human, Bot }
 public enum GameMode { Campaign, Duel }
 public enum BlockMaterial { Wood, Stone, Metal, Glass, Ice, Explosive }
@@ -20,11 +20,14 @@ public enum WeaponId {
     MustacheBirds, Anteater, MeltingClocks, PaintedSun,
     GargoyleDive, SkeletonLegion, BoneDragon, BoneHand,
     LuckyDice, DeckOfFate, CoinToss, Roulette,
-    BallotStamp, RallyShout, CampaignBus, Signature
+    BallotStamp, RallyShout, CampaignBus, Signature,
+    PoisonVial, LightBeam, BloodPrice, WatchingEye,
+    ShadowGrasp, Descend, UmbralShell, Exile
 }
 
 public static class Classes {
-    public const int Count = 9;   // number of HeroClass values
+    public const int Count = 11;      // number of HeroClass values
+    public const int Playable = 10;   // the ones a player can pick; the last, DeathEmpress, is what the Empress rises as (EmpressRebirth)
 }
 
 public static class Layers {

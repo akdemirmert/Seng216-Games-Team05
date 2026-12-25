@@ -3,7 +3,7 @@ using UnityEngine;
 // The Lich's weapons: dead and fantastic creatures he raises to fight for him. Each weapon lives in its own file:
 //   LichWeaponsGargoyle.cs    Gargoyle Dive: a stone gargoyle that wakes in mid-air and dives straight down
 //   LichWeaponsSkeletons.cs   Skeleton Legion: a tombstone; three skeletons climb the enemy wall and tear it apart
-//   LichWeaponsDragon.cs      Bone Dragon: a dragon skull; the bone dragon breathes soulfire and stays two more turns
+//   LichWeaponsDragon.cs      Bone Dragon: a dragon skull; the bone dragon breathes soulfire and stays one more turn
 //   LichWeaponsHand.cs        Bone Hand: a giant skeletal hand bursts from the ground, slams down and drags it all under
 // Shared colours, materials, model helpers, effects and his synthesised sounds are below; his own look (commander,
 // block skins, fortress decorations) is in World/LichLook*.cs.

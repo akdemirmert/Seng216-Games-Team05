@@ -51,10 +51,24 @@ public static class GameSession {
     // From the menu the camera dives into the level's planet first; from the result screen or pause menu
     // (retry, next level) the screen simply floods with the planet's atmosphere colour.
     static void EnterBattle() {
+        LoadDice();
         CurrentWorld(out ArenaTheme theme, out bool night);
         if (SpaceBackdrop.Current != null) SpaceBackdrop.Current.Dive(theme, night);
         else SceneFader.Load(BattleScene, SpacePlanet.FloodColor(theme, night), 0.35f, 0.9f);
     }
+
+    // The dice of a campaign level are settled when it is first entered: restarting it brings the same rolls again.
+    static System.Random dice;
+    static int diceLevel = -1, diceSeed;
+
+    static void LoadDice() {
+        dice = null;
+        if (Mode != GameMode.Campaign) return;
+        if (diceLevel != LevelIndex) { diceLevel = LevelIndex; diceSeed = Random.Range(1, int.MaxValue); }
+        dice = new System.Random(diceSeed);
+    }
+
+    public static int RollDie() { return dice != null ? dice.Next(1, 7) : Random.Range(1, 7); }
 
     public static bool HasNextLevel => Mode == GameMode.Campaign && LevelIndex + 1 < LevelDefs.Count;
 

@@ -23,6 +23,7 @@ public class FortressSetup {
     public float x, groundY;         // centre of the base on its island top
     public int facing;               // +1 shoots right, -1 shoots left
     public float commanderHP = 100f;
+    public float forcedHP;           // > 0: the commander has this much whatever his class says
     public Color teamColor;
 }
 
@@ -77,15 +78,15 @@ public static class LevelDefs {
 
     public static readonly LevelDef[] Levels = {
         new LevelDef { name = "First Siege", subtitle = "A wooden outpost guards the shore.", theme = ArenaTheme.Meadow,
-            wind = 0f, skill = 0f, playerHP = 100, enemyHP = 70, playerStyle = FortressStyle.Keep, playerTier = 1,
+            wind = 0f, skill = 0.2f, playerHP = 100, enemyHP = 70, playerStyle = FortressStyle.Keep, playerTier = 1,
             playerIsland = new IslandSpec(-38, -12, 0), playerX = -25,
             enemies = new[] { new EnemyDef(S, FortressStyle.Outpost, 0, 22, 0, 12, 33) } },
         new LevelDef { name = "The Wizard's Watch", subtitle = "A glass-windowed tower on the hill.", theme = ArenaTheme.Meadow,
-            wind = 0.5f, skill = 0.12f, playerHP = 100, enemyHP = 80, playerStyle = FortressStyle.Keep, playerTier = 1,
+            wind = 0.5f, skill = 0.25f, playerHP = 100, enemyHP = 80, playerStyle = FortressStyle.Keep, playerTier = 1,
             playerIsland = new IslandSpec(-38, -12, 0), playerX = -25,
             enemies = new[] { new EnemyDef(W, FortressStyle.Watchtower, 1, 24, 1.5f, 14, 35, glass: true) } },
         new LevelDef { name = "Hall of Thunder", subtitle = "A god waits in a frozen keep.", theme = ArenaTheme.Frost,
-            wind = 0.8f, skill = 0.25f, playerHP = 100, enemyHP = 90, playerStyle = FortressStyle.Keep, playerTier = 1,
+            wind = 0.8f, skill = 0.29f, playerHP = 100, enemyHP = 90, playerStyle = FortressStyle.Keep, playerTier = 1,
             playerIsland = new IslandSpec(-38, -12, 0), playerX = -25,
             enemies = new[] { new EnemyDef(G, FortressStyle.Keep, 1, 24, 0, 13, 36, ice: true) } },
         new LevelDef { name = "Twin Towers", subtitle = "Two towers, one above the other. Now it's 1 v 2.", theme = ArenaTheme.Desert,
@@ -179,7 +180,7 @@ public static class LevelDefs {
             team = 1, name = bot ? "Bot (" + BotDifficultyNames[d] + ")" : "Player 2", heroClass = o.p2Class,
             controller = o.p2Controller, ai = AIProfile.FromSkill(botSkill[d]),
             style = FortressStyle.Keep, tier = 1, glass = true, seed = seed, x = 24, groundY = 0, facing = -1,
-            commanderHP = 100, teamColor = TeamColors[1],
+            commanderHP = 100, forcedHP = o.p2Health200 ? 200 : 0, teamColor = TeamColors[1],
         });
         s.firstTeam = Mathf.Clamp(o.firstTeam, 0, 1);
         s.subtitle += "  ·  " + s.fortresses[s.firstTeam].name + " goes first";
@@ -191,6 +192,7 @@ public class DuelOptions {
     public HeroClass p1Class = HeroClass.Soldier, p2Class = HeroClass.Wizard;
     public ControllerType p2Controller = ControllerType.Bot;
     public int botDifficulty = 1;
+    public bool p2Health200;   // player 2 has 200 health, whatever the class
     public ArenaTheme theme = ArenaTheme.Meadow;
     public bool night;
     public bool wind = true;

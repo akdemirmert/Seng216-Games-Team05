@@ -95,8 +95,8 @@ public class AutoPlaytest : MonoBehaviour {
             List<int> classes = new List<int>();
             int ci = Array.IndexOf(args, "-classes");
             if (ci >= 0 && ci + 1 < args.Length)
-                foreach (string s in args[ci + 1].Split(',')) if (int.TryParse(s, out int c1) && c1 >= 0 && c1 < Classes.Count) classes.Add(c1);
-            if (classes.Count == 0) for (int c = 0; c < Classes.Count; c++) classes.Add(c);
+                foreach (string s in args[ci + 1].Split(',')) if (int.TryParse(s, out int c1) && c1 >= 0 && c1 < Classes.Playable) classes.Add(c1);
+            if (classes.Count == 0) for (int c = 0; c < Classes.Playable; c++) classes.Add(c);
             yield return new WaitForSecondsRealtime(2f);
             yield return bench >= 0 ? Bench(count, classes) : DuelSeries(count, classes);
             Finish("done");
@@ -108,16 +108,41 @@ public class AutoPlaytest : MonoBehaviour {
             Finish("done");
             yield break;
         }
+        if (Array.IndexOf(args, "-empress") >= 0) {   // -empress: both forms of the Empress, her rebirth, her death by her own hand
+            yield return new WaitForSecondsRealtime(2f);
+            yield return Empress();
+            Finish("done");
+            yield break;
+        }
+        if (Array.IndexOf(args, "-exile") >= 0) {   // -exile: who owns which walls after the Death Empress's Exile
+            yield return new WaitForSecondsRealtime(2f);
+            yield return Exile();
+            Finish("done");
+            yield break;
+        }
+        if (Array.IndexOf(args, "-health") >= 0) {   // -health: the duel page's 200 HP switch, on and off
+            yield return new WaitForSecondsRealtime(2f);
+            yield return HealthSwitch(true);
+            yield return HealthSwitch(false);
+            Finish("done");
+            yield break;
+        }
+        if (Array.IndexOf(args, "-changes") >= 0) {   // -changes: the changes after the Milestone 2 playtests
+            yield return new WaitForSecondsRealtime(2f);
+            yield return Changes();
+            Finish("done");
+            yield break;
+        }
         bool quick = Array.IndexOf(args, "-quick") >= 0;
         int only = Array.IndexOf(args, "-only");
         if (only >= 0 && only + 1 < args.Length && int.TryParse(args[only + 1], out int c0)) {
             yield return new WaitForSecondsRealtime(2f);
-            yield return WeaponDuel(Mathf.Clamp(c0, 0, Classes.Count - 1));
+            yield return WeaponDuel(Mathf.Clamp(c0, 0, Classes.Playable - 1));
             Finish("done");
             yield break;
         }
         yield return Menus();
-        for (int c = 0; c < Classes.Count; c += quick ? 2 : 1) yield return WeaponDuel(c);
+        for (int c = 0; c < Classes.Playable; c += quick ? 2 : 1) yield return WeaponDuel(c);
         if (!quick) {
             yield return HumanTurn();
             yield return GamblerChoices();
@@ -146,7 +171,7 @@ public class AutoPlaytest : MonoBehaviour {
     IEnumerator WeaponDuel(int c) {
         GameSession.AutoPlay = true;
         GameSession.Duel = new DuelOptions {
-            p1Class = (HeroClass)c, p2Class = (HeroClass)((c + 1) % Classes.Count), p2Controller = ControllerType.Bot, botDifficulty = 2,
+            p1Class = (HeroClass)c, p2Class = (HeroClass)((c + 1) % Classes.Playable), p2Controller = ControllerType.Bot, botDifficulty = 2,
             theme = (ArenaTheme)((c * 2 + 1) % 5), night = c == 2, wind = c != 0, seed = 11 + c,
         };
         forceSlots = true;
@@ -216,6 +241,243 @@ public class AutoPlaytest : MonoBehaviour {
         GameSession.AutoPlay = true;
     }
 
+    // The Empress as a player has her: her four weapons, a rival's killing blow, the rebirth frame by frame, the Death
+    // Empress's four weapons (Exile twice, the second time in a 1 v 3), then a death by Blood Price that must stick.
+    IEnumerator Empress() {
+        TimeFX.Speed = 1f;
+        MainMenuUI ui = FindAnyObjectByType<MainMenuUI>();
+        if (ui != null) foreach (string panel in new[] { "class", "duel" }) { ui.Show(panel); yield return new WaitForSecondsRealtime(1.3f); yield return Shot("e00_" + panel); }
+        yield return EmpressBattle(() => {
+            GameSession.Mode = GameMode.Duel;
+            GameSession.Duel = new DuelOptions { p1Class = HeroClass.Empress, p2Class = HeroClass.Soldier, p2Controller = ControllerType.Bot, botDifficulty = 1, theme = ArenaTheme.Meadow, night = false, wind = false, seed = 12, firstTeam = 0 };
+        });
+        BattleManager bm = BattleManager.I;
+        Fortress me = bm.fortresses[0];
+        int[] order = { 0, 1, 3, 2 };
+        for (int i = 0; i < order.Length && Alive(bm) && bm.State != BattleState.Finished; i++) { if (me.CommanderAlive) me.commander.hp = me.commander.maxHP; yield return EmpressTurn(bm, order[i], "e1" + i); }
+        yield return EmpressKill(bm, me, "e2");
+        for (int i = 0; i < 4 && Alive(bm) && bm.State != BattleState.Finished; i++) {
+            foreach (Fortress x in bm.fortresses) if (x.CommanderAlive) x.commander.hp = x.commander.maxHP;
+            if (me.CommanderAlive) me.commander.hp = me.commander.maxHP = 900f;   // the scenario is about the weapons, not about surviving
+            yield return EmpressTurn(bm, i, "e3" + i);
+            notes.Add("after weapon " + i + ": her x " + me.commander.transform.position.x.ToString("0.0") + " facing " + me.Facing + ", foe x " + bm.fortresses[1].commander.transform.position.x.ToString("0.0") + " hp " + bm.fortresses[1].commander.hp.ToString("0.0") + " blocks " + bm.fortresses[1].blocks.Count);
+        }
+        yield return EmpressTurn(bm, 0, "e34");   // from his island, looking back
+
+        yield return EmpressBattle(() => { GameSession.Mode = GameMode.Campaign; GameSession.LevelIndex = 7; GameSession.PlayerClass = HeroClass.Empress; });
+        bm = BattleManager.I;
+        me = bm.fortresses[0];
+        yield return EmpressKill(bm, me, "e4");
+        if (me.CommanderAlive) me.commander.hp = me.commander.maxHP = 900f;
+        yield return EmpressTurn(bm, 3, "e43");
+        yield return EmpressTurn(bm, 1, "e44");
+        yield return EmpressTurn(bm, 2, "e45");
+
+        yield return EmpressBattle(() => { GameSession.Mode = GameMode.Campaign; GameSession.LevelIndex = 0; GameSession.PlayerClass = HeroClass.Empress; });
+        bm = BattleManager.I;
+        me = bm.fortresses[0];
+        me.commander.hp = 9f;
+        yield return EmpressTurn(bm, 2, "e50");
+        yield return new WaitForSecondsRealtime(3f);
+        yield return Shot("e59_own_hand");
+        notes.Add("death by her own hand: alive " + me.CommanderAlive + ", class " + me.HeroClass + ", battle " + bm.State);
+    }
+
+    // Clicks the duel page's 200 HP switch and Start Duel as a player would; then player 2 rises as the Death Empress.
+    IEnumerator HealthSwitch(bool on) {
+        if (SceneManager.GetActiveScene().name != GameSession.MenuScene) GameSession.ToMenu();
+        yield return WaitFor(() => SceneManager.GetActiveScene().name == GameSession.MenuScene && FindAnyObjectByType<MainMenuUI>() != null, 20f);
+        yield return new WaitForSecondsRealtime(1f);
+        FindAnyObjectByType<MainMenuUI>().Show("duel");
+        yield return new WaitForSecondsRealtime(1.3f);
+        UISwitch s = null;
+        foreach (UISwitch x in FindObjectsByType<UISwitch>()) if (x.transform.parent.GetComponentInChildren<TMPro.TextMeshProUGUI>().text == "200 HP") s = x;
+        notes.Add("switch found " + (s != null) + ", was " + s.Value);
+        s.GetComponent<UIButton>().onClick();
+        yield return new WaitForSecondsRealtime(0.5f);
+        yield return Shot("h_" + (on ? "on" : "off"));
+        UIButton start = null;
+        foreach (UIButton b in FindObjectsByType<UIButton>()) { var t = b.GetComponentInChildren<TMPro.TextMeshProUGUI>(); if (t != null && t.text == "Start Duel") start = b; }
+        yield return LoadBattle(() => start.onClick());
+        yield return new WaitForSecondsRealtime(1f);
+        Commander a = BattleManager.I.fortresses[0].commander, c = BattleManager.I.fortresses[1].commander;
+        notes.Add("switch " + (on ? "on" : "off") + ": player 1 " + a.fortress.HeroClass + " " + a.hp + "/" + a.maxHP + ", player 2 " + c.fortress.HeroClass + " " + c.hp + "/" + c.maxHP);
+        yield return Shot("h_battle_" + (on ? "on" : "off"));
+        c.RiseAs(HeroClass.DeathEmpress, c.transform.position);
+        notes.Add("  risen as the Death Empress " + c.hp + "/" + c.maxHP);
+    }
+
+    // She changes places with a Soldier bot. Then her Grasp must eat the walls he stands before, his shots must hit the
+    // walls she stands in, a rewind must undo it, and a second Exile must bring both home.
+    IEnumerator Exile() {
+        TimeFX.Speed = 1f;
+        yield return EmpressBattle(() => {
+            GameSession.Mode = GameMode.Duel;
+            GameSession.Duel = new DuelOptions { p1Class = HeroClass.Empress, p2Class = HeroClass.Soldier, p2Controller = ControllerType.Bot, botDifficulty = 1, theme = ArenaTheme.Meadow, night = false, wind = false, seed = 12, firstTeam = 0 };
+        });
+        BattleManager bm = BattleManager.I;
+        Fortress me = bm.fortresses[0], foe = bm.fortresses[1];
+        me.commander.RiseAs(HeroClass.DeathEmpress, me.commander.transform.position);
+        me.commander.hp = me.commander.maxHP = 900f;
+        GameSession.ForcedSlot = 0;       // the Soldier's plain throw
+        void hit(Projectile p, Vector3 at) {
+            if (p.owner != foe) return;
+            Block wall = null;
+            foreach (Collider c in Physics.OverlapSphere(at, 0.6f)) { Block b = c.GetComponentInParent<Block>(); if (b != null) { wall = b; break; } }
+            notes.Add("  his " + p.name + " hits at x " + at.x.ToString("0.0") + ": " + (wall == null ? "no wall" : "a wall of player " + (wall.fortress.index + 1)));
+        }
+        Projectile.AnyImpact += hit;
+        notes.Add("start: " + Sides(me, foe));
+        yield return WaitFor(() => bm.State == BattleState.Aiming && bm.Human.Active != null, 60f);
+        BattleSnapshot before = BattleSnapshot.Take(bm);
+        int walls = me.blocks.Count; float health = foe.commander.hp;
+        yield return EmpressTurn(bm, 3, "x0");
+        notes.Add("Exile: " + (health - foe.commander.hp).ToString("0.0") + " damage, " + (walls - foe.blocks.Count) + " blocks broken");
+        notes.Add("after Exile: " + Sides(me, foe));
+        for (int i = 0; i < 2; i++) {
+            float hp = 0f; int his = 0, hers = 0;
+            yield return WaitFor(() => bm.State == BattleState.Aiming && bm.Human.Active != null, 60f);
+            foe.commander.hp = foe.commander.maxHP; hp = foe.commander.hp; his = foe.blocks.Count; hers = me.blocks.Count;
+            notes.Add("his turn is over: " + Sides(me, foe));
+            yield return EmpressTurn(bm, 0, "x1" + i);
+            notes.Add("Grasp took " + (his - foe.blocks.Count) + " of his blocks, " + (hers - me.blocks.Count) + " of hers, " + (hp - foe.commander.hp).ToString("0") + " health");
+            if (!foe.CommanderAlive) yield break;
+        }
+        foe.commander.hp = health = foe.commander.maxHP; walls = me.blocks.Count;
+        yield return EmpressTurn(bm, 3, "x2");
+        notes.Add("Exile: " + (health - foe.commander.hp).ToString("0.0") + " damage, " + (walls - foe.blocks.Count) + " blocks broken");
+        notes.Add("after the second Exile: " + Sides(me, foe));
+        yield return WaitFor(() => bm.State == BattleState.Aiming && bm.Human.Active != null, 60f);
+        yield return EmpressTurn(bm, 3, "x3");
+        yield return WaitFor(() => bm.State == BattleState.Aiming && bm.Human.Active != null, 60f);
+        notes.Add("after the third Exile: " + Sides(me, foe));
+        before.Restore(null);
+        yield return new WaitForSecondsRealtime(1.5f);
+        notes.Add("rewound to the start: " + Sides(me, foe));
+        yield return Shot("x4_rewound");
+        Projectile.AnyImpact -= hit;
+        GameSession.ForcedSlot = -1;
+    }
+
+    static string Sides(Fortress a, Fortress b) {
+        string one(Fortress f) {
+            float x = 0f;
+            foreach (Block k in f.blocks) x += k.transform.position.x / f.blocks.Count;
+            return f.HeroClass + " x " + f.commander.transform.position.x.ToString("0.0") + " facing " + f.Facing + ", her/his " + f.blocks.Count + " blocks round x " + x.ToString("0.0") + ", base x " + f.transform.position.x.ToString("0") + ", walls " + (f.Integrity * 100f).ToString("0") + " %";
+        }
+        return one(a) + " | " + one(b);
+    }
+
+    IEnumerator EmpressBattle(Action setup) {
+        GameSession.AutoPlay = false;
+        setup();
+        yield return LoadBattle(() => SceneFader.Load(GameSession.BattleScene));
+        yield return new WaitForSecondsRealtime(0.5f);
+        foreach (Fortress f in BattleManager.I.fortresses) Debug.Log("[Siege] starts: player " + (f.index + 1) + " " + f.HeroClass + " hp " + f.commander.hp + "/" + f.commander.maxHP);
+        for (int i = 1; i < BattleManager.I.fortresses.Count; i++) BattleManager.I.fortresses[i].commander.hp = BattleManager.I.fortresses[i].commander.maxHP = 900f;   // they have to live to the last picture
+    }
+
+    // One turn of hers with weapon `slot`, aimed at the nearest enemy commander, photographed as it goes.
+    IEnumerator EmpressTurn(BattleManager bm, int slot, string tag) {
+        yield return WaitFor(() => !Alive(bm) || bm.State == BattleState.Finished || (bm.State == BattleState.Aiming && bm.Human.Active != null), 60f);
+        if (!Alive(bm) || bm.State == BattleState.Finished || bm.Human.Active == null) { notes.Add(tag + ": no turn (" + (Alive(bm) ? bm.State.ToString() : "gone") + ")"); yield break; }
+        Fortress me = bm.Human.Active;
+        me.cooldowns[slot] = 0;
+        bm.Human.SelectSlot(slot);
+        WeaponDef def = me.SelectedWeapon;
+        Commander foe = EmpressKit.NearestEnemy(me);
+        if (me.displaced && foe != null) me.Face(foe.transform.position.x >= me.commander.transform.position.x ? 1 : -1);
+        Vector3 v = new Vector3(me.Facing, 1f, 0f);
+        if (foe != null && !def.selfCast) Ballistics.Solve(me.LaunchOrigin, foe.AimPoint, def, 0f, false, out v);
+        bm.Human.SimulateAim(def.selfCast ? 60f : Ballistics.AngleOf(v, me.Facing), Mathf.InverseLerp(def.minSpeed, def.maxSpeed, v.magnitude));
+        yield return new WaitForSecondsRealtime(0.9f);
+        yield return Shot(tag + "_" + def.name + "_0_aim");
+        bm.Human.SimulateAim(def.selfCast ? 60f : Ballistics.AngleOf(v, me.Facing), Mathf.InverseLerp(def.minSpeed, def.maxSpeed, v.magnitude));
+        bm.Human.SimulateFire();
+        float start = Time.time;
+        foreach (float at in new[] { 0.2f, 0.5f, 0.8f, 1.1f, 1.5f, 1.9f, 2.4f, 3f }) {
+            while (Time.time < start + at) yield return null;
+            yield return Shot(tag + "_" + def.name + "_" + Mathf.RoundToInt(at * 10f).ToString("00"));
+        }
+        yield return WaitFor(() => !Alive(bm) || bm.State != BattleState.Resolving, 30f);
+        notes.Add(tag + " " + def.name + " done, errors so far " + errors);
+    }
+
+    IEnumerator EmpressKill(BattleManager bm, Fortress me, string tag) {
+        yield return WaitFor(() => !Alive(bm) || (bm.State == BattleState.Aiming && bm.Human.Active != null), 60f);
+        if (!Alive(bm)) yield break;
+        bm.Human.SelectSlot(0);
+        bm.Human.SimulateAim(20f, 0f);
+        bm.Human.SimulateFire();
+        yield return new WaitForSeconds(0.5f);
+        me.commander.shield = null;
+        me.commander.ApplyDamage(new DamageInfo(999f, DamageType.Explosion, me.commander.AimPoint, bm.fortresses[1], new Vector3(-8f, 6f, 0f)));
+        notes.Add(tag + " killed: awaits " + EmpressRebirth.Awaits(me));
+        yield return WaitFor(() => VoidRealm.I != null && VoidRealm.I.scene, 20f);
+        float start = Time.unscaledTime;
+        for (int i = 0; i < 60 && Alive(bm) && VoidRealm.I != null && VoidRealm.I.scene; i++) {
+            yield return Shot(tag + "_rise_" + i.ToString("00") + "_" + Mathf.RoundToInt((Time.unscaledTime - start) * 10f).ToString("000"));
+            yield return new WaitForSecondsRealtime(0.12f);
+        }
+        notes.Add(tag + " risen: alive " + me.CommanderAlive + ", class " + me.HeroClass + ", hp " + me.commander.hp + ", song at " + (VoidRealm.I != null ? VoidRealm.I.SongTime.ToString("0.00") : "-") + ", scene took " + (Time.unscaledTime - start).ToString("0.0") + " s");
+        yield return new WaitForSecondsRealtime(1.2f);
+        yield return Shot(tag + "_after");
+    }
+
+    // A drowned enemy must not pull the camera away, a restarted level must repeat its dice, the bone dragon strikes once more.
+    IEnumerator Changes() {
+        TimeFX.Speed = 1f;
+        GameSession.AutoPlay = false;
+        GameSession.PlayerClass = HeroClass.Soldier;
+        yield return LoadBattle(() => GameSession.StartCampaignLevel(3));
+        BattleManager bm = BattleManager.I;
+        Transform cam = Camera.main.transform;
+        yield return MyTurn(bm);
+        yield return new WaitForSecondsRealtime(2f);
+        notes.Add("camera before: " + cam.position.ToString("0.0"));
+        yield return Shot("m0_before");
+        Commander foe = bm.fortresses[1].commander;
+        foe.rb.position = foe.transform.position = new Vector3(-4f, World.WaterY + 1f, 0f);
+        yield return new WaitForSeconds(1.5f);
+        notes.Add("enemy A in the sea: dead " + foe.dead + " (" + foe.deathCause + ")");
+        for (int turn = 1; turn <= 2; turn++) {
+            bm.fortresses[0].commander.hp = bm.fortresses[0].commander.maxHP = 900f;
+            bm.Human.SelectSlot(1);
+            bm.Human.SimulateAim(20f, 0f);
+            bm.Human.SimulateFire();
+            yield return new WaitForSeconds(1f);
+            yield return MyTurn(bm);
+            yield return new WaitForSecondsRealtime(3f);
+            notes.Add("camera on turn " + turn + " after: " + cam.position.ToString("0.0") + ", state " + bm.State + ", body at y " + (foe != null ? foe.transform.position.y.ToString("0") : "gone"));
+            yield return Shot("m" + turn + "_after");
+        }
+
+        string dice() { string r = ""; for (int i = 0; i < 6; i++) r += GameSession.RollDie(); return r; }
+        yield return LoadBattle(() => GameSession.StartCampaignLevel(0));
+        string first = dice();
+        yield return LoadBattle(GameSession.Restart);
+        string again = dice();
+        yield return LoadBattle(() => GameSession.StartCampaignLevel(1));
+        notes.Add("dice of level 1: " + first + ", after a restart: " + again + ", of level 2: " + dice());
+
+        yield return EmpressBattle(() => {
+            GameSession.Mode = GameMode.Duel;
+            GameSession.Duel = new DuelOptions { p1Class = HeroClass.Lich, p2Class = HeroClass.Soldier, p2Controller = ControllerType.Bot, botDifficulty = 0, theme = ArenaTheme.Meadow, night = false, wind = false, seed = 11, firstTeam = 0 };
+        });
+        bm = BattleManager.I;
+        Fortress me = bm.fortresses[0];
+        me.commander.hp = me.commander.maxHP = 900f;
+        for (int turn = 0; turn < 3; turn++) {
+            yield return MyTurn(bm);
+            notes.Add("dragon, my turn " + turn + ": " + (BoneDragon.Of(me) != null ? "alive" : "none") + ", enemy fortress " + (100f * bm.fortresses[1].Integrity).ToString("0") + " %");
+            if (turn == 0) yield return EmpressTurn(bm, 2, "m3"); else { bm.Human.SelectSlot(0); bm.Human.SimulateAim(20f, 0f); bm.Human.SimulateFire(); yield return new WaitForSeconds(1f); }
+        }
+    }
+
+    static IEnumerator MyTurn(BattleManager bm) {
+        yield return WaitFor(() => !Alive(bm) || bm.State == BattleState.Finished || (bm.State == BattleState.Aiming && bm.Human.Active != null), 90f);
+    }
+
     // A whole bot-vs-bot duel to the end, for the result screen and balance (turn count).
     IEnumerator FullDuel() {
         GameSession.AutoPlay = true;
@@ -245,7 +507,7 @@ public class AutoPlaytest : MonoBehaviour {
 
     IEnumerator CampaignLevel(int level) {
         GameSession.AutoPlay = true;
-        GameSession.PlayerClass = (HeroClass)(level % Classes.Count);
+        GameSession.PlayerClass = (HeroClass)(level % Classes.Playable);
         yield return LoadBattle(() => GameSession.StartCampaignLevel(level));
         BattleManager bm = BattleManager.I;
         yield return new WaitForSecondsRealtime(0.9f);
@@ -344,7 +606,7 @@ public class AutoPlaytest : MonoBehaviour {
         foreach (int c in classes) {
             int won = 0, played = 0;
             List<string> pairs = new List<string>();
-            for (int o = 0; o < Classes.Count; o++) {
+            for (int o = 0; o < Classes.Playable; o++) {
                 if (o == c) continue;
                 int w = 0, l = 0, d = 0;
                 for (int g = 0; g < games; g++) {
