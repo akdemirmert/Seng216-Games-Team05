@@ -4,7 +4,7 @@
 
 Mert AKDEMİR · Mehmet BELEN · Cem ÇİFTÇİ · Ahmet Buğra KARA · Derviş Can TAM
 
-A turn-based physics artillery game made in Unity 6.6 for the physics-game chapter
+A turn-based, physics-based castle destruction game made in Unity 6.6 for the physics-game chapter
 (physics, collisions, mouse interaction, levels, game state management), inspired by
 catapult and artillery games such as *Crossbows and Catapults*, *Worms* and *Scorched Earth*.
 
