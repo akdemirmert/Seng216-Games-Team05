@@ -187,8 +187,7 @@ public class Fortress : MonoBehaviour {
     public Bounds GetBounds() {
         Bounds b = new Bounds(transform.position + Vector3.up, Vector3.one * 2f);
         foreach (Block bl in blocks) if (bl != null && bl.IsAlive) b.Encapsulate(bl.rend.bounds);
-        // A defeated commander is left out: one who sinks into the sea would drag the camera's view down with him.
-        if (commander != null && !commander.dead) b.Encapsulate(commander.transform.position + Vector3.up * 2f);
+        if (commander != null) b.Encapsulate(commander.transform.position + Vector3.up * 2f);
         return b;
     }
 

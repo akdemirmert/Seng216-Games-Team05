@@ -8,13 +8,25 @@ public class CommanderRig : MonoBehaviour {
     public Transform body, head, armPivot, hand, prop;
     public Renderer[] renderers;
     public float armRest = -25f;
+    public float girth = 0.32f;                   // from his middle to his side, as wide as his capsule: dead, he lies on that
 
     static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
     MaterialPropertyBlock mpb;
     Coroutine flashing;
 
-    public void SetArm(float deg) {
-        if (armPivot != null) armPivot.localRotation = Quaternion.Euler(0f, 0f, deg);
+    public float Arm { get; private set; }        // how the throwing arm was last set
+    public bool runs;                             // a small runner or a silhouette: the arm turns just as it is told
+
+    // 0 = hanging, 90 = at the enemy, 180 = up; `reach` swings it towards the viewer. The arm grows out of the shoulder, so where his chest
+    // or his head would be in its way it comes forward by itself, and straight up it stays beside the head.
+    public void SetArm(float deg, float reach = 0f) {
+        Arm = deg;
+        if (armPivot == null) return;
+        Quaternion turn = Quaternion.Euler(reach, 0f, runs || deg < 150f ? deg : 150f + 0.12f * (deg - 150f));
+        Vector3 d = turn * Vector3.down;
+        float front = runs ? 0f : deg < 0f ? 0.9f * Mathf.InverseLerp(0f, -45f, deg) : 0.4f * Mathf.InverseLerp(100f, 150f, deg);
+        if (front > 0f && d.z > -front) turn = Quaternion.FromToRotation(d, new Vector3(d.x, d.y, -front)) * turn;
+        armPivot.localRotation = turn;
     }
 
     public void Flash(Color c, float seconds) {
@@ -37,9 +49,11 @@ public class CommanderRig : MonoBehaviour {
             }
             yield return null;
         }
-        foreach (Renderer r in renderers) if (r != null) r.SetPropertyBlock(null);
-        flashing = null;
+        Plain();
     }
+
+    void Plain() { foreach (Renderer r in renderers) if (r != null) r.SetPropertyBlock(null); flashing = null; }
+    void OnDisable() { if (flashing != null) Plain(); }                  // hidden in the middle of a flash: it would stay red
 
     public void SetDead() {
         if (head != null) head.localRotation = Quaternion.Euler(0f, 0f, 25f);
@@ -71,6 +85,7 @@ public class Commander : MonoBehaviour, IDamageable {
     public CommanderRig rig;
 
     public event Action<Commander> Died;
+    public event Action<float> Hurt;     // health just lost
 
     public float launchHeight = 2.05f;   // set from the blueprint: shots leave above the chamber roof
 
@@ -80,7 +95,9 @@ public class Commander : MonoBehaviour, IDamageable {
     public Fortress Owner => fortress;
     public bool IsAlive => this != null && !dead;
     public Vector3 AimPoint => transform.position + Vector3.up * 0.85f;
-    public Vector3 LaunchPoint => transform.position + new Vector3(0.45f * fortress.Facing, launchHeight, 0f);
+    public Vector3 LaunchPoint => titan != null ? titan.LaunchPoint : transform.position + new Vector3(0.45f * fortress.Facing, launchHeight, 0f);
+
+    [NonSerialized] public Titan titan;      // the other self behind him: that one aims and throws, this one takes the blows
 
     float spawnTime, hurtSfxTime;
     bool splashed;
@@ -129,6 +146,7 @@ public class Commander : MonoBehaviour, IDamageable {
         float amount = Mathf.Min(d.amount, hp);
         hp -= amount;
         if (d.source != null && d.source != fortress) d.source.damageDealt += amount;
+        Hurt?.Invoke(amount);
         if (amount >= 1f)
             VFX.FloatingText(transform.position + Vector3.up * 2.4f, "-" + Mathf.RoundToInt(amount), new Color(1f, 0.38f, 0.32f),
                              Mathf.Clamp(0.8f + amount / 60f, 0.8f, 1.7f));
@@ -166,8 +184,13 @@ public class Commander : MonoBehaviour, IDamageable {
                 VFX.Splash(new Vector3(transform.position.x, World.WaterY, 0f), 1.2f);
                 SFX.Play(SoundId.Splash, transform.position);
             }
-            Die("Swept away by the sea");
+            Die(Battleground.I != null ? Battleground.I.Fate : "Swept away by the sea");
         }
+    }
+
+    // Who is wider than the capsule would sink into the floor when he lies on it, so the figure comes up by the difference.
+    void LateUpdate() {
+        if (rig != null) rig.transform.localPosition = dead ? new Vector3(transform.InverseTransformDirection(Vector3.up).x * (rig.girth - col.radius), 0f, 0f) : Vector3.zero;
     }
 
     public void Die(string cause) {
@@ -239,15 +262,17 @@ public class Commander : MonoBehaviour, IDamageable {
 
     // ------------------------------------------------------------------ animation
     public void SetAim(float angleDeg) {
+        if (titan != null) { titan.Aim(angleDeg); return; }
         if (rig != null && IsAlive && throwing == null) rig.SetArm(Mathf.Clamp(angleDeg, -30f, 95f) + 90f);
     }
 
     public void ResetPose() {
+        if (titan != null) { titan.Rest(); return; }
         if (rig != null && IsAlive && throwing == null) rig.SetArm(rig.armRest);
     }
 
     public void PlayThrow() {
-        if (rig == null || !IsAlive) return;
+        if (rig == null || !IsAlive || titan != null) return;
         if (throwing != null) StopCoroutine(throwing);
         throwing = StartCoroutine(ThrowRoutine());
     }
@@ -256,7 +281,7 @@ public class Commander : MonoBehaviour, IDamageable {
     IEnumerator ThrowRoutine() {
         float[] keys = { 215f, 235f, 40f, rig.armRest };
         float[] times = { 0.08f, 0.1f, 0.12f, 0.3f };
-        float from = rig.armPivot != null ? rig.armPivot.localEulerAngles.z : 0f;
+        float from = rig.Arm;
         for (int k = 0; k < keys.Length; k++) {
             float t = 0f;
             while (t < times[k]) {

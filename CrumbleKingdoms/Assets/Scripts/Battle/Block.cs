@@ -117,6 +117,8 @@ public class Block : MonoBehaviour, IDamageable {
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
         rb.linearDamping = 0.05f;
         rb.angularDamping = 0.2f;
+        rb.solverIterations = 120;        // with the usual 12 a tall tower creeps sideways once it is awake, until it falls over by itself
+        rb.solverVelocityIterations = 30;
 
         Block b = go.AddComponent<Block>();
         b.material = spec.mat;

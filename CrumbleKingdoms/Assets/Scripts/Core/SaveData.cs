@@ -27,7 +27,7 @@ public static class SaveData {
     }
 
     public static HeroClass LastClass {
-        get { return (HeroClass)Mathf.Clamp(PlayerPrefs.GetInt(KeyClass, 0), 0, Classes.Playable - 1); }
+        get { int c = PlayerPrefs.GetInt(KeyClass, 0); return c == (int)HeroClass.LoversHim ? HeroClass.LoversHim : (HeroClass)Mathf.Clamp(c, 0, Classes.Playable - 1); }
         set { PlayerPrefs.SetInt(KeyClass, (int)value); PlayerPrefs.Save(); }
     }
 

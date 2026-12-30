@@ -14,16 +14,17 @@ public static class Explosion {
     public static event System.Action<Vector3, float> Blasted;
 
     // force: velocity change (m/s) given to a 1 kg body at the centre; heavier bodies move less (mass^0.6).
+    // onCommanders: share of the damage that commanders take (blocks always take all of it).
     public static void Create(Vector3 pos, float radius, float damage, float force, Fortress source,
                               DamageType type = DamageType.Explosion, BlastStyle style = BlastStyle.Fire,
-                              float upward = 0.35f, bool effects = true) {
+                              float upward = 0.35f, bool effects = true, float onCommanders = 1f) {
         Blasted?.Invoke(pos, radius);
         Push(pos, radius, force, upward, out List<(IDamageable target, float falloff, Vector3 point)> hits);
         foreach (var h in hits) {
             if (h.target == null || !h.target.IsAlive) continue;
             Vector3 dir = h.point - pos;
             dir = dir.sqrMagnitude > 1e-4f ? dir.normalized : Vector3.up;
-            h.target.ApplyDamage(new DamageInfo(damage * h.falloff, type, h.point, source, dir * force * h.falloff));
+            h.target.ApplyDamage(new DamageInfo(damage * h.falloff * (h.target is Commander ? onCommanders : 1f), type, h.point, source, dir * force * h.falloff));
         }
         if (!effects) return;
         VFX.Explosion(pos, radius, style);

@@ -85,7 +85,7 @@ public class GamblerCoinToss : Projectile {
     void Land(Vector3 point, Vector3 normal) {
         if (point.y < World.WaterY) { Sink(); return; }   // it struck the island's foot under the waterline
         landed = true;
-        LichKit.Freeze(this);
+        Halt();
         normal.z = 0f;
         Vector3 spot = point + (normal.sqrMagnitude > 1e-4f ? normal.normalized : Vector3.up) * BodyRadius;
         spot.z = 0f;

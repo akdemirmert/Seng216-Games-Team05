@@ -87,11 +87,14 @@ public class BotShotController : MonoBehaviour {
     // only renewed: not worth a turn.
     static bool Worthwhile(Fortress f, int slot) {
         WeaponId id = f.Weapon(slot).id;
+        if (CopyWatch.Catcher(f, id) != null && UnityEngine.Random.value < 0.6f) return false;     // the Professor is looking
         if (id == WeaponId.BoneDragon) return BoneDragon.Of(f) == null;
         if (id == WeaponId.LuckyDice) return GamblerLuck.Of(f) == null;
         if (id == WeaponId.RallyShout) return CandidateShield.On(f) == null;
         if (id == WeaponId.WatchingEye) return EmpressEye.Of(f) == null;
         if (id == WeaponId.UmbralShell) return EmpressShell.Of(f) == null;
+        if (id == WeaponId.OathShield) return OathWall.Of(f) == null;
+        if (id == WeaponId.Swallow) return DevourerMaw.Of(f) == null;
         if (id == WeaponId.BloodPrice) return f.CommanderAlive && f.commander.hp > 20f && UnityEngine.Random.value < 0.3f;   // she wants to be killed, but not by herself
         return true;
     }
@@ -102,6 +105,8 @@ public class BotShotController : MonoBehaviour {
         if (def.id == WeaponId.SkeletonLegion) return Tombstone.BotAim(f, target);
         if (def.id == WeaponId.GargoyleDive && target.CommanderAlive)   // over him, above the roof: it wakes there and dives
             return new Vector3(target.commander.AimPoint.x, target.TopPoint.y + 3f, 0f);
+        // The sheet shoots off level: it is let go in front of the walls, as high as the commander.
+        if (def.id == WeaponId.AttendanceSheet && target.CommanderAlive) return target.commander.AimPoint - Vector3.right * f.Facing * 9f;
         return target.CommanderAlive ? target.commander.AimPoint : target.TopPoint;
     }
 
@@ -111,6 +116,8 @@ public class BotShotController : MonoBehaviour {
             case WeaponId.MeteorOrb: return 1f;
             case WeaponId.VoidOrb: return 1.2f;
             case WeaponId.Gjallarhorn: return 0.8f;
+            case WeaponId.ForkBomb: return 5f;
+            case WeaponId.LoveLetter: return 7f;
             default: return 0f;
         }
     }

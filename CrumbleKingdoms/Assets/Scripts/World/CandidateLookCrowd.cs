@@ -56,7 +56,7 @@ public class CandidateCrowd : MonoBehaviour {
 
     // Ground at about the fortress's own level at x (not the sea, not a terrace above or below).
     static bool Level(float x, float floorY, out float y) {
-        return LichKit.GroundAt(x, out y) && Mathf.Abs(y - floorY) <= 1.2f;
+        return World.GroundAt(x, out y) && Mathf.Abs(y - floorY) <= 1.2f;
     }
 
     void Update() {

@@ -14,7 +14,7 @@ public class EmpressRebirth : MonoBehaviour {
     const float Rises = VoidRealm.Drop, Ends = Rises + 5.8f, Shut = 9.72f;
     const float LiftHeight = 3.4f;
     // The heart in the song's opening: it beats faster and faster up to the drop.
-    static readonly float[] Beats = { 0.96f, 1.51f, 2.23f, 2.95f, 3.49f, 4.04f, 4.76f, 5.3f, 5.84f, 6.39f, 6.93f, 7.47f, 7.83f, 8.37f, 8.92f };
+    static readonly float[] Beats = { 0.91f, 1.57f, 2.21f, 2.87f, 3.52f, 4.1f, 4.72f, 5.29f, 5.86f, 6.41f, 6.91f, 7.42f, 7.92f, 8.37f, 8.86f };
 
     Fortress f;
     Commander her;
@@ -43,7 +43,7 @@ public class EmpressRebirth : MonoBehaviour {
     bool At(float when) { return last < when && t >= when; }
 
     IEnumerator Run() {
-        feet = StandingPlace();
+        feet = StandingPlace(f);
         corpse = her.transform.position;
         if (corpse.y < World.WaterY + 0.6f) corpse = feet;                  // the sea gives her back
         lying = her.transform.rotation;
@@ -72,15 +72,15 @@ public class EmpressRebirth : MonoBehaviour {
             if (At(0.4f)) { realm.fadeWanted = 1f; realm.fadeSpeed = 0.34f; cinema.Bars(true); if (cam != null) cam.Shot(stage + Vector2.up * 6f, 34f, 6f); }
             foreach (float b in Beats) if (At(b)) Beat();
             if (At(1.2f)) EmpressSounds.Play(EmpressSounds.Whisper, null, 0.45f, 0.8f);
-            if (At(3.49f)) { realm.OpenEye(0, 0.9f, 0.55f); realm.warp = 0.2f; }              // the sky is cut: one tear opens slowly...
-            if (At(4.76f)) { realm.OpenEye(1, 8f, 0.3f); realm.warp = 0.35f; realm.Impact(); }   // ...the other all at once
-            if (At(5.3f)) seal = PentagramFx.Spawn(corpse + new Vector3(0f, 2.6f, 1.4f), 3.6f, 4.3f, 60f, 10f, new Color(1.9f, 0.04f, 0.09f), default, 0f, 4.2f);
-            if (At(5.84f)) { realm.stareAt = corpse; realm.OpenSmall(1); EmpressSounds.Play(EmpressSounds.Whisper, null, 0.8f); }
-            if (At(6.39f)) { realm.Pupils(0.9f); if (cam != null) cam.Shot(stage + Vector2.up * 4.4f, 25f, 4.5f); }
-            if (At(6.93f)) { realm.OpenSmall(2); realm.red = 0.4f; }
-            if (At(7.47f) || At(8.37f)) Slice();
-            if (At(7.83f)) { realm.OpenSmall(3); realm.red = 0.7f; EmpressSounds.Play(EmpressSounds.Whisper, null, 1f, 1.2f); }
-            if (At(8.92f)) { Slice(); realm.OpenSmall(9); realm.stareAt = null; realm.atCamera = true; realm.Pupils(0f); realm.warp = 0.35f; }   // and then all of them look at you
+            if (At(3.52f)) { realm.OpenEye(0, 0.9f, 0.55f); realm.warp = 0.2f; }              // the sky is cut: one tear opens slowly...
+            if (At(4.72f)) { realm.OpenEye(1, 8f, 0.3f); realm.warp = 0.35f; realm.Impact(); }   // ...the other all at once
+            if (At(5.29f)) seal = PentagramFx.Spawn(corpse + new Vector3(0f, 2.6f, 1.4f), 3.6f, 4.3f, 60f, 10f, new Color(1.9f, 0.04f, 0.09f), default, 0f, 4.2f);
+            if (At(5.86f)) { realm.stareAt = corpse; realm.OpenSmall(1); EmpressSounds.Play(EmpressSounds.Whisper, null, 0.8f); }
+            if (At(6.41f)) { realm.Pupils(0.9f); if (cam != null) cam.Shot(stage + Vector2.up * 4.4f, 25f, 4.5f); }
+            if (At(6.91f)) { realm.OpenSmall(2); realm.red = 0.4f; }
+            if (At(7.42f) || At(8.37f)) Slice();
+            if (At(7.92f)) { realm.OpenSmall(3); realm.red = 0.7f; EmpressSounds.Play(EmpressSounds.Whisper, null, 1f, 1.2f); }
+            if (At(8.86f)) { Slice(); realm.OpenSmall(9); realm.stareAt = null; realm.atCamera = true; realm.Pupils(0f); realm.warp = 0.35f; }   // and then all of them look at you
             if (t > 5f && t < Rises) Tremble(Mathf.InverseLerp(5f, Rises, t));
             if (t > 6f && t < Rises) {                                      // something picks her up
                 float k = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(6f, 9.6f, t));
@@ -92,13 +92,13 @@ public class EmpressRebirth : MonoBehaviour {
 
             // ---------------------------------------------------------- the drop
             if (At(Rises)) Rise(hold);
-            if (At(Rises + 0.36f)) Hit(1);
-            if (At(Rises + 0.73f)) Hit(2);
-            if (At(Rises + 1.45f)) { Hit(3); if (cam != null) cam.Shot(new Vector2(feet.x, feet.y + 4.5f), 24f, 1.6f); }
+            if (At(Rises + 0.35f)) Hit(1);
+            if (At(Rises + 0.86f)) Hit(2);
+            if (At(Rises + 1.5f)) { Hit(3); if (cam != null) cam.Shot(new Vector2(feet.x, feet.y + 4.5f), 24f, 1.6f); }
             if (At(Rises + 2f)) { realm.atCamera = false; realm.stareAt = Rival(); }
-            if (At(Rises + 2.89f)) Hit(2);
-            if (At(Rises + 3.61f)) Hit(1);
-            if (At(Rises + 4.34f)) Hit(3);
+            if (At(Rises + 2.3f)) Hit(2);
+            if (At(Rises + 3.2f)) Hit(1);
+            if (At(Rises + 4.35f)) Hit(3);
             if (t > Rises && t < Ends) {
                 float k = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(Rises + 2.8f, Rises + 4.9f, t));
                 Pose(Vector3.Lerp(hold, feet, k) + Vector3.up * 0.25f * Mathf.Sin((t - Rises) * 2.2f) * (1f - k), Quaternion.identity);
@@ -257,8 +257,8 @@ public class EmpressRebirth : MonoBehaviour {
 
     // ------------------------------------------------------------------ where she stands afterwards
     // Where she fell if that is on land, else her old chamber; on top of whatever lies there.
-    Vector3 StandingPlace() {
-        Vector3 p = her.transform.position;
+    public static Vector3 StandingPlace(Fortress f) {
+        Vector3 p = f.commander.transform.position;
         bool land = p.y > World.WaterY + 1f && Physics.Raycast(new Vector3(p.x, p.y + 1f, 0f), Vector3.down, out _, 80f, Layers.GroundMask);
         if (!land) p = f.transform.TransformPoint(f.blueprint.commanderSpot);
         if (Physics.SphereCast(new Vector3(p.x, p.y + 1.2f, 0f), 0.25f, Vector3.down, out RaycastHit hit, 80f, Layers.GroundMask | Layers.BlockMask, QueryTriggerInteraction.Ignore))

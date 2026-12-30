@@ -185,6 +185,7 @@ public static class VFX {
         if (!Valid(pos)) return;
         float s = Mathf.Clamp(size, 0.25f, 5f), r = Mathf.Sqrt(s);
         Vector3 p = new Vector3(pos.x, World.WaterY + 0.05f, pos.z);
+        if (Battleground.I != null && Battleground.I.Swallow(p, s)) return;      // there is no sea any more
         Color water = new Color(0.82f, 0.92f, 1f, 0.9f);
         float g = World.Gravity * FxLooks.DropletGravity;
         int n = Count(10f + s * 7f, 40);

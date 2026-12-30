@@ -4,9 +4,10 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // The picture itself is cut up: the last frame freezes over the screen, cuts run across it one by one and the pieces slip
-// apart a little; Break() sends them flying and what happens behind them is seen.
+// apart a little; Break() sends them flying and what happens behind them is seen. Stained: the cuts are the leads of a church
+// window and the pieces take on its colours (the Musician's way of doing it).
 public class ScreenShatter : MonoBehaviour {
-    class Piece { public RectTransform t; public Shard shard; public Vector2 home, slip, v; public float spin; }
+    class Piece { public Color tint; public RectTransform t; public Shard shard, pane; public Vector2 home, slip, v; public float spin; }
     class Line { public Vector2 a, n; public Image white, red; public float at = -1f; public float length; }
 
     readonly List<Piece> pieces = new List<Piece>();
@@ -16,9 +17,10 @@ public class ScreenShatter : MonoBehaviour {
     Vector2 size;
     float broken = -1f;
     int cut;
+    bool stained;
 
     // Waits for the end of the frame, takes it and covers the screen with it. centre: 0..1 on the screen, where the cuts cross.
-    public static IEnumerator Freeze(Vector2 centre, int cuts, System.Action<ScreenShatter> done) {
+    public static IEnumerator Freeze(Vector2 centre, int cuts, System.Action<ScreenShatter> done, bool stained = false) {
         yield return new WaitForEndOfFrame();
         Texture2D raw = ScreenCapture.CaptureScreenshotAsTexture(), tex = null;
         if (raw != null) {                                 // the bytes are sRGB but the texture does not say so: without this the frozen picture turns pale
@@ -31,6 +33,7 @@ public class ScreenShatter : MonoBehaviour {
         if (tex != null) {
             Canvas c = UIKit.CreateCanvas(null, "[Shatter]", 870);
             s = c.gameObject.AddComponent<ScreenShatter>();
+            s.stained = stained;
             s.Build(c, tex, centre, cuts);
         }
         done(s);
@@ -67,11 +70,20 @@ public class ScreenShatter : MonoBehaviour {
             Vector2 away = (m - c).sqrMagnitude > 1f ? (m - c).normalized : Random.insideUnitCircle.normalized;
             Piece piece = new Piece { t = (RectTransform)go.transform, shard = g, home = m, slip = away, v = away * Random.Range(700f, 2100f) + Vector2.up * Random.Range(100f, 600f), spin = Random.Range(-260f, 260f) };
             piece.t.anchoredPosition = m;
+            if (stained) {
+                Color[] jewels = { new Color(0.1f, 0.25f, 1f), new Color(0.95f, 0.06f, 0.14f), new Color(1f, 0.6f, 0.1f), new Color(0.06f, 0.7f, 0.42f), new Color(0.6f, 0.15f, 1f) };
+                piece.tint = jewels[Random.Range(0, jewels.Length)];
+                GameObject glass = new GameObject("Pane", typeof(RectTransform));
+                glass.transform.SetParent(go.transform, false);
+                piece.pane = glass.AddComponent<Shard>();
+                piece.pane.Set(null, p, m, size);
+                piece.pane.color = Color.clear;
+            }
             pieces.Add(piece);
         }
         foreach (Line l in lines) {
-            l.red = Stroke(canvas.transform, l, new Color(0.95f, 0.01f, 0.05f), 16f);
-            l.white = Stroke(canvas.transform, l, Color.white, 5f);
+            l.red = Stroke(canvas.transform, l, stained ? new Color(0.012f, 0.01f, 0.014f) : new Color(0.95f, 0.01f, 0.05f), 16f);
+            l.white = Stroke(canvas.transform, l, stained ? new Color(0.5f, 0.4f, 0.24f) : Color.white, 5f);
         }
     }
 
@@ -90,6 +102,11 @@ public class ScreenShatter : MonoBehaviour {
         Line l = lines[cut++];
         l.at = Time.unscaledTime;
         l.white.enabled = l.red.enabled = true;
+        if (stained) {                               // another lead line, and the panes beside it take on colour
+            EmpressSounds.Play(EmpressSounds.Shatter, null, 0.3f, Random.Range(1.5f, 2f));
+            foreach (Piece p in pieces) p.pane.color = UIKit.Alpha(p.tint, Mathf.Min(0.46f, 0.12f * cut));
+            return;
+        }
         EmpressSounds.Play(EmpressSounds.Shing, null, 0.95f, Random.Range(0.85f, 1.2f));
     }
 
@@ -116,7 +133,9 @@ public class ScreenShatter : MonoBehaviour {
             p.t.anchoredPosition = p.home + p.slip * apart + p.v * t * (1f - 0.35f * t) + Vector2.down * 900f * t * t;
             p.t.localRotation = Quaternion.Euler(p.spin * t * 0.7f, p.spin * t, p.spin * t * 0.5f);
             p.t.localScale = Vector3.one * (1f + 0.5f * t);
-            p.shard.color = new Color(1f, 1f - 0.6f * Mathf.Clamp01(t * 2f), 1f - 0.6f * Mathf.Clamp01(t * 2f), Mathf.Clamp01(1.25f - t * 1.5f));
+            float seen = Mathf.Clamp01(1.25f - t * 1.5f);
+            if (stained) { p.shard.color = new Color(1f, 1f, 1f, seen * 0.5f); p.pane.color = UIKit.Alpha(p.tint, 0.62f * seen); continue; }
+            p.shard.color = new Color(1f, 1f - 0.6f * Mathf.Clamp01(t * 2f), 1f - 0.6f * Mathf.Clamp01(t * 2f), seen);
         }
         if (broken >= 0f && now > broken + 0.85f) Destroy(gameObject);
     }
@@ -158,6 +177,14 @@ public class ScreenShatter : MonoBehaviour {
         protected override void OnPopulateMesh(VertexHelper vh) {
             vh.Clear();
             if (poly == null) return;
+            if (tex == null) {                            // a pane of coloured glass: light in the middle, dark towards the leads
+                Color rim = color * 0.32f;
+                rim.a = color.a;
+                vh.AddVert(Vector3.zero, Color.Lerp(color, new Color(1f, 1f, 1f, color.a), 0.22f), Vector2.zero);
+                for (int i = 0; i < poly.Count; i++) vh.AddVert(poly[i] - middle, i % 2 == 0 ? rim : Color.Lerp(rim, color, 0.4f), Vector2.zero);
+                for (int i = 0; i < poly.Count; i++) vh.AddTriangle(0, 1 + i, 1 + (i + 1) % poly.Count);
+                return;
+            }
             foreach (Vector2 v in poly) vh.AddVert(v - middle, color, new Vector2(v.x / whole.x + 0.5f, v.y / whole.y + 0.5f));
             for (int i = 1; i < poly.Count - 1; i++) vh.AddTriangle(0, i, i + 1);
         }

@@ -17,7 +17,7 @@ public static class DaliLook {
 public static class DaliCommander {
     const float BodyYaw = -15f, HeadYaw = -12f;          // negative yaw turns the face towards +x
     const float NeckY = 0.94f, ArmLength = 0.46f;
-    static readonly Vector3 ShoulderBody = new Vector3(0.27f, 0.86f, 0f);
+    static readonly Vector3 ShoulderBody = new Vector3(0.27f, 0.86f, -0.02f);
     static readonly Vector3 Octagon = new Vector3(0f, 22.5f, 0f);   // turns an octagonal frustum flat side to the camera
 
     static readonly Color Skin = new Color(0.94f, 0.75f, 0.6f);
@@ -42,9 +42,9 @@ public static class DaliCommander {
         rig.body = Pivot("Body", root.transform, Vector3.zero, new Vector3(0f, BodyYaw, 0f));
         idle.torso = Pivot("Torso", rig.body, Vector3.zero);
         rig.head = Pivot("Head", rig.body, new Vector3(0f, NeckY, 0f), new Vector3(0f, HeadYaw, 0f));
-        // The throwing arm swings in the root's x-y plane, just in front of the body (see CommanderModel).
+        // The throwing arm hangs from the shoulder, but under the root: it swings in the root's x-y plane (CommanderRig.SetArm).
         Vector3 shoulder = yaw * ShoulderBody;
-        rig.armPivot = Pivot("ArmPivot", root.transform, new Vector3(shoulder.x, shoulder.y, -0.27f));
+        rig.armPivot = Pivot("ArmPivot", root.transform, shoulder);
         rig.hand = Pivot("Hand", rig.armPivot, new Vector3(0f, -ArmLength, 0f));
 
         Materials m = new Materials {

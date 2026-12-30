@@ -247,7 +247,7 @@ public class GamblerJackBox : Projectile {
     void Plant(Vector3 contact) {
         planted = true;
         RaiseImpact(contact);
-        LichKit.Freeze(this);
+        Halt();
         maxLifetime = age + SettleTime + CrankTime + PopTime + 1f;   // whatever happens, the show ends
         StartCoroutine(Show());
     }

@@ -48,7 +48,7 @@ public static class ArenaBuilder {
     }
 
     // Scenery must never take the battle down with it: report the problem and carry on.
-    static void Safely(string part, System.Action build) {
+    public static void Safely(string part, System.Action build) {
         try { build(); }
         catch (System.Exception e) { Debug.LogError("[Siege] arena " + part + " failed: " + e); }
     }

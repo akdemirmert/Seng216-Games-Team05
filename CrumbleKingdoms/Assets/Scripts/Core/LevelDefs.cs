@@ -78,15 +78,15 @@ public static class LevelDefs {
 
     public static readonly LevelDef[] Levels = {
         new LevelDef { name = "First Siege", subtitle = "A wooden outpost guards the shore.", theme = ArenaTheme.Meadow,
-            wind = 0f, skill = 0.2f, playerHP = 100, enemyHP = 70, playerStyle = FortressStyle.Keep, playerTier = 1,
+            wind = 0f, skill = 0f, playerHP = 100, enemyHP = 70, playerStyle = FortressStyle.Keep, playerTier = 1,
             playerIsland = new IslandSpec(-38, -12, 0), playerX = -25,
             enemies = new[] { new EnemyDef(S, FortressStyle.Outpost, 0, 22, 0, 12, 33) } },
         new LevelDef { name = "The Wizard's Watch", subtitle = "A glass-windowed tower on the hill.", theme = ArenaTheme.Meadow,
-            wind = 0.5f, skill = 0.25f, playerHP = 100, enemyHP = 80, playerStyle = FortressStyle.Keep, playerTier = 1,
+            wind = 0.5f, skill = 0.12f, playerHP = 100, enemyHP = 80, playerStyle = FortressStyle.Keep, playerTier = 1,
             playerIsland = new IslandSpec(-38, -12, 0), playerX = -25,
             enemies = new[] { new EnemyDef(W, FortressStyle.Watchtower, 1, 24, 1.5f, 14, 35, glass: true) } },
         new LevelDef { name = "Hall of Thunder", subtitle = "A god waits in a frozen keep.", theme = ArenaTheme.Frost,
-            wind = 0.8f, skill = 0.29f, playerHP = 100, enemyHP = 90, playerStyle = FortressStyle.Keep, playerTier = 1,
+            wind = 0.8f, skill = 0.25f, playerHP = 100, enemyHP = 90, playerStyle = FortressStyle.Keep, playerTier = 1,
             playerIsland = new IslandSpec(-38, -12, 0), playerX = -25,
             enemies = new[] { new EnemyDef(G, FortressStyle.Keep, 1, 24, 0, 13, 36, ice: true) } },
         new LevelDef { name = "Twin Towers", subtitle = "Two towers, one above the other. Now it's 1 v 2.", theme = ArenaTheme.Desert,

@@ -77,7 +77,8 @@ public static class EmpressKit {
     public static Material BloodMat => Mats.Emissive(Blood, new Color(0.5f, 0.01f, 0.03f), 0.85f);
 
     // Effects are drawn just in front of the blocks (see VFX.FrontZ).
-    public static Vector3 Front(Vector3 p) { return new Vector3(p.x, p.y, Mathf.Min(p.z, VFX.FrontZ)); }
+    // In the Musician's cathedral, far from the arena, they stay where they are.
+    public static Vector3 Front(Vector3 p) { return p.x > 2000f ? p : new Vector3(p.x, p.y, Mathf.Min(p.z, VFX.FrontZ)); }
 
     // The nearest enemy commander still standing (by where he is, not where his fortress is).
     public static Commander NearestEnemy(Fortress f) {

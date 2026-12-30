@@ -82,6 +82,14 @@ public abstract class Projectile : MonoBehaviour {
         if (destroyObject) Destroy(gameObject, delay);
     }
 
+    // Caught in mid-air (the Professor's hand): it does nothing any more and goes where `by` goes.
+    public void Seize(Transform by) {
+        Finish(false);
+        Halt();
+        foreach (MonoBehaviour m in GetComponentsInChildren<MonoBehaviour>()) { m.StopAllCoroutines(); m.enabled = false; }
+        transform.SetParent(by, true);
+    }
+
     protected void RaiseImpact(Vector3 point) {
         impacted = true;
         AnyImpact?.Invoke(this, point);
@@ -127,6 +135,15 @@ public abstract class Projectile : MonoBehaviour {
         rb.constraints = RigidbodyConstraints.FreezePositionZ;
         rb.linearVelocity = velocity;
         return rb;
+    }
+
+    // It stays where it is: nothing pushes it any more and nothing runs into it.
+    protected void Halt() {
+        foreach (Collider c in GetComponentsInChildren<Collider>()) c.enabled = false;
+        if (rb == null || rb.isKinematic) return;
+        rb.linearVelocity = rb.angularVelocity = Vector3.zero;
+        rb.collisionDetectionMode = CollisionDetectionMode.Discrete;
+        rb.isKinematic = true;
     }
 
     // Points the model's +X axis along the flight direction (side view).

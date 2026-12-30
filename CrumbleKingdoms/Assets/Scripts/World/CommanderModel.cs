@@ -15,7 +15,7 @@ public static class CommanderModel {
     const float BodyYaw = -15f, HeadYaw = -12f;          // negative yaw turns the face towards +x
     const float NeckY = 0.94f, ArmLength = 0.46f;
     const float HelmetY = 0.33f;                         // head-local height of a helmet's rim (just above the eyes)
-    static readonly Vector3 ShoulderBody = new Vector3(0.27f, 0.86f, 0f);
+    static readonly Vector3 ShoulderBody = new Vector3(0.27f, 0.86f, -0.02f);
 
     static readonly Color Skin = new Color(0.98f, 0.79f, 0.65f);
     static readonly Color Leather = new Color(0.42f, 0.27f, 0.16f);
@@ -45,10 +45,9 @@ public static class CommanderModel {
         rig.body = Pivot("Body", root.transform, Vector3.zero, new Vector3(0f, BodyYaw, 0f));
         idle.torso = Pivot("Torso", rig.body, Vector3.zero);
         rig.head = Pivot("Head", rig.body, new Vector3(0f, NeckY, 0f), new Vector3(0f, HeadYaw, 0f));
-        // The throwing arm is not under the turned body: it swings in the x-y plane of the root, just in
-        // front of the body so a wind-up over the head does not cut through the face.
+        // The throwing arm hangs from the shoulder, but under the root: it swings in the root's x-y plane (CommanderRig.SetArm).
         Vector3 shoulder = yaw * ShoulderBody;
-        rig.armPivot = Pivot("ArmPivot", root.transform, new Vector3(shoulder.x, shoulder.y, -0.27f));
+        rig.armPivot = Pivot("ArmPivot", root.transform, shoulder);
         rig.hand = Pivot("Hand", rig.armPivot, new Vector3(0f, -ArmLength, 0f));
 
         Look look = MakeLook(heroClass, teamColor);

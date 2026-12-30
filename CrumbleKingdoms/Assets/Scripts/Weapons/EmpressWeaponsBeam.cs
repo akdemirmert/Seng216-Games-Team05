@@ -5,7 +5,7 @@ using UnityEngine;
 // The Beam of Light: no arc, no wind. Its head races along the aim line; everything of the enemy's that it touches is
 // pushed along and bursts in light, up to def.pierce times. The beam hangs in the air behind it for a moment.
 public class EmpressBeam : Projectile {
-    const float HeadRadius = 0.16f, FadeTime = 0.4f;
+    const float HeadRadius = 0.16f, FadeTime = 0.4f, OnCommanders = 0.35f;   // up to four bursts can reach a commander
     LineRenderer core, glow;
     Vector3 from, dir;
     readonly HashSet<Component> touched = new HashSet<Component>();
@@ -96,7 +96,7 @@ public class EmpressBeam : Projectile {
     void Burst(Vector3 at, Rigidbody body) {
         if (!impacted) RaiseImpact(at);
         if (body != null && !body.isKinematic) body.AddForceAtPosition(dir * def.force * Mathf.Pow(body.mass, 0.6f), at, ForceMode.Impulse);
-        Explosion.Create(at, def.radius, def.damage, def.force, owner, DamageType.Magic, BlastStyle.Holy, 0.15f);
+        Explosion.Create(at, def.radius, def.damage, def.force, owner, DamageType.Magic, BlastStyle.Holy, 0.15f, true, OnCommanders);
     }
 
     protected override void OnLost() { End(); }

@@ -37,7 +37,7 @@ public class GamblerDice : Projectile {
     bool landed, judged, fell;
 
     public static void Fire(Fortress owner, WeaponDef def, Vector3 origin, Vector3 velocity) {
-        int a = GameSession.RollDie(), b = GameSession.RollDie();
+        int a = Random.Range(1, 7), b = Random.Range(1, 7);
         GamblerSounds.Play(GamblerSounds.DiceRattle, origin, 0.9f);
         WeaponFactory.Spawn<GamblerDice>("Loaded Dice", owner, def, origin, Vector3.zero, d => { d.valueA = a; d.valueB = b; });
     }
@@ -165,7 +165,7 @@ public class GamblerDice : Projectile {
 // stacks. Shown as "Lucky N" on his fortress card; while it runs gold stars drift up around his commander, and it ends
 // in a little gold burst.
 public class GamblerLuck : TurnEffect {
-    public const float DamageBoost = 1.3f, RadiusBoost = 1.3f;
+    public const float DamageBoost = 1.5f, RadiusBoost = 1.3f;
     public const int Turns = 3;
     const float TwinkleEvery = 0.4f;
 

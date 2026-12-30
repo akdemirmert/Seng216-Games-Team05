@@ -41,7 +41,7 @@ public static class WeaponDefs {
         Add(new WeaponDef { id = WeaponId.GrapplingHook, name = "Hook", title = "Grappling Hook",
             description = "A hook on a rope: it catches the first block or commander it hits and yanks it out towards you.",
             cooldown = 0, minSpeed = 16, maxSpeed = 40, gravityScale = 0.8f, windFactor = 0.3f,
-            damage = 45, force = 18, arc = ArcPreference.Low, color = Hex("C9B07A") });
+            damage = 32, force = 18, arc = ArcPreference.Low, color = Hex("C9B07A") });
         Add(new WeaponDef { id = WeaponId.Bomb, name = "Bomb", title = "Fuse Bomb",
             description = "Bouncing fuse bomb with a big blast. Click to detonate it early.",
             activateHint = "Click to DETONATE",
@@ -54,7 +54,7 @@ public static class WeaponDefs {
             damage = 88, radius = 3.4f, force = 10, arc = ArcPreference.Low, color = Hex("5ED0FF") });
         Add(new WeaponDef { id = WeaponId.Airstrike, name = "Airstrike", title = "Airstrike",
             description = "Throw a red smoke flare: a bomber sweeps over and drops a row of five bombs across it.",
-            cooldown = 2, minSpeed = 12, maxSpeed = 32, gravityScale = 1f, windFactor = 0.5f,
+            cooldown = 3, minSpeed = 12, maxSpeed = 32, gravityScale = 1f, windFactor = 0.5f,
             damage = 64, radius = 3.4f, force = 9, arc = ArcPreference.Any, color = Hex("FF4B3E") });
         // ---------------------------------------------------------------- Wizard
         Add(new WeaponDef { id = WeaponId.Fireball, name = "Fireball", title = "Fireball",
@@ -153,16 +153,16 @@ public static class WeaponDefs {
             description = "A stone gargoyle. Click and it wakes, folds its wings and dives straight down, smashing through up to two roof blocks.",
             activateHint = "Click to DIVE",
             cooldown = 0, minSpeed = 14, maxSpeed = 36, gravityScale = 0.9f, windFactor = 0.6f,
-            damage = 20, radius = 2.2f, force = 6, pierce = 3.2f, arc = ArcPreference.High, color = Hex("A9B8A2") });
+            damage = 10, radius = 2.2f, force = 6, pierce = 3.2f, arc = ArcPreference.High, color = Hex("A9B8A2") });
         Add(new WeaponDef { id = WeaponId.SkeletonLegion, name = "Skeletons", title = "Skeleton Legion",
             description = "A tombstone on the enemy's island: three skeletons climb his wall and tear out a block each. Through an open wall they go for the commander.",
-            cooldown = 2, minSpeed = 12, maxSpeed = 32, gravityScale = 1f, windFactor = 0.5f,
+            cooldown = 1, minSpeed = 12, maxSpeed = 32, gravityScale = 1f, windFactor = 0.5f,
             damage = 200, arc = ArcPreference.Any, color = Hex("E3DCC2") });   // per skeleton, over its three swings
         Add(new WeaponDef { id = WeaponId.BoneDragon, name = "Dragon", title = "Bone Dragon",
-            description = "A dragon skull: where it lands (or on a click) the bone dragon rises and breathes soulfire, then perches on your fortress and strikes again on your next turn.",
+            description = "A dragon skull: where it lands (or on a click) the bone dragon rises and breathes soulfire, then perches on your fortress and strikes again on your next two turns.",
             activateHint = "Click to RAISE the dragon",
             cooldown = 3, minSpeed = 12, maxSpeed = 32, gravityScale = 0.8f, windFactor = 0.6f,
-            damage = 28, radius = 2.2f, force = 7, arc = ArcPreference.Any, color = Hex("7DFF6A") });
+            damage = 16, radius = 2.2f, force = 7, arc = ArcPreference.Any, color = Hex("7DFF6A") });
         Add(new WeaponDef { id = WeaponId.BoneHand, name = "Bone Hand", title = "Bone Hand",
             description = "A bone charm: where it lands (or on a click) a giant skeletal hand bursts from the ground, slams down on what stands there and drags everything down with it.",
             activateHint = "Click to RAISE the hand",
@@ -174,7 +174,7 @@ public static class WeaponDefs {
             selfCast = true, cooldown = 2, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
             damage = 0, arc = ArcPreference.Any, color = Hex("F2EEE3") });
         Add(new WeaponDef { id = WeaponId.DeckOfFate, name = "Cards", title = "Deck of Fate",
-            description = "Pick one of six face-down cards, one of each kind, then throw it. 2-10: that many razor cards fan out. Jack: a jack-in-the-box. Queen: a heart that seeks the commander. King: a sword, and he heals. Ace: a giant card drops like a blade. Joker: a juggler hurls exploding pins.",
+            description = "Throw one of six face-down cards. 2-10: razor cards. Jack: a jack-in-the-box. Queen: a homing heart. King: a sword, and he heals. Ace: a giant blade. Joker: exploding pins.",
             cooldown = 0, minSpeed = 16, maxSpeed = 40, gravityScale = 0.6f, windFactor = 0.3f,
             damage = 12, pierce = 5f, arc = ArcPreference.Low, color = Hex("E2343F") });   // damage, pierce: one razor card (a fang's budget)
         Add(new WeaponDef { id = WeaponId.CoinToss, name = "Coin", title = "Heads or Tails",
@@ -192,7 +192,7 @@ public static class WeaponDefs {
             damage = 30, radius = 2.6f, force = 10, pierce = 4f, arc = ArcPreference.High, color = Hex("8E5BE8") });   // the giant stamp; lobbed onto the roof
         Add(new WeaponDef { id = WeaponId.RallyShout, name = "Shout", title = "Rally Shout",
             description = "He shouts at the nearest enemy: the wave shoves his fortress about (no damage) and echoes back as a shield that blocks one enemy hit or lasts two turns.",
-            selfCast = true, cooldown = 3, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
+            selfCast = true, cooldown = 2, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
             damage = 0, radius = 6f, force = 9, arc = ArcPreference.Any, color = Hex("FF9F43") });   // radius, force: the shove
         Add(new WeaponDef { id = WeaponId.CampaignBus, name = "Bus", title = "Campaign Bus",
             description = "The campaign bus, thrown dead straight (no arc, no wind): it blows up on what it hits.",
@@ -219,6 +219,110 @@ public static class WeaponDefs {
             description = "A flying eye guards her for two enemy turns. Every enemy throw has a 50 % chance to be burned out of the air.",
             selfCast = true, cooldown = 3, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
             damage = 0, arc = ArcPreference.Any, color = Hex("D94B6A") });
+        // ---------------------------------------------------------------- Musician
+        Add(new WeaponDef { id = WeaponId.Staccato, name = "Staccato", title = "Staccato",
+            description = "Three short notes, one after the other, along the same line. Each one bursts where it lands.",
+            cooldown = 0, minSpeed = 16, maxSpeed = 40, gravityScale = 0.8f, windFactor = 0.3f,
+            damage = 34, radius = 1.9f, force = 7, arc = ArcPreference.Any, color = Hex("D8DCE8") });
+        Add(new WeaponDef { id = WeaponId.Crescendo, name = "Crescendo", title = "Crescendo",
+            description = "A wave of sound in a straight line. The farther it travels, the louder it gets: it shoves walls and hurts whoever is behind them.",
+            cooldown = 1, minSpeed = 22, maxSpeed = 30, gravityScale = 0f, windFactor = 0f,
+            damage = 70, radius = 3.4f, force = 15, arc = ArcPreference.Low, color = Hex("8FA8FF") });
+        Add(new WeaponDef { id = WeaponId.Metronome, name = "Metronome", title = "Metronome",
+            description = "It sticks where it lands and beats four times, every beat harder than the one before.",
+            cooldown = 2, minSpeed = 12, maxSpeed = 34, gravityScale = 1f, windFactor = 0.6f,
+            damage = 62, radius = 3.2f, force = 9, arc = ArcPreference.Any, color = Hex("C98A4B") });
+        Add(new WeaponDef { id = WeaponId.GrandPiano, name = "Piano", title = "Grand Piano",
+            description = "Throw a note. Where it lands, a concert grand comes down out of the sky.",
+            cooldown = 3, minSpeed = 12, maxSpeed = 34, gravityScale = 1f, windFactor = 0.5f,
+            damage = 135, radius = 4f, force = 14, arc = ArcPreference.Any, color = Hex("F2F2F2") });
+        // ---------------------------------------------------------------- Devourer
+        Add(new WeaponDef { id = WeaponId.Bite, name = "Bite", title = "Bite",
+            description = "His hunger leaves without him: a pair of jaws that snaps shut on what it hits. Blocks in its mouth are simply gone.",
+            cooldown = 0, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0.3f,
+            damage = 48, radius = 1.6f, force = 5, arc = ArcPreference.Any, color = Hex("F2A33C") });
+        Add(new WeaponDef { id = WeaponId.BrokenChain, name = "Chain", title = "Broken Chain",
+            description = "He throws the chain he is tied with. It flies straight, goes through the first wall and tears everything it has wrapped itself round back towards him.",
+            cooldown = 1, minSpeed = 26, maxSpeed = 44, gravityScale = 0f, windFactor = 0f,
+            damage = 78, radius = 2.7f, force = 19, arc = ArcPreference.Low, color = Hex("B9B2A6") });
+        Add(new WeaponDef { id = WeaponId.Howl, name = "Howl", title = "Hollow Howl",
+            description = "An empty stomach, out loud. Rings of it roll over to the enemy and lean on his walls, three times.",
+            cooldown = 2, minSpeed = 20, maxSpeed = 26, gravityScale = 0f, windFactor = 0f,
+            damage = 56, radius = 3.8f, force = 14, arc = ArcPreference.Low, color = Hex("8A7BFF") });
+        Add(new WeaponDef { id = WeaponId.Swallow, name = "Devour", title = "Devour",
+            description = "He opens his mouth, and shuts it again, and is 20 health better. Nobody knows what he has eaten.",
+            selfCast = true, cooldown = 1, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
+            damage = 0, arc = ArcPreference.Any, color = Hex("FF6A3C") });
+        // ---------------------------------------------------------------- Professor
+        Add(new WeaponDef { id = WeaponId.AttendanceSheet, name = "Sign here", title = "Signature Sheet",
+            description = "The attendance sheet. It flutters like any sheet of paper until you click: then it shoots straight ahead and cuts through whatever is there.",
+            activateHint = "Click and it CUTS straight ahead",
+            cooldown = 0, minSpeed = 12, maxSpeed = 32, gravityScale = 0.75f, windFactor = 0.6f,
+            damage = 40, pierce = 8f, arc = ArcPreference.Any, color = Hex("DDE8FF") });
+        Add(new WeaponDef { id = WeaponId.Bug, name = "Bug", title = "Bug",
+            description = "It worked on his machine. The bug hatches where it lands, and six small ones crawl to whatever is nearest and crash it.",
+            cooldown = 1, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0.2f,
+            damage = 74, radius = 4.6f, force = 7, arc = ArcPreference.Any, color = Hex("FF3B3B") });
+        Add(new WeaponDef { id = WeaponId.ForkBomb, name = "Fork Bomb", title = "Fork Bomb",
+            description = "A process that starts itself twice. Click, and one becomes two, two become four, four become eight. Without a click there is only the one.",
+            activateHint = "Click to FORK it",
+            cooldown = 2, minSpeed = 13, maxSpeed = 34, gravityScale = 0.9f, windFactor = 0.3f,
+            damage = 38, radius = 2.55f, force = 8, arc = ArcPreference.High, color = Hex("4CF08A") });
+        Add(new WeaponDef { id = WeaponId.BlueScreen, name = "Blue Screen", title = "Blue Screen",
+            description = "A disk with an update on it. Where it lands a blue screen comes down on the enemy. Everything stops responding, and then it crashes.",
+            cooldown = 3, minSpeed = 13, maxSpeed = 36, gravityScale = 1f, windFactor = 0.3f,
+            damage = 64, radius = 5.3f, force = 12, arc = ArcPreference.Any, color = Hex("3C8CFF") });
+        // ---------------------------------------------------------------- Deimos
+        Add(new WeaponDef { id = WeaponId.Pillar, name = "Pillar", title = "Temple Pillar",
+            description = "He throws a boulder up and bats it with a column out of a temple. It goes through three walls before it breaks.",
+            cooldown = 0, minSpeed = 13, maxSpeed = 36, gravityScale = 1f, windFactor = 0.1f,
+            damage = 40, radius = 2.2f, force = 6, arc = ArcPreference.Any, color = Hex("E6DCC0") });
+        Add(new WeaponDef { id = WeaponId.BatteringRam, name = "Ram", title = "Battering Ram",
+            description = "It takes twenty men to carry it. He takes it under his arm, jumps, and knocks three times, further in with every knock.",
+            cooldown = 1, minSpeed = 15, maxSpeed = 38, gravityScale = 1f, windFactor = 0f,
+            damage = 42, radius = 2.4f, force = 8, arc = ArcPreference.Any, color = Hex("E08A3C") });
+        Add(new WeaponDef { id = WeaponId.BurningMirror, name = "Mirror", title = "Burning Mirror",
+            description = "Polished bronze, as wide as he is. It catches the sun and burns the castle open from the bottom up. No arc, no wind.",
+            cooldown = 2, minSpeed = 70, maxSpeed = 90, gravityScale = 0f, windFactor = 0f,
+            damage = 26, radius = 3.2f, force = 8, arc = ArcPreference.Low, color = Hex("FFD25E") });
+        Add(new WeaponDef { id = WeaponId.Lever, name = "Lever", title = "The Lever",
+            description = "Give him a place to stand. He puts it under the enemy's castle, hangs himself on the other end, and turns the whole thing over.",
+            selfCast = true, cooldown = 3, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
+            damage = 50, radius = 3f, force = 12, arc = ArcPreference.Any, color = Hex("9FB6BA") });
+        // ---------------------------------------------------------------- Twins (1 and 2 are the sun's, 3 and 4 the moon's)
+        Add(new WeaponDef { id = WeaponId.SunWheel, name = "Sun Wheel", title = "Sun Wheel",
+            description = "The sun sister rolls a wheel of gold. It lands, saws its way through what stands in front of it and bursts into light.",
+            cooldown = 0, minSpeed = 13, maxSpeed = 37, gravityScale = 1f, windFactor = 0.1f,
+            damage = 46, radius = 3f, force = 6, arc = ArcPreference.Any, color = Hex("FFC04A") });
+        Add(new WeaponDef { id = WeaponId.BurningGlass, name = "Glass", title = "Burning Glass",
+            description = "She holds a lens as wide as a tower into the sun. Where the light meets, stone glows and bursts, and the light walks on.",
+            cooldown = 2, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0f,
+            damage = 62, radius = 2.4f, force = 5, arc = ArcPreference.Any, color = Hex("FF8E3C") });
+        Add(new WeaponDef { id = WeaponId.Crescent, name = "Crescent", title = "Crescent",
+            description = "The moon sister throws the new moon. It cuts through the castle, turns behind it and comes home the same way.",
+            cooldown = 0, minSpeed = 15, maxSpeed = 38, gravityScale = 0.8f, windFactor = 0f,
+            damage = 46, radius = 1.8f, force = 5, arc = ArcPreference.Any, color = Hex("BFD4FF") });
+        Add(new WeaponDef { id = WeaponId.SpringTide, name = "Spring Tide", title = "Spring Tide",
+            description = "She lifts her hand and the sea stands up behind the enemy. How high it comes is up to where you aim.",
+            cooldown = 2, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0f,
+            damage = 52, radius = 2.4f, force = 9, arc = ArcPreference.Any, color = Hex("5F8FE8") });
+        // ---------------------------------------------------------------- Lovers: her
+        Add(new WeaponDef { id = WeaponId.LoveLetter, name = "Letter", title = "Love Letter",
+            description = "She lets go of a letter and it folds itself into a paper bird. Click, and the bird dives where you point and comes apart into butterflies with very sharp wings.",
+            activateHint = "Click to DIVE", cooldown = 0, minSpeed = 13, maxSpeed = 36, gravityScale = 0.55f, windFactor = 0.15f,
+            damage = 40, radius = 2.3f, force = 5, arc = ArcPreference.Any, color = Hex("FF9DB4") });
+        Add(new WeaponDef { id = WeaponId.Parasol, name = "Parasol", title = "Moon Parasol",
+            description = "It opens over the enemy and wanders with the wind, turning slowly. Under it, it rains silver.",
+            cooldown = 2, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0.4f,
+            damage = 10, radius = 1.3f, force = 3, arc = ArcPreference.Any, color = Hex("B9CCFF") });
+        Add(new WeaponDef { id = WeaponId.MusicBox, name = "Music Box", title = "Music Box",
+            description = "It lands, opens and plays. As long as the little couple on it turns, everything around it has to dance.",
+            cooldown = 2, minSpeed = 13, maxSpeed = 36, gravityScale = 1f, windFactor = 0.05f,
+            damage = 45, radius = 3.4f, force = 6, arc = ArcPreference.Any, color = Hex("D9C2FF") });
+        Add(new WeaponDef { id = WeaponId.BriarRose, name = "Rose", title = "Briar Rose",
+            description = "It takes root where it falls. The thorns climb whatever stands there, pull tight, and only then does it bloom.",
+            cooldown = 1, minSpeed = 13, maxSpeed = 36, gravityScale = 1f, windFactor = 0.1f,
+            damage = 49, radius = 2.6f, force = 4, arc = ArcPreference.Any, color = Hex("E8405E") });
         // ---------------------------------------------------------------- Death Empress (the Empress, risen)
         Add(new WeaponDef { id = WeaponId.ShadowGrasp, name = "Grasp", title = "Shadow Grasp",
             description = "She raises her hand and the five foremost things of the enemy turn to shadow. If his commander is among them: 30 % chance that he is gone, otherwise he is badly hurt.",
@@ -236,6 +340,74 @@ public static class WeaponDefs {
             description = "She flies at the nearest enemy commander, seizes him and hurls him into her own walls: about 20 damage, and whatever he hits breaks. She takes his place.",
             selfCast = true, cooldown = 4, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
             damage = 20, arc = ArcPreference.Any, color = Hex("F0E6E8") });
+        // ---------------------------------------------------------------- Professor, risen (his other self in the sea)
+        Add(new WeaponDef { id = WeaponId.Bedrock, name = "Bedrock", title = "Bedrock",
+            description = "He tears a piece out of the ground and throws it. It hits twice before it breaks.",
+            cooldown = 0, minSpeed = 14, maxSpeed = 38, gravityScale = 1f, windFactor = 0f,
+            damage = 46, radius = 2.9f, force = 14, arc = ArcPreference.Any, color = Hex("C9A27A") });
+        Add(new WeaponDef { id = WeaponId.Thunderclap, name = "Clap", title = "Thunderclap",
+            description = "He claps his hands once. The air in front of them goes through the enemy like a wall. Flies straight and widens on the way.",
+            cooldown = 2, minSpeed = 50, maxSpeed = 50, gravityScale = 0f, windFactor = 0f,
+            damage = 26, radius = 7f, force = 7, arc = ArcPreference.Low, color = Hex("BFE3FF") });
+        Add(new WeaponDef { id = WeaponId.ForcePush, name = "Force Push", title = "Force Push",
+            description = "git push --force. His arm goes into the sea here and comes up over there: a fist from below, right where you aimed.",
+            cooldown = 1, minSpeed = 14, maxSpeed = 38, gravityScale = 1f, windFactor = 0f,
+            damage = 31, radius = 3.4f, force = 10, arc = ArcPreference.Any, color = Hex("6FB6FF") });
+        Add(new WeaponDef { id = WeaponId.MoonDrop, name = "The Moon", title = "Moon Drop",
+            description = "He jumps, takes the moon and throws it down where you aimed.",
+            cooldown = 4, minSpeed = 14, maxSpeed = 38, gravityScale = 1f, windFactor = 0f,
+            damage = 119, radius = 6f, force = 18, arc = ArcPreference.Any, color = Hex("F2EFD8") });
+        // ---------------------------------------------------------------- Eclipse (the Twins, joined)
+        Add(new WeaponDef { id = WeaponId.DiamondRing, name = "Diamond Ring", title = "Diamond Ring",
+            description = "The last light round the black sun. It flies to the enemy, closes round what you aimed at and draws tight.",
+            cooldown = 0, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0f,
+            damage = 62, radius = 2.7f, force = 9, arc = ArcPreference.Any, color = Hex("FFE2A0") });
+        Add(new WeaponDef { id = WeaponId.BailysBeads, name = "Beads", title = "Baily's Beads",
+            description = "Nine beads of light break off the rim of the black sun and fall, one after the other, where you aimed.",
+            cooldown = 1, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0f,
+            damage = 32, radius = 1.7f, force = 5, arc = ArcPreference.Any, color = Hex("FFB35C") });
+        Add(new WeaponDef { id = WeaponId.Umbra, name = "Umbra", title = "Umbra",
+            description = "Her shadow passes over the castle. Nothing happens, until the light comes back and everything it touched breaks.",
+            cooldown = 2, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0f,
+            damage = 54, radius = 4.6f, force = 4, arc = ArcPreference.Any, color = Hex("7A5AC8") });
+        Add(new WeaponDef { id = WeaponId.Conjunction, name = "Conjunction", title = "Conjunction",
+            description = "She takes the sun in one hand and the moon in the other and brings them together. The enemy's castle is in between.",
+            selfCast = true, cooldown = 3, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
+            damage = 95, radius = 5f, force = 14, arc = ArcPreference.Any, color = Hex("FFF1D0") });
+        // ---------------------------------------------------------------- Lovers: him
+        Add(new WeaponDef { id = WeaponId.FiveCuts, name = "Five Cuts", title = "Five Cuts",
+            description = "He draws a star with five cuts of his sword, through whatever is in the way. When the last line is drawn, the star lights up.",
+            cooldown = 0, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0f,
+            damage = 13.5f, radius = 2.6f, force = 5, arc = ArcPreference.Any, color = Hex("FFD98A") });
+        Add(new WeaponDef { id = WeaponId.Charge, name = "Charge", title = "The Charge",
+            description = "He lowers his lance and a horse made of stars gallops along your throw, over the sea, and through the wall behind it.",
+            cooldown = 2, minSpeed = 15, maxSpeed = 38, gravityScale = 0.8f, windFactor = 0f,
+            damage = 52, radius = 1.7f, force = 10, arc = ArcPreference.Any, color = Hex("8FB4FF") });
+        Add(new WeaponDef { id = WeaponId.OathShield, name = "Oath", title = "Oath Shield",
+            description = "I will stand before you. The shield hovers in front of the castle for the enemy's next turn, keeps what hits it, and then takes it back to him.",
+            selfCast = true, cooldown = 3, minSpeed = 10, maxSpeed = 20, gravityScale = 1f, windFactor = 0f,
+            damage = 47, radius = 2.6f, force = 8, arc = ArcPreference.Any, color = Hex("9FD0FF") });
+        Add(new WeaponDef { id = WeaponId.WalkingStar, name = "Star", title = "Walking Star",
+            description = "A star with silver shoes. It walks through the enemy castle on its five points and stamps with each of them.",
+            cooldown = 1, minSpeed = 13, maxSpeed = 36, gravityScale = 1f, windFactor = 0.05f,
+            damage = 21.5f, radius = 1.9f, force = 7, arc = ArcPreference.Any, color = Hex("FFC95C") });
+        // ---------------------------------------------------------------- the Lovers, together
+        Add(new WeaponDef { id = WeaponId.Waltz, name = "Waltz", title = "Waltz",
+            description = "A couple of light comes down from the sky and dances through the castle, one, two, three. Nobody is asked to make room.",
+            cooldown = 0, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0f,
+            damage = 30, radius = 2.4f, force = 7, arc = ArcPreference.Any, color = Hex("C9C4FF") });
+        Add(new WeaponDef { id = WeaponId.Cradle, name = "Cradle", title = "Cradle Moon",
+            description = "The old man in the moon scoops up a piece of the castle, rocks it to sleep, and tips it out.",
+            cooldown = 1, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0f,
+            damage = 60, radius = 2.8f, force = 6, arc = ArcPreference.Any, color = Hex("E6ECFF") });
+        Add(new WeaponDef { id = WeaponId.TwoHearts, name = "Two Hearts", title = "Two Hearts",
+            description = "Two hearts hang over the enemy and beat, first against each other, then together. Nothing between them stays where it was.",
+            cooldown = 2, minSpeed = 14, maxSpeed = 38, gravityScale = 0.9f, windFactor = 0f,
+            damage = 24, radius = 4.2f, force = 11, arc = ArcPreference.Any, color = Hex("FF7E98") });
+        Add(new WeaponDef { id = WeaponId.OneBow, name = "One Bow", title = "One Bow",
+            description = "It takes both of them to draw it. The arrow does not stop.",
+            cooldown = 3, minSpeed = 12, maxSpeed = 40, gravityScale = 0.45f, windFactor = 0f,
+            damage = 85, radius = 1.9f, force = 14, arc = ArcPreference.Low, color = Hex("FFF0C8") });
     }
 
     static void Add(WeaponDef d) {
@@ -290,9 +462,39 @@ public static class ClassDefs {
         new ClassDef { id = HeroClass.Empress, name = "Empress", tagline = "Kill her. Go on.",
             description = "A frail young queen with 50 health and simple tricks: a vial of poison, a beam of light, her own blood and a watching eye. Whatever you do, do not let a rival be the one who kills her.",
             color = WeaponDefs.Hex("C2415E"), health = 50f },
+        new ClassDef { id = HeroClass.Musician, name = "Musician", tagline = "The last note is mine.",
+            description = "A pale pianist under a wide black hat, with three sheets of his own music floating round him. Every turn that hurts him burns one. Burn all three while he lives, and you will have to run through his last concert.",
+            color = WeaponDefs.Hex("A9B4D6") },
+        new ClassDef { id = HeroClass.Devourer, name = "Devourer", tagline = "Still hungry.",
+            description = "A starving child on a chain, with an empty bowl. He does not say what he wants. He grows with every meal.",
+            color = WeaponDefs.Hex("F2A33C") },
+        new ClassDef { id = HeroClass.Professor, name = "Professor", tagline = "I saw that.",
+            description = "Everybody's favourite software teacher: a signature sheet, a bug, a fork bomb and a blue screen. One thing he will not have is copying. Use the same weapon twice in a row against him and a hand comes out of the sea, and then the rest of him.",
+            color = WeaponDefs.Hex("4E86F0") },
+        new ClassDef { id = HeroClass.Deimos, name = "Deimos", tagline = "Hold still.",
+            description = "Dread itself, and the hangman of the gods. He never hangs anybody: he comes with a temple column, a battering ram, a burning mirror and a very long lever. Do not bring him below half of his health.",
+            color = WeaponDefs.Hex("3FB8AE") },
+        new ClassDef { id = HeroClass.Twins, name = "Twins", tagline = "She goes first. No, she does.",
+            description = "Two sisters who share a face and a turn: the first two skills are the sun's, the other two the moon's. Once each of them has thrown two, in any order, they bring the sun and the moon together over the battlefield, and somebody opens her eyes behind them.",
+            color = WeaponDefs.Hex("F0B75A") },
+        new ClassDef { id = HeroClass.Lovers, name = "Lovers", tagline = "I will come for you.",
+            description = "A lady with the moon on her dress and a knight with a star on his chest. You play one of them, the other is very far away. Bring yours close to death and a hand comes down from the sky.",
+            color = WeaponDefs.Hex("8E9CF5") },
         new ClassDef { id = HeroClass.DeathEmpress, name = "Death Empress", tagline = "You should not have done that.",
             description = "What gets up when a rival has killed the Empress.",
             color = WeaponDefs.Hex("E01228"), health = 120f },
+        new ClassDef { id = HeroClass.ProfessorGiant, name = "Giant Professor", tagline = "Eyes on your own paper.",
+            description = "What stands up behind him when somebody has copied. The big one does the throwing, the small one still takes the blows.",
+            color = WeaponDefs.Hex("8DB4FF") },
+        new ClassDef { id = HeroClass.Eclipse, name = "Eclipse", tagline = "Look at me.",
+            description = "The dream the Twins dream together. She does the fighting; they sleep in the fortress, and that is where she can be hurt.",
+            color = WeaponDefs.Hex("FFB648") },
+        new ClassDef { id = HeroClass.LoversHim, name = "Lovers", tagline = "I will come for you.",
+            description = "A knight with a star on his chest. The lady with the moon on her dress is very far away. Bring him close to death and her hand comes down from the sky.",
+            color = WeaponDefs.Hex("F2C063") },
+        new ClassDef { id = HeroClass.LoversOne, name = "The Lovers", tagline = "Now there are two of us.",
+            description = "Both of them, as tall as the night. They dance behind the castle and fight from there; the one who was saved still takes the blows.",
+            color = WeaponDefs.Hex("B9A6FF") },
     };
 
     public static ClassDef Get(HeroClass c) { return all[(int)c]; }

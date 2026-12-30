@@ -5,6 +5,7 @@ using UnityEngine;
 public class ArenaPalette {
     public ArenaTheme theme;
     public bool night;
+    public string look = "";        // the name of a ground that no arena has (Battleground): its textures are kept apart from the theme's
 
     // sky (gradient by elevation) and atmosphere
     public Color zenith, horizon, belowHorizon, haze;

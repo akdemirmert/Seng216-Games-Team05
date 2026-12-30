@@ -46,8 +46,12 @@ CHANGES SINCE MILESTONE 2
 
 
 ASSETS WE DID NOT CREATE
-  Music   "Unholy Surge" by Vitalezzz, CC0. Plays for the Death Empress; we shortened it and changed its opening.
-          https://opengameart.org/content/unholy-surge
+  Music   "Death Empress" by Synestia x Disembodied Tyrant, "I, The Devourer" and "Premonitions"
+          (all rights belong to their owners)
+          "Blackmoor Colossus" by Matthew Pablo, CC-BY 3.0; shortened, slowed by 2 % and mixed with sound effects
+          https://opengameart.org/content/colossal-boss-battle-theme
+          "Epic Endgame Cinematic" by cynicmusic, CC0
+          https://opengameart.org/content/epic-endgame-cinematic
   Font    Fredoka, SIL Open Font License (Assets/Fonts/OFL.txt)
           https://fonts.google.com/specimen/Fredoka
   Unity   Universal Render Pipeline, Input System and TextMesh Pro (with its Liberation Sans font and EmojiOne sample)

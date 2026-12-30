@@ -170,7 +170,7 @@ public class CandidateStampToss : Projectile {
     void Land(Vector3 point, Vector3 normal) {
         if (point.y < World.WaterY) { Sink(); return; }   // it struck the island's foot under the waterline
         landed = true;
-        LichKit.Freeze(this);
+        Halt();
         point.z = 0f;
         normal.z = 0f;
         if (Vector3.Dot(normal, transform.position - point) < 0f) normal = -normal;   // out of what it hit

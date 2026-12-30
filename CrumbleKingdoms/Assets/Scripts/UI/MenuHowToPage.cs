@@ -74,9 +74,9 @@ public class MenuHowToPage {
         RectTransform row = UIKit.Row(column, 16f, TextAnchor.MiddleLeft);
         row.Size(740f, 96f);
         RectTransform caps = UIKit.Row(row, 8f, TextAnchor.MiddleRight);
-        caps.Size(250f, 96f);
+        caps.Size(266f, 96f);            // "Right click" and "Esc" side by side
         foreach (KeySpec k in keys) UIKit.KeyCap(caps, k.text, k.icon, k.angle);
-        UIKit.Paragraph(row, description, 24f, UIKit.TextColor, TextAlignmentOptions.Left).Size(470f, 96f);
+        UIKit.Paragraph(row, description, 24f, UIKit.TextColor, TextAlignmentOptions.Left).Size(458f, 96f);
     }
 
     // ------------------------------------------------------------------ rules
@@ -92,7 +92,7 @@ public class MenuHowToPage {
         Rule(grid, UIIcon.Chevron, "Turns", "Sides take turns. Against several enemy fortresses, the enemies fire one after another while you answer each of them.");
         Rule(grid, UIIcon.Coin, "Who starts", "In the campaign you always throw first. A duel starts with a coin toss, and in a rematch the other side begins.");
         Rule(grid, UIIcon.Arrow, "Wind", "A new wind blows every turn (see the top of the screen). Each weapon feels it differently: bombs drift, Odin's spear ignores it.");
-        Rule(grid, UIIcon.Pause, "Cooldowns", "Slot 1 is always ready. Stronger weapons need a few of your turns to recharge; the number on the slot shows how many.");
+        Rule(grid, UIIcon.Pause, "Cooldowns", "Every fighter has a weapon that is always ready. Stronger ones need a few of your turns to recharge; the number on the slot shows how many.");
         Rule(grid, UIIcon.Skull, "Defeat", "You lose only when your commander dies (hit, crushed, burned or drowned). A ruined fortress just leaves him exposed.");
         Rule(grid, UIIcon.Shield, "Protected commanders", "Each commander shelters in a walled, roofed chamber and throws from its roof. Every intact block between him and a blast lets only 40 % of it through: break in first.");
         Rule(grid, UIIcon.Star, "Stars", "Win a level to unlock the next. You earn 1–3 stars for how healthy your commander and fortress are at the end.");

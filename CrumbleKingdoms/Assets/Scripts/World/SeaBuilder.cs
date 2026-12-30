@@ -102,7 +102,7 @@ public static class SeaBuilder {
             prevInner = inner;
             prevOuter = outer;
         }
-        Material m = new Material(p.lava ? Mats.ParticleAdditive(WorldTextures.Foam) : Mats.UnlitTransparent(new Color(1f, 1f, 1f, 0.85f), WorldTextures.Foam));
+        Material m = new Material(p.lava ? Mats.ParticleAdditive(WorldTextures.Foam) : Mats.UnlitTransparent(FoamColor(p, 0.85f), WorldTextures.Foam));
         m.SetTextureScale("_BaseMap", new Vector2(1f / FoamTile, 1f));
         if (!p.lava) m.renderQueue = FoamQueue;
         GameObject foam = ModelKit.MeshPart(parent, b.ToMesh("Foam"), Vector3.zero, Vector3.one, m, default, "Foam");
@@ -110,6 +110,9 @@ public static class SeaBuilder {
         waves.AddFoam(foam.GetComponent<Renderer>());
         Surf(parent, p, isl);
     }
+
+    // No light falls on it: by night it has to be dark itself, or it glows.
+    static Color FoamColor(ArenaPalette p, float alpha) { return UIKit.Alpha(p.night ? Color.Lerp(p.cloud, Color.white, 0.25f) : Color.white, alpha); }
 
     static void Surf(Transform parent, ArenaPalette p, IslandSpec isl) {
         float width = isl.xMax - isl.xMin;
@@ -146,7 +149,7 @@ public static class SeaBuilder {
             main.startLifetime = new ParticleSystem.MinMaxCurve(0.8f, 1.4f);
             main.startSpeed = new ParticleSystem.MinMaxCurve(0.5f, 1.5f);
             main.startSize = new ParticleSystem.MinMaxCurve(0.35f, 1f);
-            main.startColor = new Color(1f, 1f, 1f, 0.55f);
+            main.startColor = FoamColor(p, 0.55f);
             main.gravityModifier = 0.25f;
             em.rateOverTime = width * 0.5f;
             col.color = Fade(Color.white, Color.white, 0.6f);

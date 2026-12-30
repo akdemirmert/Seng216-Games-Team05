@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -16,16 +17,13 @@ public class UIButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     [System.NonSerialized] public SoundId? clickSound = SoundId.UIClick;
     public bool hoverSound = true;
     public float hoverScale = 1.04f, pressScale = 0.96f;
-    public ClickFxStyle fx = ClickFxStyle.Normal;               // what a click looks like (see ClickFX)
-    public Color fxColor = new Color(0.78f, 0.89f, 1f);         // tint of Normal and Weapon clicks
-    public Action onHover;                                      // pointer entered (also while locked: used to preview levels)
-    public UISweep sweep;                                       // scan line that runs across the button on hover (holographic buttons)
+    public Color? crumbs = UIKit.Secondary;   // a click knocks chips of this stone off it (null = nothing to chip)
+    public Action onHover;                     // the pointer came over it, also when it cannot be pressed
     public bool Hovered => over && interactable;
-    public float FlashValue => flash;
 
     Color baseColor = Color.white;
     bool interactable = true, over, down;
-    float scale = 1f, push, flash;
+    float scale = 1f, push;
 
     public bool Interactable { get => interactable; set => interactable = value; }
 
@@ -44,8 +42,7 @@ public class UIButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     public void OnPointerEnter(PointerEventData e) {
         over = true;
         if (interactable && hoverSound) SFX.Play(SoundId.UIHover, null, 0.4f);
-        onHover?.Invoke();
-        if (sweep != null && interactable) sweep.Play();
+        if (onHover != null) onHover();
     }
 
     public void OnPointerExit(PointerEventData e) { over = down = false; }
@@ -57,22 +54,8 @@ public class UIButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     public void OnPointerClick(PointerEventData e) {
         if (!interactable || e.button != PointerEventData.InputButton.Left) return;
         if (clickSound.HasValue) SFX.Play(clickSound.Value);
-        PlayClickFx(e);
+        if (crumbs.HasValue) { Rect r = ((RectTransform)transform).rect; Crumbs.Burst(e.position, crumbs.Value, Mathf.Clamp(Mathf.Min(r.width, r.height), 40f, 110f)); }
         onClick?.Invoke();
-    }
-
-    // Light burst / shockwave / inward fade / weapon pulse, a flash of the face and a small bounce of the button.
-    void PlayClickFx(PointerEventData e) {
-        ClickFxStyle style = clickSound == SoundId.UIBack && fx != ClickFxStyle.None ? ClickFxStyle.Back : fx;
-        if (style == ClickFxStyle.None) return;
-        Rect r = ((RectTransform)transform).rect;
-        float size = Mathf.Clamp(Mathf.Min(r.width, r.height) * 0.55f, 34f, 150f);
-        Color c = style == ClickFxStyle.Primary ? UIKit.Gold : style == ClickFxStyle.Back ? UIKit.TextDim : fxColor;
-        ClickFX.Play(e.position, style, c, size);
-        flash = 1f;
-        float kick = style == ClickFxStyle.Primary ? 0.14f : style == ClickFxStyle.Back ? -0.07f : style == ClickFxStyle.Weapon ? 0.1f : 0.05f;
-        scale = Mathf.Max(0.5f, scale + kick);
-        transform.localScale = new Vector3(scale, scale, 1f);
     }
 
     void OnDisable() {
@@ -91,10 +74,6 @@ public class UIButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             transform.localScale = new Vector3(scale, scale, 1f);
         }
         if (face != null) face.color = Color.Lerp(face.color, TargetColor(), k);
-        if (flash > 0f) {
-            flash = Mathf.Max(0f, flash - Time.unscaledDeltaTime * 4.5f);
-            if (face != null) face.color = Color.Lerp(face.color, Color.white, flash * 0.55f);
-        }
         float pushTarget = down && interactable ? 5f : 0f;
         if (faceRect != null && push != pushTarget) {
             push = Mathf.Abs(pushTarget - push) < 0.05f ? pushTarget : Mathf.Lerp(push, pushTarget, k);
@@ -217,30 +196,37 @@ public class UISlider : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
     }
 }
 
-// Health-style bar: the fill eases to the value, a pale "ghost" trails behind to show the damage taken.
+// Health-style bar: the fill eases to the value, a pale "ghost" trails behind to show the damage taken, and the piece that
+// was lost breaks off and falls.
 public class UIBar : MonoBehaviour {
-    RectTransform rt, fill, ghost;
+    class Piece { public RectTransform rt; public Image img; public float t = 1f, spin; public Vector2 speed; }
+
+    const int Pieces = 3;
+    RectTransform fill, ghost;
     Image fillImage;
     Color high, low;
     float target = 1f, shown = 1f, ghostValue = 1f, ghostDelay;
-    float flash, shake;      // damage feedback: the fill flashes white and the bar shakes
-    Vector2 rest;
+    readonly List<Piece> pieces = new List<Piece>();
 
-    public static UIBar Create(Transform parent, Color high, Color low, float height) {
+    // corner: for a bar inside a drawn frame, which has its own trough: no track, these corners.
+    public static UIBar Create(Transform parent, Color high, Color low, float height, float corner = -1f) {
         RectTransform root = UIKit.Rect(parent, "Bar");
         root.sizeDelta = new Vector2(100f, height);
         UIBar bar = root.gameObject.AddComponent<UIBar>();
-        bar.rt = root;
-        float r = height * 0.5f;
-        UIKit.RoundedImg(root, new Color(0f, 0f, 0f, 0.5f), r, "Track").rectTransform.Fill();
+        float r = corner < 0f ? height * 0.5f : corner;
+        if (corner < 0f) UIKit.RoundedImg(root, new Color(0f, 0f, 0f, 0.5f), r, "Track").rectTransform.Fill();
         bar.ghost = UIKit.RoundedImg(root, new Color(1f, 0.93f, 0.75f, 0.85f), r, "Ghost").rectTransform;
         bar.fillImage = UIKit.RoundedImg(root, high, r, "Fill");
         bar.fill = bar.fillImage.rectTransform;
-        Image sheen = UIKit.RoundedImg(bar.fill, new Color(1f, 1f, 1f, 0.22f), r * 0.5f, "Sheen");
+        Image sheen = UIKit.RoundedImg(bar.fill, new Color(1f, 1f, 1f, 0.22f), Mathf.Max(1f, r * 0.5f), "Sheen");
         sheen.rectTransform.anchorMin = new Vector2(0f, 0.55f);
         sheen.rectTransform.anchorMax = Vector2.one;
         sheen.rectTransform.offsetMin = new Vector2(3f, 0f);
         sheen.rectTransform.offsetMax = new Vector2(-3f, -2f);
+        for (int i = 0; i < Pieces; i++) {
+            Image p = UIKit.Img(root, null, Color.clear, "Piece");
+            bar.pieces.Add(new Piece { rt = p.rectTransform, img = p });
+        }
         bar.high = high;
         bar.low = low;
         bar.Apply();
@@ -251,15 +237,24 @@ public class UIBar : MonoBehaviour {
         v = Mathf.Clamp01(v);
         if (v < target - 0.001f) {
             ghostDelay = 0.45f;   // hold the ghost for a moment, then let it drain
-            if (!instant && target - v > 0.004f) {
-                if (shake <= 0f) rest = rt.anchoredPosition;
-                flash = 1f;
-                shake = Mathf.Clamp01((target - v) * 6f + 0.3f);
-            }
+            if (!instant && target - v > 0.01f) Break(v, target);
         }
         target = v;
         if (instant || v > ghostValue) { shown = ghostValue = v; }
         Apply();
+    }
+
+    void Break(float from, float to) {
+        for (int i = 0; i < Pieces; i++) {
+            Piece p = pieces[i];
+            p.rt.anchorMin = new Vector2(Mathf.Lerp(from, to, i / (float)Pieces), 0f);
+            p.rt.anchorMax = new Vector2(Mathf.Lerp(from, to, (i + 0.86f) / Pieces), 1f);
+            p.rt.offsetMin = p.rt.offsetMax = Vector2.zero;
+            p.rt.localRotation = Quaternion.identity;
+            p.t = 0f;
+            p.spin = UnityEngine.Random.Range(-260f, 260f);
+            p.speed = new Vector2(UnityEngine.Random.Range(-20f, 70f), UnityEngine.Random.Range(40f, 130f));
+        }
     }
 
     public void SetColors(Color high, Color low) { this.high = high; this.low = low; }
@@ -279,13 +274,13 @@ public class UIBar : MonoBehaviour {
         shown = Mathf.Abs(target - shown) < 0.001f ? target : Mathf.Lerp(shown, target, UIKit.Approach(10f));
         if (ghostDelay > 0f) ghostDelay -= dt;
         else ghostValue = Mathf.MoveTowards(ghostValue, target, dt * 0.6f);
-        if (flash > 0f) flash = Mathf.Max(0f, flash - dt * 3f);
-        if (shake > 0f) {
-            shake = Mathf.Max(0f, shake - dt * 3.5f);
-            float a = shake * 5f;
-            rt.anchoredPosition = shake > 0f
-                ? rest + new Vector2(Mathf.Sin(Time.unscaledTime * 90f) * a, Mathf.Cos(Time.unscaledTime * 70f) * a * 0.5f)
-                : rest;
+        foreach (Piece p in pieces) {
+            if (p.t >= 1f) continue;
+            p.t = Mathf.Min(1f, p.t + dt * 1.6f);
+            p.speed.y -= 620f * dt;
+            p.rt.anchoredPosition += p.speed * dt;
+            p.rt.Rotate(0f, 0f, p.spin * dt);
+            p.img.color = UIKit.Alpha(Color.Lerp(Color.white, high, p.t * 3f), 1f - p.t * p.t);
         }
         Apply();
     }
@@ -297,7 +292,7 @@ public class UIBar : MonoBehaviour {
         ghost.anchorMin = Vector2.zero;
         ghost.anchorMax = new Vector2(Mathf.Max(ghostValue, shown), 1f);
         ghost.offsetMin = ghost.offsetMax = Vector2.zero;
-        fillImage.color = Color.Lerp(Color.Lerp(low, high, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.15f, 0.7f, shown))), Color.white, flash * 0.75f);
+        fillImage.color = Color.Lerp(low, high, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.15f, 0.7f, shown)));
         fillImage.enabled = shown > 0.004f;
     }
 }
@@ -327,13 +322,6 @@ public class UIFade : MonoBehaviour {
             Apply();
             if (!on) gameObject.SetActive(false);
         }
-    }
-
-    // Page change that feels like a hop through space: the page that arrives starts a little bigger (forward) or
-    // smaller (back) and settles, the page that leaves shrinks (forward) or swells (back).
-    public void ShowWarp(bool on, bool forward) {
-        hiddenScale = on == forward ? 1.14f : 0.88f;
-        Show(on);
     }
 
     void Init() {
@@ -383,7 +371,7 @@ public class UIChoice {
         for (int i = 0; i < buttons.Count; i++) {
             bool on = i == index;
             if (styler != null) { styler(i, on); continue; }
-            buttons[i].SetColor(on ? accent : UIKit.GlassFill);
+            buttons[i].SetColor(on ? accent : UIKit.Secondary);
             if (buttons[i].label != null) buttons[i].label.color = on && Luma(accent) > 0.55f ? WeaponDefs.Hex("2A1A05") : UIKit.TextColor;
         }
         if (notify) onChange?.Invoke(index);

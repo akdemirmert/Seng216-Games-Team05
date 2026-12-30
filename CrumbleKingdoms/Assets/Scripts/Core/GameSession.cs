@@ -36,39 +36,12 @@ public static class GameSession {
         EnterBattle();
     }
 
-    // The arena the next battle is fought on (its planet is the one the menu dives into).
-    public static void CurrentWorld(out ArenaTheme theme, out bool night) {
-        if (Mode == GameMode.Campaign) {
-            LevelDef L = LevelDefs.Levels[Mathf.Clamp(LevelIndex, 0, LevelDefs.Count - 1)];
-            theme = L.theme;
-            night = L.night;
-        } else {
-            theme = Duel.theme;
-            night = Duel.night;
-        }
-    }
-
-    // From the menu the camera dives into the level's planet first; from the result screen or pause menu
-    // (retry, next level) the screen simply floods with the planet's atmosphere colour.
+    // From the menu the camera falls onto the island the battle is fought on; from a battle the next one just comes.
     static void EnterBattle() {
-        LoadDice();
-        CurrentWorld(out ArenaTheme theme, out bool night);
-        if (SpaceBackdrop.Current != null) SpaceBackdrop.Current.Dive(theme, night);
-        else SceneFader.Load(BattleScene, SpacePlanet.FloodColor(theme, night), 0.35f, 0.9f);
+        ArenaTheme theme = Mode == GameMode.Campaign ? LevelDefs.Levels[Mathf.Clamp(LevelIndex, 0, LevelDefs.Count - 1)].theme : Duel.theme;
+        if (Realm.Current != null) Realm.Current.FallOnto(theme, () => SceneFader.Load(BattleScene));
+        else SceneFader.Load(BattleScene);
     }
-
-    // The dice of a campaign level are settled when it is first entered: restarting it brings the same rolls again.
-    static System.Random dice;
-    static int diceLevel = -1, diceSeed;
-
-    static void LoadDice() {
-        dice = null;
-        if (Mode != GameMode.Campaign) return;
-        if (diceLevel != LevelIndex) { diceLevel = LevelIndex; diceSeed = Random.Range(1, int.MaxValue); }
-        dice = new System.Random(diceSeed);
-    }
-
-    public static int RollDie() { return dice != null ? dice.Next(1, 7) : Random.Range(1, 7); }
 
     public static bool HasNextLevel => Mode == GameMode.Campaign && LevelIndex + 1 < LevelDefs.Count;
 

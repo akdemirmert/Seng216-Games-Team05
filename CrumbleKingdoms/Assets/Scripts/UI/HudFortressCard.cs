@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Top-bar card for one fortress: class portrait in the team colour, name, commander HP and fortress
+// Top-bar card for one fortress, drawn in the style of its character (HudTheme, HudPortrait): portrait, name in the team colour, commander HP and fortress
 // integrity (with the defeat threshold marked). Glows while this fortress is shooting; greys out with a
 // skull once it is defeated (and comes back if Dalí's clocks rewind the defeat). Under the card, status
 // chips show the lasting effects on this fortress (TurnEffect.StatusOn) and "Slowed" while its throws are
@@ -11,7 +11,7 @@ using UnityEngine.UI;
 // fortress every frame, so it never misses a change.
 public class HudFortressCard : MonoBehaviour {
     public const float Height = 108f;
-    const float ChipHeight = 28f, ChipGap = 6f;
+    const float ChipHeight = 28f, ChipGap = 8f, ChipTop = 14f;
     static readonly Color SlowColor = WeaponDefs.Hex("8E9BFF");
 
     Fortress fortress;
@@ -22,15 +22,13 @@ public class HudFortressCard : MonoBehaviour {
     GameObject skull;
     RectTransform root, body, chipRow, portraitHolder;
     HeroClass shownClass;
-    float cardWidth;
+    float cardWidth, defeatIntegrity;
     readonly List<Chip> chips = new List<Chip>();
     Meter meter;
     bool meterShown;
     int shownHP = -1, shownWall = -1;
     bool defeatedShown;
     float lift;
-
-    Color WallColor => Color.Lerp(fortress.TeamColor, Color.white, 0.25f);
 
     public static HudFortressCard Create(Transform parent, Fortress f, float width, float defeatIntegrity) {
         RectTransform root = UIKit.Rect(parent, "Card " + f.DisplayName);
@@ -46,63 +44,71 @@ public class HudFortressCard : MonoBehaviour {
     void Build(RectTransform root, float width, float defeatIntegrity) {
         this.root = root;
         cardWidth = width;
+        this.defeatIntegrity = defeatIntegrity;
+        shownClass = fortress.HeroClass;
         Color team = fortress.TeamColor;
+        HudTheme.Look look = HudTheme.Of(shownClass);
         body = UIKit.Rect(root, "Body").Fill();
         glow = UIKit.Img(body, UIKit.Shadow, UIKit.Alpha(team, 0f), "Glow");
         glow.rectTransform.Fill(-34f, -34f, -34f, -34f);
-        RectTransform panel = UIKit.Panel(body, UIKit.PanelColor, 20f).Fill();
-        UIKit.RoundedImg(panel, team, 3f, "TeamStripe").rectTransform
-             .Place(new Vector2(0.5f, 1f), new Vector2(0f, -3f), new Vector2(width - 40f, 5f));
-
-        UIKit.Img(panel, UIKit.Circle, team, "Ring").rectTransform.Place(new Vector2(0f, 0.5f), new Vector2(10f, 0f), new Vector2(88f, 88f));
-        portraitHolder = UIKit.Rect(panel, "Portrait").Place(new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(80f, 80f));
-        ShowPortrait();
-        RectTransform skullBack = UIKit.Img(panel, UIKit.Circle, new Color(0.05f, 0.05f, 0.08f, 0.75f), "Defeated").rectTransform
-                                       .Place(new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(80f, 80f));
-        UIKit.Img(skullBack, UIKit.Icon(UIIcon.Skull), WeaponDefs.Hex("F1E9DA"), "Skull").rectTransform.Fill(16f, 16f, 16f, 16f);
-        skull = skullBack.gameObject;
-        skull.SetActive(false);
-
-        float x = 108f, barW = width - x - 26f - 62f;
-        nameText = UIKit.Label(panel, fortress.DisplayName, 24f, UIKit.TextColor, TextAlignmentOptions.Left);
-        nameText.enableAutoSizing = true;   // keeps the "A/B/C" suffix of enemy names readable on narrow cards
-        nameText.fontSizeMin = 16f;
-        nameText.fontSizeMax = 24f;
-        nameText.overflowMode = TextOverflowModes.Ellipsis;
-        nameText.rectTransform.Place(new Vector2(0f, 1f), new Vector2(x, -10f), new Vector2(width - x - 12f, 30f));
-
-        hpBar = Row(panel, UIIcon.Heart, WeaponDefs.Hex("FF6B6B"), x, -50f, barW, UIKit.Good, UIKit.Danger, out hpText);
-        wallBar = Row(panel, UIIcon.Tower, WeaponDefs.Hex("C9D3E6"), x, -78f, barW, WallColor, UIKit.Danger, out wallText);
+        RectTransform panel = UIKit.Rect(body, "Panel").Fill();
+        HudTheme.Plate(panel, shownClass + "_Plate");
+        float x = 114f, barW = width - x - 26f - 62f;
+        hpBar = Row(panel, x, -50f, barW, look.health, look.corner, out hpText);
+        wallBar = Row(panel, x, -78f, barW, look.walls, look.corner, out wallText);
         if (defeatIntegrity > 0f) {   // only when fortress ruin itself can lose the battle
             RectTransform marker = wallBar.AddMarker(defeatIntegrity, WeaponDefs.Hex("FF3B3B"));
             marker.sizeDelta = new Vector2(3f, 10f);
         }
         hpBar.SetValue(1f, true);
         wallBar.SetValue(1f, true);
+        HudTheme.Plate(panel, shownClass + "_Glass");
+        wallText.fontSize = 17f;             // "100%" has to fit beside the bar's end
+        hpText.transform.SetAsLastSibling();
+        wallText.transform.SetAsLastSibling();
+
+        portraitHolder = UIKit.Rect(panel, "Portrait").Place(new Vector2(0f, 0.5f), new Vector2(52f - HudPortrait.Size * 0.5f, 0f), new Vector2(HudPortrait.Size, HudPortrait.Size));
+        HudPortrait.Create(portraitHolder, shownClass, team).Fill();
+        RectTransform skullBack = UIKit.Img(panel, UIKit.Circle, new Color(0.05f, 0.05f, 0.08f, 0.75f), "Defeated").rectTransform
+                                       .Place(new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(80f, 80f));
+        UIKit.Img(skullBack, UIKit.Icon(UIIcon.Skull), WeaponDefs.Hex("F1E9DA"), "Skull").rectTransform.Fill(16f, 16f, 16f, 16f);
+        skull = skullBack.gameObject;
+        skull.SetActive(false);
+
+        nameText = UIKit.Label(panel, fortress.DisplayName, 24f, UIKit.Lighten(team, 0.72f), TextAlignmentOptions.Left);
+        nameText.enableAutoSizing = true;   // keeps the "A/B/C" suffix of enemy names readable on narrow cards
+        nameText.fontSizeMin = 12f;
+        nameText.fontSizeMax = 24f;
+        nameText.overflowMode = TextOverflowModes.Ellipsis;
+        nameText.rectTransform.Place(new Vector2(0f, 1f), new Vector2(x, -10f), new Vector2(width - x - 38f, 30f));        // clear of the ornament in the corner
 
         // Status chips hang under the card (outside the scaled body, so the turn glow does not move them).
-        chipRow = UIKit.Row(root, ChipGap, TextAnchor.MiddleLeft);
-        chipRow.Place(Vector2.zero, new Vector2(4f, -8f - ChipHeight), new Vector2(width - 8f, ChipHeight));
+        chipRow = UIKit.Rect(root, "Chips");
+        chipRow.Place(Vector2.zero, new Vector2(4f, -ChipTop - ChipHeight), new Vector2(width - 8f, ChipHeight));
     }
 
-    static UIBar Row(RectTransform panel, UIIcon icon, Color iconColor, float x, float y, float barW, Color high, Color low, out TextMeshProUGUI value) {
-        UIKit.Img(panel, UIKit.Icon(icon), iconColor, icon.ToString()).rectTransform.Place(new Vector2(0f, 1f), new Vector2(x, y + 2f), new Vector2(20f, 20f));
-        UIBar bar = UIBar.Create(panel, high, low, 14f);
+    // The Empress has risen: another character, another card.
+    void Rebuild() {
+        for (int i = root.childCount - 1; i >= 0; i--) Destroy(root.GetChild(i).gameObject);
+        chips.Clear();
+        meter = null;
+        meterShown = defeatedShown = false;
+        shownHP = shownWall = -1;
+        group.alpha = 1f;
+        Build(root, cardWidth, defeatIntegrity);
+    }
+
+    static UIBar Row(RectTransform panel, float x, float y, float barW, Color high, float corner, out TextMeshProUGUI value) {
+        UIBar bar = UIBar.Create(panel, high, UIKit.Danger, 14f, corner);
         ((RectTransform)bar.transform).Place(new Vector2(0f, 1f), new Vector2(x + 26f, y), new Vector2(barW, 14f));
         value = UIKit.Label(panel, "", 20f, UIKit.TextColor, TextAlignmentOptions.Right);
         value.rectTransform.Place(new Vector2(1f, 1f), new Vector2(-12f, y + 6f), new Vector2(58f, 26f));
         return bar;
     }
 
-    void ShowPortrait() {
-        shownClass = fortress.HeroClass;
-        foreach (Transform child in portraitHolder) Destroy(child.gameObject);
-        UIKit.PortraitIcon(portraitHolder, shownClass, 80f).Fill();
-    }
-
     void Update() {
         if (fortress == null) return;
-        if (fortress.HeroClass != shownClass) ShowPortrait();   // the Empress has risen
+        if (fortress.HeroClass != shownClass) Rebuild();
         Commander c = fortress.commander;
         float hp = c != null ? Mathf.Max(0f, c.hp) : 0f;
         float maxHP = c != null && c.maxHP > 0f ? c.maxHP : 1f;
@@ -136,8 +142,9 @@ public class HudFortressCard : MonoBehaviour {
         skull.SetActive(on);
         group.alpha = on ? 0.55f : 1f;
         nameText.fontStyle = on ? FontStyles.Strikethrough : FontStyles.Normal;
-        hpBar.SetColors(on ? UIKit.Disabled : UIKit.Good, on ? UIKit.Disabled : UIKit.Danger);
-        wallBar.SetColors(on ? UIKit.Disabled : WallColor, on ? UIKit.Disabled : UIKit.Danger);
+        HudTheme.Look look = HudTheme.Of(shownClass);
+        hpBar.SetColors(on ? UIKit.Disabled : look.health, on ? UIKit.Disabled : UIKit.Danger);
+        wallBar.SetColors(on ? UIKit.Disabled : look.walls, on ? UIKit.Disabled : UIKit.Danger);
     }
 
     // One chip per lasting effect shown on this fortress, plus "Slowed"; the first effect with a meter goes to the big bar
@@ -156,49 +163,56 @@ public class HudFortressCard : MonoBehaviour {
                 float m = e.StatusMeter;
                 if (m >= 0f && !metered) {
                     metered = true;
-                    meter ??= Meter.Create(root, cardWidth);
+                    meter ??= Meter.Create(root, cardWidth, shownClass);
                     meter.Show(text, e.StatusColor, m);
                 } else GetChip(used++).Show(text, e.StatusColor);
             }
             if (fortress.launchSpeedScale < 0.999f) GetChip(used++).Show("Slowed", SlowColor);
         }
         for (int i = used; i < chips.Count; i++) chips[i].Hide();
+        float x = 0f, y = 0f;
+        for (int i = 0; i < used; i++) {                 // side by side; what does not fit under the card goes on the next line
+            float w = chips[i].Width;
+            if (x > 0f && x + w > cardWidth - 8f) { x = 0f; y -= ChipHeight + 4f; }
+            chips[i].Place(x, y, w);
+            x += w + ChipGap;
+        }
         if (meter != null) {
             if (!metered) meter.Hide();
             meter.Tick();
         }
         if (metered != meterShown) {
             meterShown = metered;
-            chipRow.anchoredPosition = new Vector2(4f, -8f - ChipHeight - (metered ? Meter.Height + 8f : 0f));
+            chipRow.anchoredPosition = new Vector2(4f, -ChipTop - ChipHeight - (metered ? Meter.Height + 10f : 0f));
         }
     }
 
     Chip GetChip(int index) {
-        while (chips.Count <= index) chips.Add(Chip.Create(chipRow));
+        while (chips.Count <= index) chips.Add(Chip.Create(chipRow, shownClass));
         return chips[index];
     }
 
-    // A small pill: coloured dot + short text on a dark tint of the effect's colour. Sized by its text.
+    // A small label in the style of the character, his emblem at its left end; the text in the effect's colour. Sized by its text.
     class Chip {
+        const float Left = 33f, Right = 13f;
         GameObject root;
-        Image back, dot;
         TextMeshProUGUI label;
         string text;
         Color color = Color.clear;
 
-        public static Chip Create(RectTransform row) {
+        public float Width => Left + label.preferredWidth + Right;
+
+        public static Chip Create(RectTransform row, HeroClass hero) {
             RectTransform rt = UIKit.Rect(row, "Chip");
-            rt.Size(-1f, ChipHeight);
-            HorizontalLayoutGroup g = UIKit.Layout<HorizontalLayoutGroup>(rt, 6f, TextAnchor.MiddleLeft);
-            g.padding = new RectOffset(9, 12, 0, 0);
             Chip c = new Chip { root = rt.gameObject };
-            c.back = UIKit.RoundedImg(rt, Color.black, ChipHeight * 0.5f, "Back");
-            c.back.rectTransform.Fill();
-            c.back.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            c.dot = UIKit.Img(rt, UIKit.Circle, Color.white, "Dot");
-            c.dot.Size(10f, 10f);
+            HudTheme.Tag(rt, hero + "_Tag");
             c.label = UIKit.Label(rt, "", 17f, UIKit.TextColor, TextAlignmentOptions.Left);
+            c.label.rectTransform.Fill(Left, 0f, 0f, 0f);
             return c;
+        }
+
+        public void Place(float x, float y, float width) {
+            ((RectTransform)root.transform).Place(new Vector2(0f, 1f), new Vector2(x, y), new Vector2(width, ChipHeight));
         }
 
         public void Show(string t, Color c) {
@@ -206,8 +220,6 @@ public class HudFortressCard : MonoBehaviour {
             if (t != text) { text = t; label.text = t; }
             if (c != color) {
                 color = c;
-                back.color = UIKit.Alpha(UIKit.Darken(c, 0.62f), 0.92f);
-                dot.color = c;
                 label.color = UIKit.Lighten(c, 0.6f);
             }
         }
@@ -215,33 +227,33 @@ public class HudFortressCard : MonoBehaviour {
         public void Hide() { if (root.activeSelf) root.SetActive(false); }
     }
 
-    // The big bar under the card for an effect with a meter (the Candidate's votes): a square-cornered box, a dark well with
-    // a sharp frame in the effect's colour, a fill that eases up to the value (lit along its top, shaded along its foot),
-    // marks every fifth that turn gold once passed, the effect's text on the left and the percent on the right. Passing a
-    // mark makes it pulse, its frame flare and a shine run across.
+    // The big bar under the card for an effect with a meter: a campaign banner for the Candidate's votes, a long mouth for the
+    // Devourer's hunger. A fill that eases up to the value (lit along its top, shaded along its foot), marks that light up
+    // once passed, the effect's text on the left and the percent on the right. Passing a mark makes it pulse.
     class Meter {
         public const float Height = 32f;
-        const int Marks = 4;          // at 20, 40, 60 and 80 %
-        const float Edge = 2f;        // frame width
+        const float Edge = 4f;        // frame width
         static readonly Color MarkGold = WeaponDefs.Hex("FFD34D");
 
         RectTransform rt, fill;
-        Image back, fillImage;
-        readonly Image[] frame = new Image[4];
-        readonly Image[] marks = new Image[Marks];
+        Image fillImage;
+        Image[] marks;                // the Candidate's tiers of votes, the Devourer's meals
+        Color reached;
         TextMeshProUGUI label, value;
-        UISweep sweep;
         Color color = Color.clear;
         string text;
         float shown, target, pulse;
         int passed, shownPercent = -1;
 
-        public static Meter Create(RectTransform card, float width) {
-            Meter m = new Meter();
-            m.rt = UIKit.Rect(card, "Meter").Place(Vector2.zero, new Vector2(4f, -8f - Height), new Vector2(width - 8f, Height));
-            m.back = UIKit.Img(m.rt, null, Color.black, "Back");   // no sprite: square corners everywhere
-            m.back.rectTransform.Fill();
-            RectTransform well = UIKit.Rect(m.rt, "Well").Fill(Edge + 2f, Edge + 2f, Edge + 2f, Edge + 2f);
+        int Marks => marks.Length;
+
+        public static Meter Create(RectTransform card, float width, HeroClass hero) {
+            bool mouth = hero == HeroClass.Devourer;
+            string style = mouth ? "Hunger" : "Votes";
+            Meter m = new Meter { marks = new Image[mouth ? DevourerHunger.Full - 1 : 4], reached = mouth ? WeaponDefs.Hex("FFF0CC") : MarkGold };
+            m.rt = UIKit.Rect(card, "Meter").Place(Vector2.zero, new Vector2(4f, -ChipTop - Height), new Vector2(width - 8f, Height));
+            HudTheme.Banner(m.rt, style + "_Plate");
+            RectTransform well = UIKit.Rect(m.rt, "Well").Fill(Edge, Edge, Edge, Edge);
             m.fillImage = UIKit.Img(well, null, Color.white, "Fill");
             m.fill = m.fillImage.rectTransform;
             m.fill.anchorMin = Vector2.zero;
@@ -249,33 +261,19 @@ public class HudFortressCard : MonoBehaviour {
             m.fill.offsetMin = m.fill.offsetMax = Vector2.zero;
             Band(m.fill, 0.62f, 1f, new Color(1f, 1f, 1f, 0.24f), "Lit");      // the top of the fill catches the light
             Band(m.fill, 0f, 0.22f, new Color(0f, 0f, 0f, 0.25f), "Shade");     // its foot is in shadow
-            for (int i = 0; i < Marks; i++) {
-                float x = (i + 1) / (float)(Marks + 1);
-                m.marks[i] = Strip(well, new Vector2(x, 0f), new Vector2(x, 1f), new Vector2(0.5f, 0.5f), new Vector2(2f, 0f));
+            HudTheme.Banner(m.rt, style + "_Glass");
+            for (int i = 0; i < m.Marks; i++) {
+                float x = (i + 1) / (float)(m.Marks + 1);
+                m.marks[i] = UIKit.Img(well, HudTheme.Art(mouth ? "Bitten" : "Star"), Color.white, "Mark");
+                m.marks[i].rectTransform.Place(new Vector2(x, 0.5f), Vector2.zero, new Vector2(21f, 21f));
+                m.marks[i].rectTransform.pivot = new Vector2(0.5f, 0.5f);
             }
-            m.frame[0] = Strip(m.rt, new Vector2(0f, 1f), Vector2.one, new Vector2(0.5f, 1f), new Vector2(0f, Edge));
-            m.frame[1] = Strip(m.rt, Vector2.zero, new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, Edge));
-            m.frame[2] = Strip(m.rt, Vector2.zero, new Vector2(0f, 1f), new Vector2(0f, 0.5f), new Vector2(Edge, 0f));
-            m.frame[3] = Strip(m.rt, new Vector2(1f, 0f), Vector2.one, new Vector2(1f, 0.5f), new Vector2(Edge, 0f));
             m.label = UIKit.Title(m.rt, "", 19f, Color.white, TextAlignmentOptions.Left);
             m.label.rectTransform.Fill(14f, 0f, 70f, 0f);
             m.value = UIKit.Title(m.rt, "", 21f, MarkGold, TextAlignmentOptions.Right);
             m.value.rectTransform.Fill(70f, 0f, 12f, 0f);
-            m.sweep = UISweep.Create(m.rt, Edge, new Color(1f, 1f, 1f, 0.45f));
             foreach (Graphic g in m.rt.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
             return m;
-        }
-
-        // A plain (square) image stretched along its anchors.
-        static Image Strip(RectTransform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 size) {
-            Image i = UIKit.Img(parent, null, Color.white, "Edge");
-            RectTransform r = i.rectTransform;
-            r.anchorMin = anchorMin;
-            r.anchorMax = anchorMax;
-            r.pivot = pivot;
-            r.sizeDelta = size;
-            r.anchoredPosition = Vector2.zero;
-            return i;
         }
 
         // A full-width band of the fill between two heights (0..1).
@@ -296,7 +294,6 @@ public class HudFortressCard : MonoBehaviour {
             if (t != text) { text = t; label.text = t.ToUpperInvariant(); }
             if (c != color) {
                 color = c;
-                back.color = UIKit.Alpha(UIKit.Darken(c, 0.82f), 0.95f);
                 fillImage.color = c;
             }
             int percent = Mathf.FloorToInt(target * 100f + 1e-3f);
@@ -315,14 +312,11 @@ public class HudFortressCard : MonoBehaviour {
             if (now > passed) {   // a new mark (a new tier of votes): pulse, glow and a shine across
                 passed = now;
                 pulse = 1f;
-                sweep.Play();
             }
-            for (int i = 0; i < Marks; i++) marks[i].color = i < passed ? MarkGold : new Color(0f, 0f, 0f, 0.45f);
+            for (int i = 0; i < Marks; i++) marks[i].color = i < passed ? reached : new Color(0.45f, 0.5f, 0.6f, 0.85f);
             pulse = Mathf.MoveTowards(pulse, 0f, Time.unscaledDeltaTime * 1.6f);
             float s = 1f + 0.06f * pulse * pulse;
             rt.localScale = new Vector3(s, s, 1f);
-            Color edge = Color.Lerp(UIKit.Lighten(color, 0.35f), MarkGold, pulse);
-            for (int i = 0; i < frame.Length; i++) frame[i].color = edge;
             fillImage.color = Color.Lerp(color, Color.white, 0.5f * pulse);
         }
     }

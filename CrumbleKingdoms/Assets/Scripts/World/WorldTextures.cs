@@ -237,7 +237,7 @@ public static class WorldTextures {
         return t * t * (3f - 2f * t);
     }
 
-    static string Key(string name, ArenaPalette p) { return name + "_" + p.theme + (p.night ? "_night" : "_day"); }
+    static string Key(string name, ArenaPalette p) { return name + "_" + p.theme + (p.night ? "_night" : "_day") + p.look; }
 
     static Texture2D Make(string key, int w, int h, bool repeatU, bool repeatV, Func<float, float, Color> fn) {
         if (cache.TryGetValue(key, out Texture2D t) && t != null) return t;

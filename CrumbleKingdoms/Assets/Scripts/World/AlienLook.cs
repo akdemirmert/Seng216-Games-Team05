@@ -12,7 +12,7 @@ using UnityEngine;
 public static class AlienLook {
     const float BodyYaw = -15f, HeadYaw = -12f;          // negative yaw turns the face towards +x
     const float NeckY = 0.94f, ArmLength = 0.46f;
-    static readonly Vector3 ShoulderBody = new Vector3(0.25f, 0.85f, 0f);
+    static readonly Vector3 ShoulderBody = new Vector3(0.25f, 0.85f, -0.02f);
 
     static readonly Color Skin = new Color(0.36f, 0.86f, 0.53f);       // the class green, a little lighter
     static readonly Color EyeBlack = new Color(0.02f, 0.02f, 0.03f);
@@ -44,9 +44,9 @@ public static class AlienLook {
         rig.body = Pivot("Body", root.transform, Vector3.zero, new Vector3(0f, BodyYaw, 0f));
         idle.torso = Pivot("Torso", rig.body, Vector3.zero);
         rig.head = Pivot("Head", rig.body, new Vector3(0f, NeckY, 0f), new Vector3(0f, HeadYaw, 0f));
-        // The throwing arm swings in the x-y plane of the root, just in front of the body (as in CommanderModel).
+        // The throwing arm hangs from the shoulder, but under the root: it swings in the root's x-y plane (CommanderRig.SetArm).
         Vector3 shoulder = yaw * ShoulderBody;
-        rig.armPivot = Pivot("ArmPivot", root.transform, new Vector3(shoulder.x, shoulder.y, -0.25f));
+        rig.armPivot = Pivot("ArmPivot", root.transform, shoulder);
         rig.hand = Pivot("Hand", rig.armPivot, new Vector3(0f, -ArmLength, 0f));
 
         Suit(rig.body, idle.torso, l);

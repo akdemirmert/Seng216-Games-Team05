@@ -113,7 +113,7 @@ public class CutFx : MonoBehaviour {
         Destroy(go.GetComponent<Collider>());
         go.name = "Cut";
         go.layer = Layers.Effect;
-        go.transform.position = new Vector3(at.x, at.y, Mathf.Min(at.z, -2.6f));
+        go.transform.position = at.x > 2000f ? at : new Vector3(at.x, at.y, Mathf.Min(at.z, -2.6f));
         go.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         go.transform.localScale = new Vector3(length, width, 1f);
         CutFx c = go.AddComponent<CutFx>();

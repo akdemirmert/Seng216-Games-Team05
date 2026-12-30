@@ -16,7 +16,9 @@ public class BattleHUD : MonoBehaviour {
     const float BannerIn = 0.35f, BannerHold = 2.3f, BannerOut = 0.45f, CardGap = 10f;
     const string DragHint = "Press anywhere, drag back and release to fire", CastHint = "Click (or Space) to cast";
 
-    public static bool Cinematic;   // the Empress's rebirth: everything but the banner steps aside
+    static bool cinematic;
+    public static bool Cinematic { get => cinematic; set { cinematic = value; Fighting = false; } }   // a scene like the Empress's rebirth: everything but the banner steps aside
+    public static bool Fighting;    // the part of such a scene that is played, not watched: Esc opens the menu there too
 
     BattleManager bm;
     bool subscribed, cardsBuilt, resultShown, draggedLastFrame, introBanner;
@@ -31,17 +33,15 @@ public class BattleHUD : MonoBehaviour {
     WeaponDef tutorialFor;   // self-cast weapon the bottom hint currently explains (null = the drag tutorial)
     Image[] windChevrons;
     UIBar powerBar;
-    // HUD polish: turn box glow + glint, banner glint, power glow and the MAX flash
-    Image turnGlow, powerGlow;
-    UISweep turnSweep, bannerSweep;
-    TextMeshProUGUI powerLabel;
+    readonly Image[] turnMarks = new Image[2], bannerLines = new Image[2];      // the stones at the turn board's ends, the lines behind a banner
+    RectTransform aimBoard;
+    Vector2 aimRest;
     Color turnColor = Color.white;
-    float turnGlowT, turnSide = -1f;
-    bool maxShown;
     HudWeaponBar weaponBar;
     HudPauseMenu pauseMenu;
     HudResultScreen result;
     UIButton pauseButton;
+    UIButton transformButton;
     CanvasGroup bannerGroup;
     RectTransform bannerRoot;
     float shownWind = float.NaN;
@@ -109,10 +109,7 @@ public class BattleHUD : MonoBehaviour {
         turnTitle.color = UIKit.Lighten(f.TeamColor, 0.35f);
         turnNumber.text = "TURN " + bm.Turn;
         turnPunch = 1f;
-        turnColor = f.TeamColor;                      // the turn box swooshes in from the side of the team and glows in its colour
-        turnSide = f.setup.team == 0 ? -1f : 1f;
-        turnGlowT = 1f;
-        turnSweep.Play();
+        turnColor = f.TeamColor;
         if (f.IsHuman) weaponBar.Bind(f);
         if (f.IsHuman && hotSeatGame) ShowHotSeat(f);
     }
@@ -140,7 +137,6 @@ public class BattleHUD : MonoBehaviour {
         introBanner = bm.State == BattleState.Intro || bm.State == BattleState.Building;
         bannerT = 0f;
         bannerRoot.gameObject.SetActive(true);
-        bannerSweep.Play(0.35f);
     }
 
     // ------------------------------------------------------------------ per frame
@@ -174,6 +170,9 @@ public class BattleHUD : MonoBehaviour {
         if (callout.Visible && Time.unscaledTime > calloutUntil) Set(callout, false);
         if (hotSeat.Visible && Time.unscaledTime > hotSeatUntil) Set(hotSeat, false);
         pauseButton.gameObject.SetActive(!resultShown && !Cinematic && s != BattleState.Finished && s != BattleState.Building);
+        Fortress next = resultShown || Cinematic ? null : QuickTransform.Who(bm);
+        transformButton.gameObject.SetActive(next != null);
+        if (next != null) transformButton.label.text = (bm.IsHotSeat ? next == cur : next.IsHuman) ? "TRANSFORM  [F]" : "TRANSFORM RIVAL  [F]";
         if (resultAt > 0f && Time.unscaledTime >= resultAt) ShowResult();
     }
 
@@ -188,7 +187,7 @@ public class BattleHUD : MonoBehaviour {
             if (!pauseMenu.BackFromSettings()) Resume();
             return;
         }
-        if (Cinematic || (human != null && (human.IsDragging || draggedLastFrame))) return;   // Esc cancels the aim (or skips the scene) instead
+        if ((Cinematic && !Fighting) || (human != null && (human.IsDragging || draggedLastFrame))) return;   // Esc cancels the aim (or skips the scene) instead
         Pause();
     }
 
@@ -196,11 +195,13 @@ public class BattleHUD : MonoBehaviour {
         if (bm == null || resultShown || bm.State == BattleState.Finished || bm.State == BattleState.Building || pauseMenu.IsOpen) return;
         TimeFX.SetPaused(true);
         Tooltip.Hide();
+        canvas.sortingOrder = Cinematic ? 900 : 10;   // above a scene's own screen
         pauseMenu.Open();
     }
 
     void Resume() {
         TimeFX.SetPaused(false);
+        canvas.sortingOrder = 10;
         pauseMenu.Close();
     }
 
@@ -240,32 +241,21 @@ public class BattleHUD : MonoBehaviour {
         if (power != shownPower) { shownPower = power; powerText.text = power + "%"; }
         powerBar.SetValue(human.Power01, true);
 
-        // the power glow grows with the pull; at full power the label flashes MAX!
-        float p = human.Power01;
-        bool max = p >= 0.985f;
-        float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 16f);
-        powerGlow.color = UIKit.Alpha(Color.Lerp(WeaponDefs.Hex("FF5A3D"), WeaponDefs.Hex("FFE066"), max ? pulse : p),
-                                      0.6f * p * p * p + (max ? 0.25f * pulse : 0f));
-        if (max != maxShown) {
-            maxShown = max;
-            powerLabel.text = max ? "MAX!" : "POWER";
-            if (!max) { powerLabel.color = UIKit.TextDim; powerText.rectTransform.localScale = Vector3.one; }
-        }
-        if (max) {
-            powerLabel.color = Color.Lerp(UIKit.Gold, Color.white, pulse);
-            float s = 1f + 0.08f * pulse;
-            powerText.rectTransform.localScale = new Vector3(s, s, 1f);
-        }
+        // the harder the pull, the hotter the number; near the end the board cannot hold still
+        float p = human.Power01, strain = Mathf.InverseLerp(0.86f, 1f, p), t = Time.unscaledTime;
+        powerText.color = Color.Lerp(Color.Lerp(UIKit.TextColor, UIKit.Gold, p * 1.6f), WeaponDefs.Hex("FF5A3D"), Mathf.InverseLerp(0.6f, 1f, p));
+        aimBoard.localRotation = Quaternion.Euler(0f, 0f, strain * 1.1f * Mathf.Sin(t * 61f));
+        aimBoard.anchoredPosition = aimRest + strain * 2.4f * new Vector2(Mathf.Sin(t * 83f), Mathf.Cos(t * 71f));
     }
 
+    // A new turn turns the board over, and its stones take the colour of whose turn it is.
     void UpdateTurnBox() {
-        float dt = Time.unscaledDeltaTime;
-        turnPunch = Mathf.MoveTowards(turnPunch, 0f, dt * 3f);
-        turnGlowT = Mathf.MoveTowards(turnGlowT, 0f, dt * 0.8f);
-        float s = 1f + 0.18f * turnPunch * turnPunch;
-        turnBox.localScale = new Vector3(s, s, 1f);
-        turnBox.anchoredPosition = new Vector2(turnSide * 140f * turnPunch * turnPunch * turnPunch, 0f);   // swoosh in
-        turnGlow.color = UIKit.Alpha(turnColor, 0.22f + 0.7f * turnGlowT * turnGlowT);
+        turnPunch = Mathf.MoveTowards(turnPunch, 0f, Time.unscaledDeltaTime * 2.6f);
+        turnBox.localRotation = Quaternion.Euler(88f * turnPunch * turnPunch, 0f, 0f);
+        foreach (Image m in turnMarks) {
+            m.color = Color.Lerp(m.color, UIKit.Lighten(turnColor, 0.15f), UIKit.Approach(10f));
+            m.rectTransform.localScale = Vector3.one * (1f + 0.6f * turnPunch);
+        }
     }
 
     // Arrow chevrons point where the wind blows; 1-3 of them by strength, animated like a marquee.
@@ -302,6 +292,7 @@ public class BattleHUD : MonoBehaviour {
         }
         bannerGroup.alpha = alpha;
         bannerRoot.localScale = new Vector3(scale, scale, 1f);
+        foreach (Image line in bannerLines) line.rectTransform.sizeDelta = new Vector2(700f * Mathf.Clamp01(bannerT * 2.2f), 4f);      // drawn outwards from the middle
         bannerRoot.anchoredPosition = new Vector2(0f, 120f + y);
         skipHint.gameObject.SetActive(s == BattleState.Intro);
     }
@@ -332,12 +323,10 @@ public class BattleHUD : MonoBehaviour {
     }
 
     // ------------------------------------------------------------------ building
+    Canvas canvas;
+
     void Build() {
-        // the glassy panels take the colour of the planet being fought on
-        GameSession.CurrentWorld(out ArenaTheme worldTheme, out bool worldNight);
-        UIKit.Accent = UIKit.AccentFor(worldTheme, worldNight);
-        UIKit.LiveAccent = UIKit.Accent;   // holographic buttons in the HUD glow in the same colour
-        Canvas canvas = UIKit.CreateCanvas(transform, "HUD Canvas", 10);
+        canvas = UIKit.CreateCanvas(transform, "HUD Canvas", 10);
         canvasRoot = (RectTransform)canvas.transform;
         BuildTop();
         weaponBar = HudWeaponBar.Create(canvasRoot);
@@ -347,6 +336,9 @@ public class BattleHUD : MonoBehaviour {
         pauseButton = UIKit.IconButton(canvasRoot, UIIcon.Pause, UIKit.Secondary, Pause, 66f);
         ((RectTransform)pauseButton.transform).Place(Vector2.zero, new Vector2(18f, 24f), new Vector2(66f, 66f));
         TooltipTrigger.Add(pauseButton, () => "Pause", () => "Esc");
+        transformButton = UIKit.Button(canvasRoot, "TRANSFORM  [F]", ButtonStyle.Primary, QuickTransform.Call, new Vector2(250f, 66f), 25f);
+        ((RectTransform)transformButton.transform).Place(new Vector2(0.5f, 0f), new Vector2(-441f, 24f), new Vector2(250f, 66f));   // left of the weapons
+        transformButton.gameObject.SetActive(false);
         BuildBanner();
         BuildHotSeat();
         pauseMenu = HudPauseMenu.Create(canvasRoot, Resume);
@@ -379,10 +371,11 @@ public class BattleHUD : MonoBehaviour {
         turnTitle.fontSizeMin = 20f;
         turnTitle.fontSizeMax = 36f;
         turnTitle.rectTransform.Place(new Vector2(0.5f, 0f), new Vector2(0f, 10f), new Vector2(366f, 50f));
-        turnGlow = UIKit.Img(turnBox, UIKit.Shadow, UIKit.Alpha(Color.white, 0f), "TurnGlow");
-        turnGlow.rectTransform.Fill(-26f, -26f, -26f, -26f);
-        turnGlow.rectTransform.SetAsFirstSibling();
-        turnSweep = UISweep.Create(turnBox, 8f, new Color(1f, 1f, 1f, 0.35f));
+        for (int i = 0; i < 2; i++) {
+            turnMarks[i] = UIKit.Img(turnBox, RealmArt.Get("Gem"), Color.white, "Mark");
+            turnMarks[i].rectTransform.Place(new Vector2(i, 0.5f), Vector2.zero, new Vector2(40f, 40f));
+            turnMarks[i].rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        }
 
         RectTransform wind = UIKit.Panel(centre, UIKit.PanelColor, 22f).Place(new Vector2(0.5f, 1f), new Vector2(0f, -100f), new Vector2(260f, 46f));
         UIKit.Label(wind, "WIND", 18f, UIKit.TextDim, TextAlignmentOptions.Left).rectTransform
@@ -413,19 +406,17 @@ public class BattleHUD : MonoBehaviour {
     }
 
     void BuildAimPanel() {
-        RectTransform panel = UIKit.Panel(canvasRoot, UIKit.PanelColor, 22f);
-        panel.anchorMin = panel.anchorMax = new Vector2(0.5f, 0f);
-        panel.pivot = Vector2.zero;
-        panel.anchoredPosition = new Vector2(316f, 24f);
-        panel.sizeDelta = new Vector2(250f, 128f);
-        aimPanel = panel.gameObject.AddComponent<UIFade>();
+        RectTransform holder = UIKit.Rect(canvasRoot, "Aim");
+        holder.anchorMin = holder.anchorMax = new Vector2(0.5f, 0f);
+        holder.pivot = Vector2.zero;
+        holder.anchoredPosition = new Vector2(316f, 24f);
+        holder.sizeDelta = new Vector2(250f, 128f);
+        aimPanel = holder.gameObject.AddComponent<UIFade>();
+        RectTransform panel = aimBoard = UIKit.Panel(holder, UIKit.PanelColor, 22f).Fill();
+        aimRest = panel.anchoredPosition;
         aimPanel.hiddenOffset = new Vector2(-30f, 0f);
-        powerGlow = UIKit.Img(panel, UIKit.Shadow, UIKit.Alpha(WeaponDefs.Hex("FF5A3D"), 0f), "PowerGlow");
-        powerGlow.rectTransform.Fill(-30f, -30f, -30f, -30f);
-        powerGlow.rectTransform.SetAsFirstSibling();
         UIKit.Label(panel, "ANGLE", 17f, UIKit.TextDim).rectTransform.Place(new Vector2(0f, 1f), new Vector2(14f, -10f), new Vector2(105f, 22f));
-        powerLabel = UIKit.Label(panel, "POWER", 17f, UIKit.TextDim);
-        powerLabel.rectTransform.Place(new Vector2(1f, 1f), new Vector2(-14f, -10f), new Vector2(105f, 22f));
+        UIKit.Label(panel, "POWER", 17f, UIKit.TextDim).rectTransform.Place(new Vector2(1f, 1f), new Vector2(-14f, -10f), new Vector2(105f, 22f));
         angleText = UIKit.Title(panel, "", 44f, UIKit.TextColor);
         angleText.rectTransform.Place(new Vector2(0f, 1f), new Vector2(14f, -32f), new Vector2(105f, 52f));
         powerText = UIKit.Title(panel, "", 44f, UIKit.Gold);
@@ -474,8 +465,10 @@ public class BattleHUD : MonoBehaviour {
         bannerSub.rectTransform.Place(new Vector2(0.5f, 1f), new Vector2(0f, -142f), new Vector2(1400f, 48f));
         skipHint = UIKit.Label(bannerRoot, "Click to skip", 22f, UIKit.TextDim, TextAlignmentOptions.Center, false);
         skipHint.rectTransform.Place(new Vector2(0.5f, 0f), new Vector2(0f, 6f), new Vector2(400f, 30f));
-        RectTransform sweepArea = UIKit.Rect(bannerRoot, "SweepArea").Place(new Vector2(0.5f, 1f), new Vector2(0f, -26f), new Vector2(1000f, 112f));
-        bannerSweep = UISweep.Create(sweepArea, 0f, new Color(1f, 0.95f, 0.8f, 0.3f));
+        for (int i = 0; i < 2; i++) {
+            bannerLines[i] = UIKit.Img(bannerRoot, UIKit.SideFade(i == 0), UIKit.Alpha(UIKit.Gold, 0.8f), "Line");
+            bannerLines[i].rectTransform.Place(new Vector2(0.5f, 1f), new Vector2((i == 0 ? -1f : 1f) * 360f, -6f), new Vector2(700f, 4f));
+        }
         bannerRoot.gameObject.SetActive(false);
     }
 
@@ -491,7 +484,7 @@ public class BattleHUD : MonoBehaviour {
         UIButton dismiss = root.gameObject.AddComponent<UIButton>();
         dismiss.hoverScale = dismiss.pressScale = 1f;
         dismiss.hoverSound = false;
-        dismiss.fx = ClickFxStyle.None;   // a click anywhere just dismisses the card: no burst
+        dismiss.crumbs = null;            // a click anywhere just dismisses the card
         dismiss.onClick = () => Set(hotSeat, false);
 
         UIKit.Img(root, UIKit.Glow, new Color(1f, 1f, 1f, 0.12f), "Halo").rectTransform

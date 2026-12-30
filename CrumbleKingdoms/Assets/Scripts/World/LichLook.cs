@@ -11,7 +11,7 @@ using UnityEngine;
 public static class LichLook {
     const float BodyYaw = -15f, HeadYaw = -12f;          // negative yaw turns the face towards +x
     const float NeckY = 0.94f, ArmLength = 0.46f;
-    static readonly Vector3 ShoulderBody = new Vector3(0.27f, 0.86f, 0f);
+    static readonly Vector3 ShoulderBody = new Vector3(0.27f, 0.86f, -0.02f);
 
     static readonly Color RobeBlack = new Color(0.08f, 0.09f, 0.085f);
     static readonly Color RobeTrim = new Color(0.78f, 0.75f, 0.66f);
@@ -43,7 +43,7 @@ public static class LichLook {
         idle.torso = Pivot("Torso", rig.body, Vector3.zero);
         rig.head = Pivot("Head", rig.body, new Vector3(0f, NeckY, 0f), new Vector3(0f, HeadYaw, 0f));
         Vector3 shoulder = yaw * ShoulderBody;
-        rig.armPivot = Pivot("ArmPivot", root.transform, new Vector3(shoulder.x, shoulder.y, -0.27f));
+        rig.armPivot = Pivot("ArmPivot", root.transform, shoulder);
         rig.hand = Pivot("Hand", rig.armPivot, new Vector3(0f, -ArmLength, 0f));
 
         Robe(idle.torso, rig.body, l);

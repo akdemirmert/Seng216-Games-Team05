@@ -28,6 +28,7 @@ public static class SFX {
     static float impactWindowStart = -1f;
     static int impactCount;
     static float cachedVolume = -1f;
+    const float UnderSong = 0.1f;        // what is left of the effects while somebody's own song plays (Music.TakeOver)
 
     // GameSettings.SfxVolume, cached and refreshed whenever the settings change.
     public static float Volume {
@@ -36,13 +37,14 @@ public static class SFX {
                 cachedVolume = GameSettings.SfxVolume;
                 GameSettings.Changed += () => cachedVolume = GameSettings.SfxVolume;
             }
-            return cachedVolume;
+            return Music.SongPlaying ? cachedVolume * UnderSong : cachedVolume;
         }
     }
 
     // pos == null: non-positional (UI). volume 0..1. pitch 1 = a random ±5 % variation.
     public static void Play(SoundId id, Vector3? pos = null, float volume = 1f, float pitch = 1f) {
         if (volume <= 0f || Volume <= 0f) return;
+        if (id == SoundId.Splash && Battleground.I != null) id = Battleground.I.Swallowed;
         SfxPool pool = SfxPool.I;
         if (pool.CountPlaying(id) >= MaxSameSound) return;
         AudioClip clip = SoundBank.Get(id);

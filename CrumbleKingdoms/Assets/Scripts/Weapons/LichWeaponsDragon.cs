@@ -4,9 +4,9 @@ using UnityEngine;
 
 // Bone Dragon: the Lich throws a horned dragon skull with green fire in its sockets. Where it lands (or on a click,
 // or at the bot's hint) the bone dragon assembles out of the air (BoneDragon), breathes a stream of soulfire down on
-// that spot, and flies home to perch on the back of the Lich's fortress. At the start of the Lich's next
-// turn it flies out again, sweeps over the nearest enemy fortress breathing soulfire along its top (blasts of
-// def.radius / def.damage that set wood alight), and comes back. Then it falls apart.
+// that spot, and flies home to perch on the back of the Lich's fortress. At the start of each of the Lich's next
+// two turns it flies out again, sweeps over the nearest enemy fortress breathing soulfire along its top (blasts of
+// def.radius / def.damage that set wood alight), and comes back. After its last pass it falls apart.
 // The dragon is a creature on the battlefield: while it perches, enemy blasts, shots and bolts can hurt it (MaxHP);
 // at 0 it collapses into bones. A new summon replaces a dragon still alive. It shows as "Dragon N" on the card.
 public class DragonSkull : Projectile {
@@ -80,7 +80,7 @@ public class DragonSkull : Projectile {
 // The bone dragon itself: a TurnEffect that is also a body on the battlefield (it can be hurt while it perches).
 public class BoneDragon : TurnEffect, IDamageable {
     public const float MaxHP = 60f;
-    const int Passes = 1;                        // turn-start passes after the first strike
+    const int Passes = 2;                        // turn-start passes after the first strike
     const float FlySpeed = 15f, SweepSpeed = 8f, Altitude = 4.2f;
     const float BlastEvery = 0.9f;               // metres between soulfire blasts on a sweep
     const float MouthLead = 1.8f;                // its breath lands this far ahead of its body, so it flies that far behind the line it burns

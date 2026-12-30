@@ -43,7 +43,8 @@ public class HumanShotController : MonoBehaviour {
         Power01 = f.lastAimPower;
         if (!f.IsReady(f.selectedSlot)) f.selectedSlot = f.FirstReadySlot();
         WeaponSelected?.Invoke(f.selectedSlot);
-        while (!finished && f.CommanderAlive) yield return null;   // a commander who dies while aiming ends the turn unfired
+        while (!finished && f.CommanderAlive && !QuickTransform.Called && CopyWatch.Before(f, null) == null) yield return null;   // a commander who dies while aiming ends the turn unfired
+        if (!finished) CancelAim();
         Active = null;
         visuals.Hide();
     }
@@ -71,6 +72,7 @@ public class HumanShotController : MonoBehaviour {
         if (TimeFX.Paused) return;
         Mouse mouse = Mouse.current;
         Keyboard kb = Keyboard.current;
+        if (kb != null && kb.fKey.wasPressedThisFrame) QuickTransform.Call();
         if (Active != null) Aim(mouse, kb);
         else ActivateInFlight(mouse);
     }

@@ -62,7 +62,7 @@ public static class IslandBuilder {
     // A faceted rock face over a grid. corner(u, v) is the flat point (u across to the viewer's right, v up,
     // both 0..1); the face then bulges outwards with noise, staying flat along its edges and under the lip
     // so it meets neighbouring faces and islands without cracks.
-    static void Face(Transform parent, Material m, string name, int na, int nb, Vector3 outward, float strength, int seed,
+    public static void Face(Transform parent, Material m, string name, int na, int nb, Vector3 outward, float strength, int seed,
                      System.Func<float, float, Vector3> corner) {
         Vector3[,] p = new Vector3[na + 1, nb + 1];
         Vector3 across = (corner(1f, 0f) - corner(0f, 0f)) / na, up = (corner(0f, 1f) - corner(0f, 0f)) / nb;
@@ -88,7 +88,7 @@ public static class IslandBuilder {
     }
 
     // The walkable top, flush with the collider at topY (UVs in metres on x/z).
-    static void TopCap(Transform parent, ArenaPalette p, IslandSpec i, bool leftOpen, bool rightOpen) {
+    public static void TopCap(Transform parent, ArenaPalette p, IslandSpec i, bool leftOpen, bool rightOpen) {
         float x0 = i.xMin - (leftOpen ? LipOut : 0f), x1 = i.xMax + (rightOpen ? LipOut : 0f), z0 = Front - LipOut, y = i.topY;
         MeshBuilder b = new MeshBuilder();
         b.Quad(b.Vertex(new Vector3(x0, y, z0), new Vector2(x0, z0)), b.Vertex(new Vector3(x0, y, Back), new Vector2(x0, Back)),
@@ -99,7 +99,7 @@ public static class IslandBuilder {
 
     // The turf (sand, snow, ash, marble) layer hanging over the top edges with a ragged lower edge.
     // leftDrop/rightDrop: exposed height of each side (0 = the side is hidden by a higher neighbour).
-    static void Lip(Transform parent, ArenaPalette p, IslandSpec i, float leftDrop, float rightDrop, int seed) {
+    public static void Lip(Transform parent, ArenaPalette p, IslandSpec i, float leftDrop, float rightDrop, int seed) {
         List<EdgePoint> path = EdgePath(i, leftDrop > 0f, rightDrop > 0f, i.topY + 0.01f, LipOut, 0.5f);
         MeshBuilder b = new MeshBuilder();
         int prevTop = -1, prevBottom = -1;
@@ -164,7 +164,7 @@ public static class IslandBuilder {
     // ------------------------------------------------------------------ outline helpers
     // Lowest exposed height of a side face: the sea floor, or the top of a lower neighbour; NaN when a
     // neighbour at least as high covers the whole side.
-    static float SideBase(List<IslandSpec> all, int index, bool left) {
+    public static float SideBase(List<IslandSpec> all, int index, bool left) {
         IslandSpec me = all[index];
         float baseY = Bottom;
         for (int j = 0; j < all.Count; j++) {

@@ -23,105 +23,27 @@ public static class UIKit {
     public static readonly Color Good = WeaponDefs.Hex("4CD38A");
     public static readonly Color Disabled = new Color(0.3f, 0.32f, 0.38f, 1f);
 
-    // Accent of the glassy panels (rim, star grid, glow). The menu uses the cool default; the battle HUD takes the
-    // colour of the planet being fought on (BattleHUD sets it, MainMenuUI resets it).
-    public static readonly Color DefaultAccent = WeaponDefs.Hex("8FB4FF");
-    public static Color Accent = DefaultAccent;
-    // The accent the buttons follow while the menu flies between places (blue at the title, amber at the observatory...).
-    public static Color LiveAccent = DefaultAccent;
-    public static readonly Color GlassFill = new Color(0.07f, 0.11f, 0.22f, 0.78f);
+    static readonly Color Rim = WeaponDefs.Hex("8F9DBE"), Ember = WeaponDefs.Hex("FFB867");   // worn metal, and the same with fire on it
 
-    // ---- holographic button shapes: angled corners (top-left and bottom-right cut deep), 9-sliced
-    const int HoloN = 64, HoloBorder = 16;
-    static Sprite holoFill, holoOutline, holoBracket;
-
-    static float HoloCoverage(int px, int py, float k) {
-        float sum = 0f;
-        for (int sy = 0; sy < 3; sy++)
-            for (int sx = 0; sx < 3; sx++) {
-                float x = px + (sx + 0.5f) / 3f, y = py + (sy + 0.5f) / 3f, d = k * 1.4142f;
-                bool inside = x >= k && x <= HoloN - k && y >= k && y <= HoloN - k
-                           && x + (HoloN - y) >= 14f + d && (HoloN - x) + y >= 14f + d
-                           && (HoloN - x) + (HoloN - y) >= 4f + d && x + y >= 4f + d;
-                if (inside) sum += 1f / 9f;
-            }
-        return sum;
+    // Colour ramps for shades: from the bottom up, and from one side (solid there) to nothing.
+    // Darkens the top of a page, so its heading can be read in front of anything.
+    public static void TopShade(RectTransform page) {
+        Image i = Img(page, VerticalGradient(new Color(0f, 0f, 0f, 0f), new Color(0.008f, 0.01f, 0.025f, 0.9f)), Color.white, "TopShade");
+        i.rectTransform.anchorMin = new Vector2(0f, 1f);
+        i.rectTransform.anchorMax = Vector2.one;
+        i.rectTransform.offsetMin = new Vector2(0f, -250f);
+        i.rectTransform.offsetMax = Vector2.zero;
     }
+    public static Sprite VerticalGradient(Color bottom, Color top) { return TexKit.ToSprite(TexKit.Gradient(bottom, top)); }
 
-    static Sprite HoloSprite(bool outline) {
-        Texture2D t = new Texture2D(HoloN, HoloN, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, name = outline ? "HoloOutline" : "HoloFill" };
-        Color[] px = new Color[HoloN * HoloN];
-        for (int y = 0; y < HoloN; y++)
-            for (int x = 0; x < HoloN; x++) {
-                float a = outline ? Mathf.Clamp01(HoloCoverage(x, y, 0f) - HoloCoverage(x, y, 2.2f)) : HoloCoverage(x, y, 0f);
-                px[y * HoloN + x] = new Color(1f, 1f, 1f, a);
-            }
-        t.SetPixels(px);
+    static readonly Sprite[] sides = new Sprite[2];
+    public static Sprite SideFade(bool solidRight) {
+        int k = solidRight ? 1 : 0;
+        if (sides[k] != null) return sides[k];
+        Texture2D t = new Texture2D(128, 1, TextureFormat.RGBA32, false) { name = "Side fade", wrapMode = TextureWrapMode.Clamp };
+        for (int x = 0; x < 128; x++) t.SetPixel(x, 0, new Color(1f, 1f, 1f, Mathf.SmoothStep(0f, 1f, solidRight ? x / 127f : 1f - x / 127f)));
         t.Apply();
-        return Sprite.Create(t, new Rect(0f, 0f, HoloN, HoloN), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect,
-                             new Vector4(HoloBorder, HoloBorder, HoloBorder, HoloBorder));
-    }
-
-    static Sprite HoloFill => holoFill != null ? holoFill : (holoFill = HoloSprite(false));
-    static Sprite HoloOutline => holoOutline != null ? holoOutline : (holoOutline = HoloSprite(true));
-
-    // Small L-shaped corner bracket (bottom-left; the other corner is this one rotated by 180 degrees).
-    static Sprite HoloBracket {
-        get {
-            if (holoBracket != null) return holoBracket;
-            const int N = 16;
-            Texture2D t = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, name = "HoloBracket" };
-            Color[] px = new Color[N * N];
-            for (int y = 0; y < N; y++)
-                for (int x = 0; x < N; x++)
-                    px[y * N + x] = new Color(1f, 1f, 1f, (x < 3 && y < 13) || (y < 3 && x < 13) ? 1f : 0f);
-            t.SetPixels(px);
-            t.Apply();
-            holoBracket = Sprite.Create(t, new Rect(0f, 0f, N, N), new Vector2(0.5f, 0.5f), 100f);
-            return holoBracket;
-        }
-    }
-
-    public static Color AccentFor(ArenaTheme theme, bool night) {
-        Color c = Lighten(ThemeColor(theme), 0.2f);
-        return night ? Color.Lerp(c, WeaponDefs.Hex("9FB4FF"), 0.35f) : c;
-    }
-
-    // Faint field of tiny stars, tiled over panels.
-    static Sprite starGrid;
-    static Sprite StarGrid {
-        get {
-            if (starGrid != null) return starGrid;
-            const int N = 32;
-            Texture2D t = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear, name = "UIStarGrid" };
-            Color[] px = new Color[N * N];
-            for (int i = 0; i < px.Length; i++) px[i] = new Color(1f, 1f, 1f, 0f);
-            Vector3[] dots = { new Vector3(8f, 8f, 1.4f), new Vector3(24f, 20f, 1f), new Vector3(15f, 27f, 0.8f) };
-            foreach (Vector3 d in dots)
-                for (int y = 0; y < N; y++)
-                    for (int x = 0; x < N; x++) {
-                        float a = Mathf.Clamp01(1f - Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(d.x, d.y)) / d.z);
-                        if (a > px[y * N + x].a) px[y * N + x] = new Color(1f, 1f, 1f, a);
-                    }
-            t.SetPixels(px);
-            t.Apply();
-            starGrid = Sprite.Create(t, new Rect(0f, 0f, N, N), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
-            return starGrid;
-        }
-    }
-
-    // Vertical colour ramp (bottom -> top), e.g. a shade behind the level cards.
-    public static Sprite VerticalGradient(Color bottom, Color top) {
-        Texture2D t = new Texture2D(2, 64, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, name = "UIGradient" };
-        Color[] px = new Color[2 * 64];
-        for (int y = 0; y < 64; y++) {
-            Color c = Color.Lerp(bottom, top, y / 63f);
-            px[y * 2] = c;
-            px[y * 2 + 1] = c;
-        }
-        t.SetPixels(px);
-        t.Apply();
-        return Sprite.Create(t, new Rect(0f, 0f, 2f, 64f), new Vector2(0.5f, 0.5f), 100f);
+        return sides[k] = TexKit.ToSprite(t);
     }
 
     public const int UILayer = 5;
@@ -154,8 +76,7 @@ public static class UIKit {
         CanvasScaler cs = go.AddComponent<CanvasScaler>();
         cs.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         cs.referenceResolution = new Vector2(1920f, 1080f);
-        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        cs.matchWidthOrHeight = 0.5f;
+        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;       // never less than 1920 x 1080: nothing overlaps in a wide or a narrow window
         go.AddComponent<GraphicRaycaster>();
         return c;
     }
@@ -235,30 +156,29 @@ public static class UIKit {
         return img;
     }
 
-    // Dark rounded panel with a soft drop shadow and a faint rim. Content goes under the returned root.
+    // The dark part of a power that is not ready yet: set the height of what is returned, the round corners stay inside the slot's frame.
+    public static RectTransform Wait(Transform slot, float size) {
+        RectTransform window = Rect(slot, "Wait").Place(new Vector2(0.5f, 0f), new Vector2(0f, 4f), new Vector2(size, 0f));
+        window.gameObject.AddComponent<RectMask2D>();
+        RoundedImg(window, new Color(0.02f, 0.02f, 0.05f, 0.78f), 16f, "Shade").rectTransform.Place(new Vector2(0.5f, 0f), Vector2.zero, new Vector2(size, size));
+        return window;
+    }
+
+    // A dark board with a soft shadow, a little light from above and a thin worn frame with a stud in each corner (small ones
+    // get a plain edge). Content goes under the returned root.
     public static RectTransform Panel(Transform parent, Color color, float radius, out Image background, bool shadow = true) {
         RectTransform root = Rect(parent, "Panel");
-        if (shadow) {
-            Image s = Img(root, Shadow, new Color(0f, 0f, 0f, 0.55f), "Shadow");
-            s.rectTransform.Fill(-30f, -38f, -30f, -22f);
-            Img(root, Shadow, Alpha(Accent, 0.10f), "AccentGlow").rectTransform.Fill(-16f, -16f, -16f, -16f);
-        }
-        background = RoundedImg(root, color, radius, "Background");
+        if (shadow) Img(root, Shadow, new Color(0f, 0f, 0f, 0.6f), "Shadow").rectTransform.Fill(-30f, -38f, -30f, -22f);
+        background = RoundedImg(root, color, Mathf.Min(radius, 14f), "Background");
         background.rectTransform.Fill();
-        // holographic glass: a faint star grid, a lighter upper half and a thin glowing rim in the accent colour
-        float inset = Mathf.Max(6f, radius * 0.3f);
-        Image stars = Img(root, StarGrid, Alpha(Accent, 0.07f), "StarGrid");
-        stars.type = Image.Type.Tiled;
-        stars.pixelsPerUnitMultiplier = 0.7f;
-        stars.rectTransform.Fill(inset, inset, inset, inset);
-        Image glass = RoundedImg(root, new Color(1f, 1f, 1f, 0.035f), radius, "Glass");
-        glass.rectTransform.anchorMin = new Vector2(0f, 0.5f);
-        glass.rectTransform.anchorMax = Vector2.one;
-        glass.rectTransform.offsetMin = new Vector2(3f, 0f);
-        glass.rectTransform.offsetMax = new Vector2(-3f, -3f);
-        Image rim = Img(root, Outline, Alpha(Accent, 0.34f), "Rim");
-        rim.pixelsPerUnitMultiplier = background.pixelsPerUnitMultiplier;
-        rim.rectTransform.Fill();
+        Image light = Img(root, VerticalGradient(new Color(1f, 1f, 1f, 0f), new Color(0.7f, 0.8f, 1f, 0.05f)), Color.white, "Light");
+        light.rectTransform.Fill(3f, 3f, 3f, 3f);
+        if (shadow) RealmArt.Sliced(root, "PanelRim", 40, Alpha(Rim, 0.75f)).rectTransform.Fill(1f, 1f, 1f, 1f);
+        else {
+            Image rim = Img(root, Outline, Alpha(Rim, 0.45f), "Rim");
+            rim.pixelsPerUnitMultiplier = background.pixelsPerUnitMultiplier;
+            rim.rectTransform.Fill();
+        }
         return root;
     }
 
@@ -325,55 +245,34 @@ public static class UIKit {
         }
     }
 
-    // Chunky game button: coloured face over a darker "lip", a sheen on top, bold label.
-    // Holographic button: a glass plate with angled corners, a thin glowing outline, corner brackets and a scan line
-    // that sweeps across on hover. The glow follows LiveAccent (HoloSkin), so buttons take the colour of the place the
-    // menu camera is at. Primary = brighter filled glass, Ghost = barely there, Danger = red.
+    // A block of chipped stone in the style's colour, its name cut into it. Under the mouse its rim catches fire (SlabSkin),
+    // pressed it goes down, and a click knocks chips off it (UIButton, Crumbs).
     public static UIButton Button(Transform parent, string text, ButtonStyle style, Action onClick, Vector2 size, float fontSize = 32f) {
         RectTransform root = Rect(parent, "Button " + text);
         root.sizeDelta = size;
         root.Size(size.x, size.y);
-        bool primary = style == ButtonStyle.Primary, ghost = style == ButtonStyle.Ghost, danger = style == ButtonStyle.Danger;
-        Color acc = danger ? Danger : LiveAccent;
-        Color fill = primary ? Alpha(Color.Lerp(acc, Color.black, 0.5f), 0.92f)
-                   : danger ? Alpha(Color.Lerp(Danger, Color.black, 0.55f), 0.85f)
-                   : ghost ? Alpha(GlassFill, 0.4f) : GlassFill;
+        bool primary = style == ButtonStyle.Primary, ghost = style == ButtonStyle.Ghost;
+        Color c = StyleColor(style), warm = primary ? WeaponDefs.Hex("FFF3CF") : style == ButtonStyle.Danger ? WeaponDefs.Hex("FFC2B0") : Ember;
 
-        Image glow = Img(root, Shadow, Alpha(acc, 0.14f), "Glow");
-        glow.rectTransform.Fill(-18f, -18f, -18f, -18f);
-        Image face = Img(root, HoloFill, fill, "Face");
-        face.type = Image.Type.Sliced;
-        face.pixelsPerUnitMultiplier = 1f;
+        Image glow = Img(root, Shadow, Alpha(warm, 0f), "Glow");
+        glow.rectTransform.Fill(-24f, -24f, -24f, -24f);
+        if (!ghost) RealmArt.Sliced(root, "Slab", 40, Darken(c, 0.72f)).rectTransform.Fill(0f, -6f, 0f, 6f);      // its foot
+        Image face = RealmArt.Sliced(root, "Slab", 40, c);
         face.rectTransform.Fill();
         face.raycastTarget = true;
-        Image outline = Img(face.transform, HoloOutline, Alpha(acc, 0.8f), "Outline");
-        outline.type = Image.Type.Sliced;
-        outline.pixelsPerUnitMultiplier = 1f;
-        outline.rectTransform.Fill();
-        Image b1 = Img(face.transform, HoloBracket, Lighten(acc, 0.5f), "Bracket");
-        b1.rectTransform.Place(new Vector2(0f, 0f), new Vector2(-1f, -1f), new Vector2(16f, 16f)).pivot = new Vector2(0f, 0f);
-        Image b2 = Img(face.transform, HoloBracket, Lighten(acc, 0.5f), "Bracket");
-        RectTransform r2 = b2.rectTransform.Place(new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(16f, 16f));
-        r2.pivot = new Vector2(1f, 1f);
-        r2.localEulerAngles = new Vector3(0f, 0f, 180f);
-        UISweep sweep = UISweep.Create(face.rectTransform, 4f, new Color(1f, 1f, 1f, 0.3f));
 
-        Color textColor = primary ? Color.white : TextColor;
-        TextMeshProUGUI label = Label(face.transform, text, fontSize, textColor);
-        label.rectTransform.Fill(12f, 2f, 12f, 0f);
-        label.enableAutoSizing = true;
-        label.fontSizeMin = 14f;
-        label.fontSizeMax = fontSize;
+        TextMeshProUGUI label = Label(face.transform, text, fontSize, primary ? WeaponDefs.Hex("3B1D04") : TextColor);
+        label.rectTransform.Fill(14f, 2f, 14f, 0f);
+        label.AutoSize(14f, fontSize);
 
         UIButton b = root.gameObject.AddComponent<UIButton>();
         b.face = face;
         b.faceRect = face.rectTransform;
         b.label = label;
-        b.SetColor(fill, true);
+        b.SetColor(c, true);
+        b.crumbs = ghost ? Secondary : c;
         b.onClick = onClick;
-        b.sweep = sweep;
-        b.fx = primary ? ClickFxStyle.Primary : ClickFxStyle.Normal;
-        root.gameObject.AddComponent<HoloSkin>().Init(b, glow, outline, new[] { b1, b2 }, primary, !danger);
+        SlabSkin.Add(b, face.transform, glow, Alpha(primary ? warm : Rim, ghost ? 0.25f : 0.55f), warm, Mathf.Min(size.y, 84f));
         return b;
     }
 

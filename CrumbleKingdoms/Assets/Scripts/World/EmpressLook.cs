@@ -9,7 +9,7 @@ using UnityEngine;
 // facing -1, the throwing arm hangs along -y at rotation 0, no colliders).
 public static class EmpressLook {
     const float BodyYaw = -15f, HeadYaw = -12f, NeckY = 0.94f, ArmLength = 0.44f;
-    static readonly Vector3 ShoulderBody = new Vector3(0.21f, 0.87f, 0f);
+    static readonly Vector3 ShoulderBody = new Vector3(0.21f, 0.87f, -0.02f);
     static readonly Color Skin = new Color(0.97f, 0.86f, 0.82f), Hair = new Color(0.055f, 0.035f, 0.05f);
     static readonly Color Gown = new Color(0.36f, 0.035f, 0.085f), Glove = new Color(0.07f, 0.05f, 0.065f);
 
@@ -19,7 +19,7 @@ public static class EmpressLook {
         ClassLooks.Register(HeroClass.DeathEmpress, BuildRisen, (m, stage) => EmpressSkins.Block(m, stage, true), EmpressDecor.Apply);
     }
 
-    static CommanderRig Frame(Transform parent, int facing, float scale, Vector3 offset, out CommanderIdle idle, out Transform offArm) {
+    internal static CommanderRig Frame(Transform parent, int facing, float scale, Vector3 offset, out CommanderIdle idle, out Transform offArm) {
         GameObject root = ModelKit.Root("Model", parent);
         root.transform.localScale = new Vector3(facing >= 0 ? 1f : -1f, 1f, 1f);
         CommanderRig rig = root.AddComponent<CommanderRig>();
@@ -32,7 +32,7 @@ public static class EmpressLook {
         idle.torso = Pivot("Torso", rig.body, Vector3.zero);
         rig.head = Pivot("Head", rig.body, new Vector3(0f, NeckY, 0f), new Vector3(0f, HeadYaw, 0f));
         Vector3 shoulder = yaw * ShoulderBody;
-        rig.armPivot = Pivot("ArmPivot", fig, new Vector3(shoulder.x, shoulder.y, -0.22f));
+        rig.armPivot = Pivot("ArmPivot", fig, shoulder);
         rig.hand = Pivot("Hand", rig.armPivot, new Vector3(0f, -ArmLength, 0f));
         offArm = Pivot("OffArm", rig.body, new Vector3(-ShoulderBody.x, ShoulderBody.y, -0.02f), new Vector3(0f, 0f, -12f));
         return rig;
@@ -285,6 +285,7 @@ public static class EmpressDecor {
         EmpressSounds.WarmUp();        // an Empress is in this battle: get her sounds ready
         VoidRealm.Preload();           // ...her music, and the icons of what she may become
         IconRenderer.Portrait(HeroClass.DeathEmpress);
+        IconRenderer.Cutout(HeroClass.DeathEmpress);
         for (int i = 0; i < 4; i++) IconRenderer.Weapon(WeaponDefs.ForClass(HeroClass.DeathEmpress, i).id);
     }
 

@@ -11,7 +11,7 @@ using UnityEngine;
 public static class VampireLook {
     const float BodyYaw = -15f, HeadYaw = -12f;          // negative yaw turns the face towards +x
     const float NeckY = 0.94f, ArmLength = 0.46f;
-    static readonly Vector3 ShoulderBody = new Vector3(0.27f, 0.86f, 0f);
+    static readonly Vector3 ShoulderBody = new Vector3(0.27f, 0.86f, -0.02f);
 
     static readonly Color Pale = new Color(0.87f, 0.87f, 0.91f);
     static readonly Color Black = new Color(0.07f, 0.06f, 0.08f);
@@ -49,9 +49,9 @@ public static class VampireLook {
         rig.body = Pivot("Body", root.transform, Vector3.zero, new Vector3(0f, BodyYaw, 0f));
         idle.torso = Pivot("Torso", rig.body, Vector3.zero);
         rig.head = Pivot("Head", rig.body, new Vector3(0f, NeckY, 0f), new Vector3(0f, HeadYaw, 0f));
-        // The throwing arm swings in the x-y plane of the root, just in front of the body (as in CommanderModel).
+        // The throwing arm hangs from the shoulder, but under the root: it swings in the root's x-y plane (CommanderRig.SetArm).
         Vector3 shoulder = yaw * ShoulderBody;
-        rig.armPivot = Pivot("ArmPivot", root.transform, new Vector3(shoulder.x, shoulder.y, -0.27f));
+        rig.armPivot = Pivot("ArmPivot", root.transform, shoulder);
         rig.hand = Pivot("Hand", rig.armPivot, new Vector3(0f, -ArmLength, 0f));
 
         Legs(rig.body, l);

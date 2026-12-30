@@ -40,7 +40,7 @@ public class HudResultScreen : MonoBehaviour {
         t.rectTransform.Place(new Vector2(0.5f, 1f), new Vector2(0f, -24f), new Vector2(940f, 120f));
         t.characterSpacing = 4f;
         if (won || bm.IsHotSeat) UIKit.Gradient(t, UIKit.Lighten(color, 0.45f), color);
-        UIKit.Label(panel, line, 30f, UIKit.TextDim, TextAlignmentOptions.Center, false).rectTransform
+        UIKit.Label(panel, line, 30f, UIKit.TextDim, TextAlignmentOptions.Center, false).AutoSize(20f, 30f).rectTransform
              .Place(new Vector2(0.5f, 1f), new Vector2(0f, -144f), new Vector2(940f, 40f));
 
         float y = -196f;
@@ -53,7 +53,7 @@ public class HudResultScreen : MonoBehaviour {
         }
         BuildStats(bm, y);
         BuildButtons(bm, campaign, won);
-        fade.ShowWarp(true, true);
+        fade.Show(true);
     }
 
     static void Headline(BattleManager bm, out string title, out Color color, out string line) {
@@ -65,7 +65,7 @@ public class HudResultScreen : MonoBehaviour {
         } else if (bm.PlayerWon) { title = "VICTORY!"; color = UIKit.Gold; }
         else { title = "DEFEAT"; color = UIKit.Danger; }
 
-        if (!bm.IsCampaign) line = bm.Setup.subtitle;
+        if (!bm.IsCampaign) line = bm.Setup.subtitle.Split('·')[0].Trim();       // "A vs B", without who went first
         else if (!bm.PlayerWon) line = bm.Setup.title + "  ·  the bots learn from every miss, so can you!";
         else if (GameSession.HasNextLevel) line = bm.Setup.title + "  ·  level " + (GameSession.LevelIndex + 2) + " unlocked!";
         else line = "The campaign is complete. Asgard bows to you!";

@@ -98,6 +98,7 @@ public class BattleManager : MonoBehaviour {
     }
 
     IEnumerator Intro() {
+        QuickTransform.Done();
         SetState(BattleState.Intro);
         Banner?.Invoke(Setup.title, Setup.subtitle);
         BattleCamera cam = BattleCamera.I;
@@ -159,8 +160,16 @@ public class BattleManager : MonoBehaviour {
         ShotCommand cmd = null;
         if (f.IsHuman) yield return Human.TakeTurn(f, c => cmd = c);
         else yield return Bot.TakeTurn(f, c => cmd = c);
-        if (cmd == null || !f.CommanderAlive) {   // he fell while aiming (fire, rubble, the sea): no throw from the grave
+        CopyWatch eye = CopyWatch.Before(f, cmd);
+        if (eye != null) {                        // the same card trick (or spell) again: the Professor's hand takes it before it is thrown
+            yield return eye.Snatch(f, cmd);
             yield return CheckDefeats();
+            yield break;
+        }
+        if (cmd == null || !f.CommanderAlive) {   // he fell while aiming (fire, rubble, the sea): no throw from the grave
+            bool called = QuickTransform.Called;
+            yield return CheckDefeats();
+            if (called) forcedNext = f;            // the scene was asked for: his turn is not lost
             yield break;
         }
 
@@ -192,6 +201,8 @@ public class BattleManager : MonoBehaviour {
         WeaponFactory.Fire(f, def, origin, cmd.velocity, cmd);
         if (!def.selfCast) SFX.Play(def.id == WeaponId.Mjolnir ? SoundId.LaunchHeavy : SoundId.Launch, origin, 0.8f);
         ShotFired?.Invoke(f, def);
+        CopyWatch.Fired(f, def);
+        TwinsCount.Fired(f, def);
         if (BattleCamera.I != null) BattleCamera.I.FollowShot();
     }
 
@@ -220,24 +231,71 @@ public class BattleManager : MonoBehaviour {
     }
 
     bool AnyFallen() {
-        foreach (Fortress f in fortresses) if (f.ShouldBeDefeated(out _)) return true;
+        foreach (Fortress f in fortresses) if (f.ShouldBeDefeated(out _) || CathedralFinale.Awaits(f) || HollowFinale.Awaits(f) || ProfessorRise.Awaits(f) || WorldBreaker.Awaits(f) || EclipseRise.Awaits(f) || LoversRise.Awaits(f)) return true;
         return false;
     }
 
     IEnumerator CheckDefeats() {
+        QuickTransform.Done();
+        foreach (Fortress f in fortresses) {             // the Musician's last page is burnt: his concert comes before anything else
+            if (!CathedralFinale.Awaits(f)) continue;
+            SetState(BattleState.Collapse);
+            yield return CathedralFinale.Play(f);
+            if (AnyFallen()) continue;
+            Banner?.Invoke("The concert is over", "but the battle is not");     // he got out alive: on with it
+            if (BattleCamera.I != null) BattleCamera.I.Overview();
+            yield return new WaitForSeconds(1.6f);
+        }
+        foreach (Fortress f in fortresses) {             // somebody has copied: the Professor gets up
+            if (!ProfessorRise.Awaits(f)) continue;
+            SetState(BattleState.Collapse);
+            yield return ProfessorRise.Play(f);
+        }
+        foreach (Fortress f in fortresses) {             // two and two: the Twins bring sun and moon together
+            if (!EclipseRise.Awaits(f)) continue;
+            SetState(BattleState.Collapse);
+            yield return EclipseRise.Play(f);
+        }
+        foreach (Fortress f in fortresses) {             // only the light in the sky is left: the Devourer looks up at it
+            if (!HollowFinale.Awaits(f)) continue;
+            SetState(BattleState.Collapse);
+            yield return HollowFinale.Play(f);
+            if (AnyFallen()) continue;
+            Banner?.Invoke("Spat out", "but he is still hungry");
+            if (BattleCamera.I != null) BattleCamera.I.Overview();
+            yield return new WaitForSeconds(1.6f);
+        }
+        foreach (Fortress f in fortresses) {             // half of Deimos's health is gone: he breaks the world
+            if (!WorldBreaker.Awaits(f)) continue;
+            SetState(BattleState.Collapse);
+            yield return WorldBreaker.Play(f);
+            if (AnyFallen()) continue;
+            Banner?.Invoke("The world is broken", "but not everyone on it");
+            if (BattleCamera.I != null) BattleCamera.I.Overview();
+            yield return new WaitForSeconds(1.6f);
+        }
+        foreach (Fortress f in fortresses) {             // one of the Lovers is nearly dead: the other one comes
+            if (!LoversRise.Awaits(f)) continue;
+            SetState(BattleState.Collapse);
+            yield return LoversRise.Play(f);
+            if (AnyFallen()) continue;
+            Banner?.Invoke("They have each other", "and there is still someone in the way");
+            if (BattleCamera.I != null) BattleCamera.I.Overview();
+            yield return new WaitForSeconds(1.6f);
+        }
         List<(Fortress f, string reason)> fallen = new List<(Fortress, string)>();
         foreach (Fortress f in fortresses) {
             if (!f.ShouldBeDefeated(out string reason)) continue;
             if (EmpressRebirth.Awaits(f)) {              // a rival killed the Empress: she does not stay down
                 SetState(BattleState.Collapse);
-                Banner?.Invoke(f.DisplayName + " defeated!", reason);
+                Banner?.Invoke(Says(f, "are defeated!", "defeated!"), reason);
                 yield return EmpressRebirth.Play(f);
             } else fallen.Add((f, reason));
         }
         if (fallen.Count > 0) {
             SetState(BattleState.Collapse);
             foreach (var x in fallen) {
-                Banner?.Invoke(x.f.DisplayName + " defeated!", x.reason);
+                Banner?.Invoke(Says(x.f, "are defeated!", "defeated!"), x.reason);
                 if (BattleCamera.I != null) BattleCamera.I.Frame(x.f.GetBounds(), 5f);
                 FortressDefeated?.Invoke(x.f);
                 yield return x.f.Collapse(x.reason);
@@ -248,6 +306,9 @@ public class BattleManager : MonoBehaviour {
         foreach (Team t in teams) if (t.IsAlive) alive++;
         if (alive <= 1) EndBattle();
     }
+
+    // In the campaign the player is called "You".
+    static string Says(Fortress f, string you, string other) { return f.DisplayName + " " + (f.DisplayName == "You" ? you : other); }
 
     // Dalí's melting clocks: back to the start of the previous turn (the enemy's last move is undone), and
     // the requester gets the next turn. His own cooldowns stay as they are now. False = nothing to rewind.
@@ -260,7 +321,7 @@ public class BattleManager : MonoBehaviour {
         TurnActor.ClearAll();
         forcedNext = requester;
         previousSnapshot = null;   // the same past cannot be rewound to twice
-        Banner?.Invoke("Time melts…", requester.DisplayName + " rewinds the last move and plays again");
+        Banner?.Invoke("Time melts…", Says(requester, "rewind the last move and play again", "rewinds the last move and plays again"));
         return true;
     }
 
@@ -301,6 +362,7 @@ public class BattleManager : MonoBehaviour {
     public Bounds ArenaBounds() {
         Bounds b = fortresses.Count > 0 ? fortresses[0].GetBounds() : new Bounds(Vector3.zero, Vector3.one * 10f);
         foreach (Fortress f in fortresses) b.Encapsulate(f.GetBounds());
+        foreach (Fortress f in fortresses) if (f.commander != null && f.commander.titan != null) b.Encapsulate(f.commander.titan.Seen);
         return b;
     }
 }

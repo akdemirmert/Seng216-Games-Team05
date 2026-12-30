@@ -6,11 +6,11 @@ using UnityEngine.Rendering.Universal;
 // The Death Empress's own place. It swallows the arena's sky: black with red smoke, two huge eyes that watch the battle,
 // smaller ones that open and close between them, the sun reduced to a red ember, and her music. EmpressRebirth drives it
 // during the scene; afterwards it stays, dimmer, for as long as a Death Empress stands. The music is never cut short: it
-// plays on to its end (and then again from the drop) until the battle scene is left.
+// plays on to its end (and then again from the drop) until the battle scene is left or another music starts (Silence).
 [DefaultExecutionOrder(100)]   // after the camera has moved
 public class VoidRealm : MonoBehaviour {
     public const float Drop = 10f;                // seconds into the clip: the hit she rises on
-    const float Depth = 13f;                      // how far behind the battle plane the dark stands
+    float depth = 13f;                            // how far behind the battle plane the dark stands (behind the giant Professor, if he is there)
     const float BattleGloom = 0.45f;              // how much of the arena's light is gone while the battle goes on
 
     public static VoidRealm I { get; private set; }
@@ -56,7 +56,7 @@ public class VoidRealm : MonoBehaviour {
     public bool scene;                                  // the rebirth is playing
     public float songVolume = 1f;
 
-    public static void Preload() { if (theme == null) theme = Resources.Load<AudioClip>("Empress/UnholySurge"); if (theme != null) theme.LoadAudioData(); }
+    public static void Preload() { if (theme == null) theme = Resources.Load<AudioClip>("Empress/DeathEmpressTheme"); if (theme != null) theme.LoadAudioData(); }
 
     public static VoidRealm Open() {
         if (I != null) return I;
@@ -164,13 +164,19 @@ public class VoidRealm : MonoBehaviour {
 
     // ------------------------------------------------------------------ music
     public void StartSong() {
-        Music.Stop();
+        Music.TakeOver(Silence);
         musicStarted = true;
         songEnded = false;
         if (theme == null) return;
         song.time = 0f;
         song.volume = Level;
         song.Play();
+    }
+
+    // Another music has started: hers is over for good, only the dark stays.
+    public void Silence() {
+        musicStarted = false;
+        song.Stop();
     }
 
     // Seconds into the clip, or -1 while nothing can be heard (no sound device, still loading).
@@ -256,15 +262,25 @@ public class VoidRealm : MonoBehaviour {
     // The picture's frame where the dark stands.
     void Frame(out Vector3 centre, out float halfW, out float halfH) {
         Transform c = cam.transform;
-        float d = Mathf.Max(5f, (Depth - c.position.z) / Mathf.Max(0.2f, c.forward.z));
+        float d = Mathf.Max(5f, (depth - c.position.z) / Mathf.Max(0.2f, c.forward.z));
         halfH = d * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
         halfW = halfH * cam.aspect;
         centre = c.position + c.forward * d;
     }
 
+    // Away while another scene is shown (the Musician's cathedral), then back as it was.
+    bool suspended;
+    public void Suspend(bool on) {
+        if (suspended == on) return;
+        suspended = on;
+        back.gameObject.SetActive(false);
+        foreach (Eye e in eyes) e.t.gameObject.SetActive(false);
+        if (on) song.Pause();
+    }
+
     // ------------------------------------------------------------------ every frame
     void LateUpdate() {
-        if (cam == null) return;
+        if (cam == null || suspended) return;
         float dt = TimeFX.Paused ? 0f : Time.unscaledDeltaTime;
         if (!scene) {                                     // the battle goes on: half dark while a Death Empress stands, then the sky returns
             bool stands = false;
@@ -280,6 +296,9 @@ public class VoidRealm : MonoBehaviour {
         impact = Mathf.MoveTowards(impact, 0f, dt);
         warp = Mathf.MoveTowards(warp, 0f, dt * Mathf.Max(0.5f, warp * 2.2f));
 
+        bool giant = false;
+        if (BattleManager.I != null) foreach (Fortress f in BattleManager.I.fortresses) giant |= f.commander != null && f.commander.titan != null;
+        depth = Mathf.MoveTowards(depth, EclipseRise.Playing ? 46f : giant ? 23f : 13f, dt * 60f);      // the Twins haul their sun and moon in 30 m away
         Transform c = cam.transform;
         Frame(out Vector3 centre, out float halfW, out float halfH);
         back.SetPositionAndRotation(centre, c.rotation);
@@ -307,6 +326,7 @@ public class VoidRealm : MonoBehaviour {
 
     void OnDestroy() {
         if (I == this) I = null;
+        Music.Release(Silence);
         if (dark != null) Destroy(dark);
         foreach (Eye e in eyes) if (e.m != null) Destroy(e.m);
         BattleHUD.Cinematic = false;
