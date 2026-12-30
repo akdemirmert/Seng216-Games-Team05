@@ -12,7 +12,7 @@ Unity version: 6000.6.9f1 (Unity 6.6, Universal Render Pipeline)
 
 
 THE GAME
-A turn-based physics duel between fortresses that stand on islands. Pick one of ten classes with four
+A turn-based physics duel between fortresses that stand on islands. Pick one of sixteen classes with four
 weapons each and break the enemy fortress apart until you can hit the Commander hiding inside.
 
 How to start
@@ -27,6 +27,8 @@ Controls
   Choose a weapon   click its slot, or 1-4 (the number on a slot = turns until it is ready again)
   Special power     left click or Space while the weapon flies (a hint on the screen shows when)
   Camera            mouse wheel = zoom, right or middle drag = pan
+  Transform         F or the TRANSFORM button (classes that can transform)
+  Escape scenes     A / D = move, Space or W = jump, S = drop down, Shift = dash
   Pause             Esc
 
 Win:  every enemy Commander is dead and yours is alive.
@@ -36,13 +38,11 @@ and on the result screen.
 
 
 CHANGES SINCE MILESTONE 2
-  Camera bug fixed: a defeated Commander who sinks into the sea no longer pulls the camera away.
-  Lich: the bone dragon attacks again for one turn (was two).
-  Lucky Guy: the dice bonus is 30 % damage (was 50 %), and restarting a level gives the same dice again.
-  Candidate: the shield recharges in 3 turns (was 2).
-  Soldier: the hook does 45 damage (was 32), the Airstrike recharges in 2 turns (was 3).
-  Campaign levels 1-3: the computer aims better.
-  New class: the Empress.
+  Seven new classes: Empress, Musician, Devourer, Professor, Deimos, Twins and Lovers.
+  Each of them can transform during a battle, with its own scene and music.
+  Musician, Devourer, Deimos and Lovers: the rival has to survive an escape scene.
+  New class select screen: the fighters stand on it and show what they can do.
+  Lich: the Gargoyle and the Bone Dragon do less damage, the skeletons can be called more often.
 
 
 ASSETS WE DID NOT CREATE
@@ -71,5 +71,5 @@ SOURCES
 KNOWN LIMITATIONS
   The balance changes have not been tested with new players yet.
   Not done yet: showing the enemy's weapons on his card, longer aiming dots, origin stories for the classes.
-  The Empress is new and not balanced yet.
+  The seven new classes have not been balanced with players yet.
   Two-player duels are on one computer; there is no online play.
