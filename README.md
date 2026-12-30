@@ -10,6 +10,7 @@ and our own game, Crumble Kingdoms, each in its own folder as a separate Unity p
 | [`SpaceSHMUP/`](SpaceSHMUP) | Space SHMUP (Chapters 31–32) | 6000.6.9f1 |
 | [`Prospector/`](Prospector) | Prospector Solitaire (Chapters 33–34) | 6000.6.9f1 |
 | [`CrumbleKingdoms/`](CrumbleKingdoms) | Crumble Kingdoms (our turn-based, physics-based castle destruction game) | 6000.6.9f1 |
+| [`CrumbleKingdoms/Milestone3/`](CrumbleKingdoms/Milestone3) | Crumble Kingdoms, the Milestone 3 version | 6000.6.9f1 |
 
 Open a folder with Unity Hub (**Add ▸ Add project from disk**) and the matching Unity version. Each folder has its
 own README. Unity's generated folders (Library, Temp, Logs, UserSettings) and Windows builds are not in the repository.

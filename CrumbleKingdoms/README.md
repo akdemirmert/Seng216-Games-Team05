@@ -14,6 +14,9 @@ glass, ice, powder kegs) that crack, break into debris and topple.
 
 ---
 
+**Milestone 3:** the version our Milestone 3 report describes (ten classes, with the balance changes from the playtests) is in
+[`Milestone3/`](Milestone3), with its own Unity project and Windows build. This folder holds the newest version.
+
 ## Running the game
 
 **Windows build:** unzip `CrumbleKingdoms_Windows.zip` and run `CrumbleKingdoms.exe`.

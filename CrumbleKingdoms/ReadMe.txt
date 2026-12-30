@@ -10,6 +10,8 @@ Group members
 
 Unity version: 6000.6.9f1 (Unity 6.6, Universal Render Pipeline)
 
+This folder holds the newest version. The version our Milestone 3 report describes is in the Milestone3 folder.
+
 
 THE GAME
 A turn-based physics duel between fortresses that stand on islands. Pick one of sixteen classes with four
