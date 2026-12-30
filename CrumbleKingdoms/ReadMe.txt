@@ -36,13 +36,13 @@ and on the result screen.
 
 
 CHANGES SINCE MILESTONE 2
-  - Camera bug fixed: a defeated Commander who sinks into the sea no longer pulls the camera away.
-  - Lich: the bone dragon attacks again for one turn (was two).
-  - Lucky Guy: the dice bonus is 30 % damage (was 50 %), and restarting a level gives the same dice again.
-  - Candidate: the shield recharges in 3 turns (was 2).
-  - Soldier: the hook does 45 damage (was 32), the Airstrike recharges in 2 turns (was 3).
-  - Campaign levels 1-3: the computer aims better.
-  - New class: the Empress.
+  Camera bug fixed: a defeated Commander who sinks into the sea no longer pulls the camera away.
+  Lich: the bone dragon attacks again for one turn (was two).
+  Lucky Guy: the dice bonus is 30 % damage (was 50 %), and restarting a level gives the same dice again.
+  Candidate: the shield recharges in 3 turns (was 2).
+  Soldier: the hook does 45 damage (was 32), the Airstrike recharges in 2 turns (was 3).
+  Campaign levels 1-3: the computer aims better.
+  New class: the Empress.
 
 
 ASSETS WE DID NOT CREATE
@@ -65,7 +65,7 @@ SOURCES
   Ideas: Crossbows and Catapults, Worms, Scorched Earth.
 
 KNOWN LIMITATIONS
-  - The balance changes have not been tested with new players yet.
-  - Not done yet: showing the enemy's weapons on his card, longer aiming dots, origin stories for the classes.
-  - The Empress is new and not balanced yet.
-  - Two-player duels are on one computer; there is no online play.
+  The balance changes have not been tested with new players yet.
+  Not done yet: showing the enemy's weapons on his card, longer aiming dots, origin stories for the classes.
+  The Empress is new and not balanced yet.
+  Two-player duels are on one computer; there is no online play.

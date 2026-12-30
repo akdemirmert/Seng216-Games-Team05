@@ -20,16 +20,17 @@ Unzip the package first. The unzipped `GROUP05_CrumbleKingdoms` folder **is the 
 (`Assets`, `Packages`, `ProjectSettings`); it also holds the Windows build (`Windows Build/`) and
 `Play Crumble Kingdoms.bat`.
 
-* **Windows build:** run `Windows Build/CrumbleKingdoms.exe`, or double-click `Play Crumble Kingdoms.bat`.
-* **Unity project:** in Unity Hub choose **Add ▸ Add project from disk**, select the unzipped
-  `GROUP05_CrumbleKingdoms` folder and open it with **Unity 6000.6.9f1** (Unity 6.6, URP). The first open
-  takes a few minutes while Unity downloads the packages and rebuilds its Library folder. The editor then
-  opens the main menu scene: press **Play** to play the game inside Unity.
-  All the game code is in `Assets/Scripts` (editor tools in `Assets/Editor`).
-  Scenes: `Assets/Scenes/MainMenu.unity` (start here) and `Assets/Scenes/Battle.unity`.
-  The menu **Crumble Kingdoms ▸ 1. Set up project / 2. Build assets / 3. Build scenes / 4. Build Windows player**
-  regenerates everything from code (the player goes to `Builds/Windows/CrumbleKingdoms.exe` inside the project);
-  it is not needed to play, the scenes are already built.
+**Windows build:** run `Windows Build/CrumbleKingdoms.exe`, or double-click `Play Crumble Kingdoms.bat`.
+
+**Unity project:** in Unity Hub choose **Add ▸ Add project from disk**, select the unzipped
+`GROUP05_CrumbleKingdoms` folder and open it with **Unity 6000.6.9f1** (Unity 6.6, URP). The first open
+takes a few minutes while Unity downloads the packages and rebuilds its Library folder. The editor then
+opens the main menu scene: press **Play** to play the game inside Unity.
+All the game code is in `Assets/Scripts` (editor tools in `Assets/Editor`).
+Scenes: `Assets/Scenes/MainMenu.unity` (start here) and `Assets/Scenes/Battle.unity`.
+The menu **Crumble Kingdoms ▸ 1. Set up project / 2. Build assets / 3. Build scenes / 4. Build Windows player**
+regenerates everything from code (the player goes to `Builds/Windows/CrumbleKingdoms.exe` inside the project);
+it is not needed to play, the scenes are already built.
 
 ## How to play
 
@@ -45,27 +46,33 @@ Unzip the package first. The unzipped `GROUP05_CrumbleKingdoms` folder **is the 
 | Zoom / pan the camera | mouse wheel / right or middle drag | |
 | Pause | pause button (bottom left) | Esc |
 
-* Teams take turns. The dotted line shows only the start of the arc and ignores the **wind**
-  (shown at the top of the screen, new every turn).
-* Weapons 2–4 have **cooldowns** (turns until they can be used again).
-* Some weapons keep working for several turns (cloak, space warp, anteater, painted sun, lucky streak, shield, silence, votes); a small
-  chip on the fortress card shows each one and how many turns it has left.
-* A fortress is **defeated** only when its commander dies (damage, crushed by rubble, thrown into the
-  sea); a ruined fortress just leaves him exposed. The last team standing wins.
-* Duels start with a coin toss for the first throw; a rematch lets the other side begin.
-* The **Candidate** wins **votes** with every point of damage he deals (the red bar under his card; his supporters gather
-  and cheer beside his fortress, in the background, as they grow). Every 20 % of the vote
-  makes all four of his skills stronger (more damage, wider reach; the shield lasts longer, the silence two turns).
+Teams take turns. The dotted line shows only the start of the arc and ignores the **wind**
+(shown at the top of the screen, new every turn).
+
+Weapons 2–4 have **cooldowns** (turns until they can be used again).
+
+Some weapons keep working for several turns (cloak, space warp, anteater, painted sun, lucky streak, shield, silence, votes); a small
+chip on the fortress card shows each one and how many turns it has left.
+
+A fortress is **defeated** only when its commander dies (damage, crushed by rubble, thrown into the
+sea); a ruined fortress just leaves him exposed. The last team standing wins.
+
+Duels start with a coin toss for the first throw; a rematch lets the other side begin.
+
+The **Candidate** wins **votes** with every point of damage he deals (the red bar under his card; his supporters gather
+and cheer beside his fortress, in the background, as they grow). Every 20 % of the vote
+makes all four of his skills stronger (more damage, wider reach; the shield lasts longer, the silence two turns).
 
 ## Modes
 
-* **Campaign – 10 levels.** Pick a class, then beat levels in order. The enemy bot aims better
-  with every level *and* with every shot inside a battle. Levels 1–3 are 1 v 1, levels 4–7 are
-  1 v 2 (a second fortress stands higher, behind the first), levels 8–10 are 1 v 3 (the maximum).
-  1–3 stars per level depending on how healthy your commander and your fortress are at the end (their
-  average: 70 % or more = 3 stars, 40 % or more = 2, otherwise 1); progress is saved.
-* **Duel (1 v 1).** Player vs Player on one computer (hot-seat) or Player vs Bot
-  (Easy / Normal / Hard / Brutal), any classes, any arena, day or night, wind on/off.
+**Campaign – 10 levels.** Pick a class, then beat levels in order. The enemy bot aims better
+with every level *and* with every shot inside a battle. Levels 1–3 are 1 v 1, levels 4–7 are
+1 v 2 (a second fortress stands higher, behind the first), levels 8–10 are 1 v 3 (the maximum).
+1–3 stars per level depending on how healthy your commander and your fortress are at the end (their
+average: 70 % or more = 3 stars, 40 % or more = 2, otherwise 1); progress is saved.
+
+**Duel (1 v 1).** Player vs Player on one computer (hot-seat) or Player vs Bot
+(Easy / Normal / Hard / Brutal), any classes, any arena, day or night, wind on/off.
 
 ## Classes and weapons
 
@@ -87,38 +94,50 @@ The Empress has only 50 health, but if a **rival** kills her she rises as the **
 
 ## Where the course topics are
 
-* **Physics:** rigidbodies with masses from material density, physics materials (friction,
-  bounce), explosions with distance falloff, radial pull (black hole) and push (shockwave),
-  a rope pull (grappling hook), piercing by swept sphere casts, debris pieces, fire spreading,
-  a sea that sinks whatever falls in (lost blocks, drowned commanders) and puts out fire,
-  a tractor beam (UFO), changing world gravity (Space Warp), straight gravity-free shots (Ray Gun).
-* **Collisions:** block damage from the collision impulse (Δv above a threshold × fragility),
-  continuous collision for fast projectiles, a layer collision matrix, projectiles ignore their
-  own team, commanders crushed by falling blocks.
-* **Mouse interaction:** slingshot drag aiming with a trajectory preview, mid-air click powers,
-  a drone steered with the mouse, camera zoom/pan, the whole UI.
-* **Levels:** `LevelDefs` (10 levels: themes, islands, fortress styles, materials, wind, bot skill),
-  procedural fortresses (`FortressGenerator`), 1 v 1 → 1 v 3.
-* **Game state management:** `GameSession` (menu → battle data), `BattleManager` state machine
-  (intro → turn start → aiming → resolving → collapse → finished), cooldowns, multi-turn effects
-  (`TurnEffect`), a full battle snapshot for the time rewind (`BattleSnapshot`), pause, `SaveData`
-  (unlocked levels, stars, settings).
+**Physics:** rigidbodies with masses from material density, physics materials (friction,
+bounce), explosions with distance falloff, radial pull (black hole) and push (shockwave),
+a rope pull (grappling hook), piercing by swept sphere casts, debris pieces, fire spreading,
+a sea that sinks whatever falls in (lost blocks, drowned commanders) and puts out fire,
+a tractor beam (UFO), changing world gravity (Space Warp), straight gravity-free shots (Ray Gun).
+
+**Collisions:** block damage from the collision impulse (Δv above a threshold × fragility),
+continuous collision for fast projectiles, a layer collision matrix, projectiles ignore their
+own team, commanders crushed by falling blocks.
+
+**Mouse interaction:** slingshot drag aiming with a trajectory preview, mid-air click powers,
+a drone steered with the mouse, camera zoom/pan, the whole UI.
+
+**Levels:** `LevelDefs` (10 levels: themes, islands, fortress styles, materials, wind, bot skill),
+procedural fortresses (`FortressGenerator`), 1 v 1 → 1 v 3.
+
+**Game state management:** `GameSession` (menu → battle data), `BattleManager` state machine
+(intro → turn start → aiming → resolving → collapse → finished), cooldowns, multi-turn effects
+(`TurnEffect`), a full battle snapshot for the time rewind (`BattleSnapshot`), pause, `SaveData`
+(unlocked levels, stars, settings).
 
 ## Code map (`Assets/Scripts`)
 
-* `Core` – enums, weapon, class and block-material numbers (`Defs`), levels, session, saving, boot (physics settings).
-* `Battle` – turn loop, fortresses, blocks, debris, commanders, explosions, ballistics, player and bot aiming, camera,
-  multi-turn effects and time-rewind snapshots.
-* `Weapons` – projectile base class, shared piercing flight, weapon registry, files per class.
-* `World` – arena (islands, sea, sky, lighting per theme), fortress generator, commander models, class looks
-  (`ClassSkins` for the Soldier, Wizard and God; `ClassLooks` + the Vampire, Alien, Dalí, Lich, Lucky Guy (`Gambler*`), Candidate and Empress look files).
-* `FX`, `Audio` – particle effects; procedurally synthesised sounds and music.
-* `UI` – menus (a galaxy of planets behind them, `SpaceBackdrop`; starting a battle dives into its planet), HUD, icons.
-* `Util` – procedural materials, meshes, models and textures (`Mats`, `MeshKit`, `ModelKit`, `TexKit`).
-* `Editor/SiegeBuilder.cs` – builds settings, fonts, materials, scenes and the player from code;
-  `Editor/PhysicsProbe.cs` – a fortress stability check run in batch mode;
-  `Editor/OpenMainMenuOnStart.cs` – opens the main menu scene when the project is opened.
-* `Debug/AutoPlaytest.cs` – `CrumbleKingdoms.exe -autotest <folder>` plays itself and saves screenshots (testing aid).
+`Core` – enums, weapon, class and block-material numbers (`Defs`), levels, session, saving, boot (physics settings).
+
+`Battle` – turn loop, fortresses, blocks, debris, commanders, explosions, ballistics, player and bot aiming, camera,
+multi-turn effects and time-rewind snapshots.
+
+`Weapons` – projectile base class, shared piercing flight, weapon registry, files per class.
+
+`World` – arena (islands, sea, sky, lighting per theme), fortress generator, commander models, class looks
+(`ClassSkins` for the Soldier, Wizard and God; `ClassLooks` + the Vampire, Alien, Dalí, Lich, Lucky Guy (`Gambler*`), Candidate and Empress look files).
+
+`FX`, `Audio` – particle effects; procedurally synthesised sounds and music.
+
+`UI` – menus (a galaxy of planets behind them, `SpaceBackdrop`; starting a battle dives into its planet), HUD, icons.
+
+`Util` – procedural materials, meshes, models and textures (`Mats`, `MeshKit`, `ModelKit`, `TexKit`).
+
+`Editor/SiegeBuilder.cs` – builds settings, fonts, materials, scenes and the player from code;
+`Editor/PhysicsProbe.cs` – a fortress stability check run in batch mode;
+`Editor/OpenMainMenuOnStart.cs` – opens the main menu scene when the project is opened.
+
+`Debug/AutoPlaytest.cs` – `CrumbleKingdoms.exe -autotest <folder>` plays itself and saves screenshots (testing aid).
 
 ## Credits
 
