@@ -42,13 +42,13 @@ public class Storey {
 
 // A fortress blueprint under construction. The layouts live in FortressGenerator; this class holds the rules
 // that make a fresh fortress stand still when its rigidbodies wake up, and the commander's chamber:
-//  * post and lintel only: pillars stand on the ground or on lintels, lintels and slabs rest on pillars;
-//  * a lintel spans pillar centre to pillar centre (outer ends flush with the end pillar's face), so the
-//    pillars of the next storey always land on lintels, at worst half on each of two;
-//  * every block starts Gap above its support and Joint away from its neighbours, so nothing overlaps;
-//  * the commander stands in a chamber: thick walls on both sides plus one more wall towards the enemy, a
-//    floor below and a roof of two layers above, all in the strongest material of the tier. Shots leave
-//    LaunchClearance above that roof (projectiles pass through their own team's blocks).
+// post and lintel only: pillars stand on the ground or on lintels, lintels and slabs rest on pillars;
+// a lintel spans pillar centre to pillar centre (outer ends flush with the end pillar's face), so the
+// pillars of the next storey always land on lintels, at worst half on each of two;
+// every block starts Gap above its support and Joint away from its neighbours, so nothing overlaps;
+// the commander stands in a chamber: thick walls on both sides plus one more wall towards the enemy, a
+// floor below and a roof of two layers above, all in the strongest material of the tier. Shots leave
+// LaunchClearance above that roof (projectiles pass through their own team's blocks).
 public class FortressPlan : FortressBlueprint {
     public const float Gap = 0.02f;
     public const float Joint = 0.03f;

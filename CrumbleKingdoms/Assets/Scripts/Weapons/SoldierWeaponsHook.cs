@@ -5,18 +5,18 @@ using UnityEngine.Rendering;
 // The Soldier's grappling hook (GrapplingHook): a three-pronged steel hook thrown on a rope. The rope runs from the
 // soldier's throwing point to the hook's ring; while slack it trails along the throw and sags, when the hook bites
 // it snaps taut and thrums.
-//  * First contact with an enemy block: def.damage (Impact), and the hook latches on where it bit and rides on the
-//    block. For up to BlockPullTime the block is woken and its velocity is steered towards the thrower, with an
-//    upward bias so it lifts out of the wall, aiming at def.force m/s but changing by at most BlockAccel per second
-//    (YankBoost times that for the first YankTime, as the rope jerks taut; a heavy load on top can still hold a
-//    block back, a loose one flies). It is torn out of the wall, knocks into its neighbours and is flung out over the
-//    gap between the islands. The hauling stops early once the block would come down past ReachShare of the way to
-//    the thrower, so a block is never thrown onto our own fortress; the rope then goes slack and the hook rides the
-//    flying block until MinRide. A block that breaks under the hit lets the hook fly on (MaxBreakThroughs at most).
-//  * First contact with an enemy commander: def.damage, and a weaker, shorter pull (CommanderSpeed for
-//    CommanderPullTime) that drags him against the wall of his room, or out of it if that wall is gone.
-//  * Then, or at once after hitting the ground, the sea, our own side or nothing at all, or if what it holds breaks,
-//    the hook is reeled back to the thrower along the slack rope, and the weapon finishes.
+// First contact with an enemy block: def.damage (Impact), and the hook latches on where it bit and rides on the
+// block. For up to BlockPullTime the block is woken and its velocity is steered towards the thrower, with an
+// upward bias so it lifts out of the wall, aiming at def.force m/s but changing by at most BlockAccel per second
+// (YankBoost times that for the first YankTime, as the rope jerks taut; a heavy load on top can still hold a
+// block back, a loose one flies). It is torn out of the wall, knocks into its neighbours and is flung out over the
+// gap between the islands. The hauling stops early once the block would come down past ReachShare of the way to
+// the thrower, so a block is never thrown onto our own fortress; the rope then goes slack and the hook rides the
+// flying block until MinRide. A block that breaks under the hit lets the hook fly on (MaxBreakThroughs at most).
+// First contact with an enemy commander: def.damage, and a weaker, shorter pull (CommanderSpeed for
+// CommanderPullTime) that drags him against the wall of his room, or out of it if that wall is gone.
+// Then, or at once after hitting the ground, the sea, our own side or nothing at all, or if what it holds breaks,
+// the hook is reeled back to the thrower along the slack rope, and the weapon finishes.
 public class GrapplingHook : Projectile {
     // flight
     const float Mass = 1.5f, Radius = 0.2f, ModelScale = 1.1f;

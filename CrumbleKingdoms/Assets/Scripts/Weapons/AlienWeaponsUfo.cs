@@ -5,12 +5,12 @@ using UnityEngine.Rendering;
 // The Alien's Flying Saucer. It flies the arc like any throw. On a click, a bot's hint, its first contact, or
 // once it passes over an enemy fortress, it brakes and hovers HoverHeight above that spot and switches on its
 // tractor beam for BeamTime seconds:
-//  * debris and a commander with nothing over his head are made weightless, lifted and drawn to the middle;
-//    debris that reaches the saucer is swallowed;
-//  * enemy blocks inside are made light (BlockLift of gravity cancelled) but not lifted, or the whole middle of
-//    a fortress would float off, and they take def.damage per second;
-//  * one after another the highest enemy block in the cone is pulled out and up into the saucer (abducted,
-//    MaxAbductions at most). A commander is lifted and dropped, never taken.
+// debris and a commander with nothing over his head are made weightless, lifted and drawn to the middle;
+// debris that reaches the saucer is swallowed;
+// enemy blocks inside are made light (BlockLift of gravity cancelled) but not lifted, or the whole middle of
+// a fortress would float off, and they take def.damage per second;
+// one after another the highest enemy block in the cone is pulled out and up into the saucer (abducted,
+// MaxAbductions at most). A commander is lifted and dropped, never taken.
 // Then it zooms off. It stays a Projectile (and so holds the turn) until it has left.
 public class AlienSaucer : Projectile {
     const float Mass = 1.5f;

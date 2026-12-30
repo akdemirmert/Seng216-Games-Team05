@@ -57,9 +57,11 @@ The **core mechanics** are the tree's semi-random patrol (the challenge), horizo
 
 Fullerton's dramatic elements make the rules easier to understand and give players an emotional stake in the outcome (Gibson, n.d., "Game Analysis Frameworks"). In Apple Picker they are thin, which we read as a finding.
 
-- **Premise.** A tree drops apples and the player gathers them, which explains the rules without instructions.
-- **Character.** The only protagonist is the player's avatar, three yellow boxes with no name or face. *Kaboom!* had a Mad Bomber whose face reacted to the player (Activision, 1981), and Apple Picker turns him into an expressionless tree.
-- **Story.** There is no plot, only the arc each run produces (Section 2.3.2).
+**Premise.** A tree drops apples and the player gathers them, which explains the rules without instructions.
+
+**Character.** The only protagonist is the player's avatar, three yellow boxes with no name or face. *Kaboom!* had a Mad Bomber whose face reacted to the player (Activision, 1981), and Apple Picker turns him into an expressionless tree.
+
+**Story.** There is no plot, only the arc each run produces (Section 2.3.2).
 
 The placeholder visuals follow the course's advice to focus on the mechanics in digital prototypes (Gibson, n.d., "Acting Like a Designer"), but they leave emotional investment almost entirely to the high score.
 

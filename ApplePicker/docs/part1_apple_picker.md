@@ -10,11 +10,15 @@ Apple Picker is the first prototype tutorial in Jeremy Gibson Bond's *Introducti
 
 The chosen engine is **Unity 6.3 LTS** (version line 6000.3), with the **Universal 3D** project template and **C#**. It is Unity's current Long Term Support release, supported until December 2027 (Unity Technologies, n.d.-k). It suits Apple Picker for five reasons:
 
-- **Reference workflow.** The textbook builds the game in Unity from an empty scene; the chapter has no starter package (Bond, n.d.-a).
-- **C# with course vocabulary.** The third-edition code groups Inspector fields under `[Header("Inscribed")]` and `[Header("Dynamic")]`, the Layered Tetrad's own terms (Section 1.3).
-- **Physics and prefabs.** Rigidbodies, colliders and collision layers handle falling and catching; prefabs let scripts create apples and baskets at runtime.
-- **Cost.** Unity Personal is free for customers with up to US$200,000 in revenue and funding, and Unity cancelled its per-install Runtime Fee on 12 September 2024 (Unity Technologies, n.d.-a).
-- **Builds.** One project builds for Windows and for the Web from the Build Profiles window (Unity Technologies, n.d.-d).
+**Reference workflow.** The textbook builds the game in Unity from an empty scene; the chapter has no starter package (Bond, n.d.-a).
+
+**C# with course vocabulary.** The third-edition code groups Inspector fields under `[Header("Inscribed")]` and `[Header("Dynamic")]`, the Layered Tetrad's own terms (Section 1.3).
+
+**Physics and prefabs.** Rigidbodies, colliders and collision layers handle falling and catching; prefabs let scripts create apples and baskets at runtime.
+
+**Cost.** Unity Personal is free for customers with up to US$200,000 in revenue and funding, and Unity cancelled its per-install Runtime Fee on 12 September 2024 (Unity Technologies, n.d.-a).
+
+**Builds.** One project builds for Windows and for the Web from the Build Profiles window (Unity Technologies, n.d.-d).
 
 The book targets Unity 2020.3 LTS (Bond, 2023), and in 2026 its author recommends 2022.3 LTS as closest to the book's screenshots (Bond, n.d.-b). Choosing 6.3 LTS gains a supported release at the cost of a few interface differences from the book, all listed in the README: TextMeshPro text, the Input System as the default input path (Unity Technologies, n.d.-e), Build Profiles in place of Build Settings, and a template using the Universal Render Pipeline (URP), which Unity recommends for new projects; the Built-In pipeline is deprecated from Unity 6.5 (Unity Technologies, n.d.-j). Table 1.1 compares Unity with the three alternatives considered.
 
@@ -126,8 +130,9 @@ The resources are **assets** (the baskets, both avatar and lives, and the short-
 
 Apple Picker's cultural layer is thin, and lies in two places.
 
-- **Lineage.** The cultural layer also covers society's effect on a game (Gibson, n.d., "The Cultural Layer"), and Apple Picker exists because of *Kaboom!*: it is a deliberate simplification rather than an innovation. *Kaboom!*'s developers even reached into their own cultural layer: the game's manual invited players scoring 3,000 or more to send a photograph of their screen and join the "Activision Bucket Brigade" (Activision, 1981).
-- **Teaching prototype.** Apple Picker opens the tutorial part of all three editions of the textbook, and student versions are common in public code repositories (more than a dozen were examined for this draft). Courses extend it, for example with gold and poison apples based on the chapter's Next Steps (Franklin, 2025). Changes that alter the inscribed rules act like mods, in which "players repurpose a game with their own mechanics" (Gibson, n.d., "The Cultural Layer").
+**Lineage.** The cultural layer also covers society's effect on a game (Gibson, n.d., "The Cultural Layer"), and Apple Picker exists because of *Kaboom!*: it is a deliberate simplification rather than an innovation. *Kaboom!*'s developers even reached into their own cultural layer: the game's manual invited players scoring 3,000 or more to send a photograph of their screen and join the "Activision Bucket Brigade" (Activision, 1981).
+
+**Teaching prototype.** Apple Picker opens the tutorial part of all three editions of the textbook, and student versions are common in public code repositories (more than a dozen were examined for this draft). Courses extend it, for example with gold and poison apples based on the chapter's Next Steps (Franklin, 2025). Changes that alter the inscribed rules act like mods, in which "players repurpose a game with their own mechanics" (Gibson, n.d., "The Cultural Layer").
 
 The culture the game could create is mainly score comparison, for example a class leaderboard. On designer responsibility, it respects players' time: short runs, no monetisation and no data beyond a local high score.
 

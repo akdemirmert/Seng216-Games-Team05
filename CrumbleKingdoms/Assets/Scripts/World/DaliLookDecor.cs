@@ -3,10 +3,10 @@ using UnityEngine;
 
 // Dalí's fortress decorations, registered through ClassLooks (DaliLook). FortressDecor has already put up the team
 // flag and banners; this adds, parented to blocks (so they topple and fall with them) and without colliders:
-//   * a giant egg on the tower top and small eggs along the battlements (the eggs on his theatre-museum),
-//   * soft watches draped over the walls where other classes hang their shields,
-//   * a crutch propping up the front wall and a red lips sofa behind the back wall,
-//   * gilded sconces with soft candles, lit at night; at night the eggs glow too (at most MaxLights lights).
+// a giant egg on the tower top and small eggs along the battlements (the eggs on his theatre-museum),
+// soft watches draped over the walls where other classes hang their shields,
+// a crutch propping up the front wall and a red lips sofa behind the back wall,
+// gilded sconces with soft candles, lit at night; at night the eggs glow too (at most MaxLights lights).
 public static class DaliDecor {
     const int MaxLights = 3, MaxSmallEggs = 5;
     const float BigEggRadius = 0.42f, BigEggHeight = 1.15f, SmallEggRadius = 0.2f, SmallEggHeight = 0.54f;

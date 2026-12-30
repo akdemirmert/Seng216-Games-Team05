@@ -4,9 +4,11 @@ This folder is a complete **Unity 6.3 LTS (6000.3.26f1)** project of the Apple P
 
 ## Quick start
 
-- **Play:** double-click `Play Apple Picker.bat` (or run `Builds/Windows/Apple Picker.exe`). Click to start, move the mouse to steer the three baskets, Esc quits. Keep the whole `Builds/Windows` folder together; Windows 10/11, 64-bit.
-- **Open in Unity:** Unity Hub > Projects > Add > Add project from disk > this folder, with editor 6000.3.26f1. Open `Assets/_Scenes/__Scene_0` and press Play.
-- **Rebuild everything from code:** the **Apple Picker** menu in the Unity Editor (`Assets/Editor/ApplePickerBuilder.cs`) runs *1. Set up project* (tag, layers, collision matrix, fonts, player settings), *2. Build scene* (textures, materials, models, prefabs, scene, UI) and *3. Build Windows player*.
+**Play:** double-click `Play Apple Picker.bat` (or run `Builds/Windows/Apple Picker.exe`). Click to start, move the mouse to steer the three baskets, Esc quits. Keep the whole `Builds/Windows` folder together; Windows 10/11, 64-bit.
+
+**Open in Unity:** Unity Hub > Projects > Add > Add project from disk > this folder, with editor 6000.3.26f1. Open `Assets/_Scenes/__Scene_0` and press Play.
+
+**Rebuild everything from code:** the **Apple Picker** menu in the Unity Editor (`Assets/Editor/ApplePickerBuilder.cs`) runs *1. Set up project* (tag, layers, collision matrix, fonts, player settings), *2. Build scene* (textures, materials, models, prefabs, scene, UI) and *3. Build Windows player*.
 
 ```
 applepicker/
@@ -70,10 +72,7 @@ The scripts also compile in **Unity 2022.3 LTS**, the version the book's author 
 
 1. Download **Unity Hub** from <https://unity.com/download> and sign in with a Unity ID. When the Hub asks for a licence, choose **Unity Personal** (free for individuals and organisations with up to US$200,000 in annual revenue and funding).
 2. Go to Hub > **Installs** > **Install Editor** and pick **Unity 6.3 LTS (6000.3.x)**.
-3. Modules (on the install dialog, or later through **Installs > Manage (gear icon) > Add modules**):
-   - **Microsoft Visual Studio Community** (optional), a script editor.
-   - **Web Build Support**, needed only for the Web build in step 15.
-   - Windows builds use the Mono scripting backend. Check that the module list shows Windows build support as installed. *Windows Build Support (IL2CPP)* is not needed.
+3. Modules (on the install dialog, or later through **Installs > Manage (gear icon) > Add modules**): **Microsoft Visual Studio Community** (optional), a script editor. **Web Build Support**, needed only for the Web build in step 15. Windows builds use the Mono scripting backend. Check that the module list shows Windows build support as installed. *Windows Build Support (IL2CPP)* is not needed.
 
 ## 2. Create the project and add the scripts
 
@@ -144,16 +143,9 @@ The parent's scale of 2 doubles everything. In world units the trunk is 4 tall (
 
 ## 7. Tag and physics layers
 
-1. Go to **Edit > Project Settings > Tags and Layers**.
-   - **Tags**: click **+**, type **`Apple`** (capital A, exactly this spelling), and click Save. `ApplePicker.cs` calls `FindGameObjectsWithTag("Apple")`, which throws a `UnityException` if the tag does not exist.
-   - **Layers**: type **AppleTree**, **Apple** and **Basket** into three empty **User Layer** slots. The book's projects use slots 8, 9 and 10. The slot number does not matter, because no script uses it.
-2. Assign the tag and layers in the Inspector:
-   - **AppleTree**: set Layer to **AppleTree**, then answer **Yes, change children**.
-   - **Apple**: set Tag to **Apple** and Layer to **Apple**.
-   - **Basket**: set Layer to **Basket** (no tag).
-3. Go to **Edit > Project Settings > Physics > Settings > Shared > Layer Collision Matrix** and **untick** these two pairs:
-   - **AppleTree x Apple**
-   - **Apple x Apple**
+1. Go to **Edit > Project Settings > Tags and Layers**. **Tags**: click **+**, type **`Apple`** (capital A, exactly this spelling), and click Save. `ApplePicker.cs` calls `FindGameObjectsWithTag("Apple")`, which throws a `UnityException` if the tag does not exist. **Layers**: type **AppleTree**, **Apple** and **Basket** into three empty **User Layer** slots. The book's projects use slots 8, 9 and 10. The slot number does not matter, because no script uses it.
+2. Assign the tag and layers in the Inspector: **AppleTree**: set Layer to **AppleTree**, then answer **Yes, change children**. **Apple**: set Tag to **Apple** and Layer to **Apple**. **Basket**: set Layer to **Basket** (no tag).
+3. Go to **Edit > Project Settings > Physics > Settings > Shared > Layer Collision Matrix** and **untick** these two pairs: **AppleTree x Apple** and **Apple x Apple**.
 
    Leave every other box ticked, especially **Apple x Basket**, or nothing can be caught.
 
@@ -189,10 +181,8 @@ Drag each script from `Assets/__Scripts` onto its object, or use **Add Component
 
 1. Choose **GameObject > UI > Text - TextMeshPro**. Depending on your 6.x version, the menu may read *UI (Canvas)* and the item *TextMesh Pro - Text*. Unity adds a **Canvas** and an **EventSystem**.
 2. The first time, the **TMP Importer** window appears. Click **Import TMP Essentials** and close the window. If you missed it, use **Window > TextMeshPro > Import TMP Essential Resources**.
-3. Rename the text object **`ScoreCounter`**, spelled exactly like this, because `Basket.cs` finds it with `GameObject.Find("ScoreCounter")`. Then:
-   - **Add Component > ScoreCounter** on the same object. The script reads the text component next to it.
-4. Right-click **Canvas** > **UI > Text - TextMeshPro** again and rename the new object **`HighScore`**. Then:
-   - **Add Component > HighScore** on the same object.
+3. Rename the text object **`ScoreCounter`**, spelled exactly like this, because `Basket.cs` finds it with `GameObject.Find("ScoreCounter")`. Then **Add Component > ScoreCounter** on the same object. The script reads the text component next to it.
+4. Right-click **Canvas** > **UI > Text - TextMeshPro** again and rename the new object **`HighScore`**. Then **Add Component > HighScore** on the same object.
 5. Set both texts as follows:
 
 | Setting | ScoreCounter (top-right) | HighScore (top-centre) |
@@ -240,19 +230,11 @@ Assets/_Prefabs
 
 Press **Play** (Ctrl+P) and check each item:
 
-- [ ] The Console shows no red errors.
-- [ ] Three baskets appear at y = **-14, -12 and -10**. They follow the mouse left and right only.
-- [ ] The tree moves sideways and turns back at x = **±10**. With the default `changeDirChance` of 0.1 it also flips at random about 5 times a second (0.1 x 50 FixedUpdates per second), so it looks jittery until step 14.
-- [ ] The first apple drops after **2 s**, then one every **1 s** (`appleDropDelay`), from the tree's centre. Apples fall straight through the tree and do not bounce off each other.
-- [ ] Catching an apple: the apple disappears and the top-right score goes up by **100**.
-- [ ] Once the score passes the high score (**1,000** on the first run), the High Score text follows it.
-- [ ] Missing an apple: when it falls below y = **-20**, every apple on screen disappears and the **top** basket is removed.
-- [ ] After the third miss, the scene restarts: the score is back to 0, there are three baskets again, and the high score is kept.
-- [ ] Stop and press Play again: the high score is still there (saved in PlayerPrefs under the key `HighScore`).
+The Console shows no red errors. Three baskets appear at y = **-14, -12 and -10**. They follow the mouse left and right only. The tree moves sideways and turns back at x = **±10**. With the default `changeDirChance` of 0.1 it also flips at random about 5 times a second (0.1 x 50 FixedUpdates per second), so it looks jittery until step 14. The first apple drops after **2 s**, then one every **1 s** (`appleDropDelay`), from the tree's centre. Apples fall straight through the tree and do not bounce off each other. Catching an apple: the apple disappears and the top-right score goes up by **100**. Once the score passes the high score (**1,000** on the first run), the High Score text follows it. Missing an apple: when it falls below y = **-20**, every apple on screen disappears and the **top** basket is removed. After the third miss, the scene restarts: the score is back to 0, there are three baskets again, and the high score is kept. Stop and press Play again: the high score is still there (saved in PlayerPrefs under the key `HighScore`).
 
 Notes:
-- `ToString("#,0")` uses the computer's region settings. With Turkish regional formats it should show `1.000` instead of `1,000`.
-- To reset the high score to 1,000 for testing, use **Edit > Clear All PlayerPrefs** (present in recent Editor versions), then press Play.
+
+`ToString("#,0")` uses the computer's region settings. With Turkish regional formats it should show `1.000` instead of `1,000`. To reset the high score to 1,000 for testing, use **Edit > Clear All PlayerPrefs** (present in recent Editor versions), then press Play.
 
 ## 14. Tuning (all public fields)
 
@@ -276,11 +258,9 @@ Change values on the **AppleTree** in the scene, outside Play mode. The suggeste
 | HighScore | `SCORE` (static property) | none | **1000** | n/a | high score, PlayerPrefs key `"HighScore"`; loaded from PlayerPrefs in `Awake()`, after which other scripts change it only through `HighScore.TRY_SET_HIGH_SCORE(int)` |
 
 Other values are fixed in code, as in the book:
-- the first drop after **2 s** (`AppleTree.Start`);
-- **100** points per catch (`Basket.OnCollisionEnter`);
-- the scene name **`"__Scene_0"`** (`ApplePicker.AppleMissed`);
-- the object name **`"ScoreCounter"`** (`Basket.Start`);
-- the tag **`"Apple"`**.
+the first drop after **2 s** (`AppleTree.Start`); **100** points per catch (`Basket.OnCollisionEnter`); the scene
+name **`"__Scene_0"`** (`ApplePicker.AppleMissed`); the object name **`"ScoreCounter"`** (`Basket.Start`); the tag
+**`"Apple"`**.
 
 ## 15. Builds
 
@@ -296,9 +276,7 @@ Other values are fixed in code, as in the book:
 
 1. Install **Web Build Support** (Hub > Installs > Manage > Add modules).
 2. Open **File > Build Profiles**, select **Web**, and click **Switch Platform**.
-3. Apply the book's Appendix A settings under **Player Settings**:
-   - Resolution and Presentation: **Default Canvas Width 1280**, **Height 720**, **Run In Background off**.
-   - Publishing Settings: **Compression Format: Disabled**. A plain static web host can then serve the build without special server headers.
+3. Apply the book's Appendix A settings under **Player Settings**: Resolution and Presentation: **Default Canvas Width 1280**, **Height 720**, **Run In Background off**. Publishing Settings: **Compression Format: Disabled**. A plain static web host can then serve the build without special server headers.
 4. Click **Build and Run**. Unity serves the build locally and opens a browser. Alternatively, **Build** into `Builds/Web` and serve that folder with `python -m http.server`. Opening `index.html` straight from disk does not work.
 
 Caveat: a Web build stores PlayerPrefs in the browser (IndexedDB). Unity normally saves PlayerPrefs when the game quits, but the Web platform does not support `OnApplicationQuit`, and these scripts (like the book's) never call `PlayerPrefs.Save()`. A Web build may therefore forget the high score when the tab closes. Adding `PlayerPrefs.Save();` at the end of the `SCORE` setter in `HighScore.cs` would fix it. That line is left out to stay with the book's code.
@@ -320,7 +298,10 @@ Caveat: a Web build stores PlayerPrefs in the browser (IndexedDB). Unity normall
 
 ## Sources
 
-- Bond, J. G. (2023). *Introduction to game design, prototyping, and development: From concept to playable game with Unity and C#* (3rd ed.). Addison-Wesley. Chapter 29 "Apple Picker" and Appendix A.
-- Unity 6.3 manual: Build Profiles, Scene List, Layer-based collision, PlayerPrefs. <https://docs.unity3d.com/6000.3/Documentation/Manual/>
-- Unity Input System 1.18: Installation (`ENABLE_INPUT_SYSTEM`) and the Migration guide (`Mouse.current.position.ReadValue()`). <https://docs.unity3d.com/Packages/com.unity.inputsystem@1.18/manual/>
-- uGUI 2.0: TextMesh Pro is included in the Editor. <https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/TextMeshPro/index.html>
+Bond, J. G. (2023). *Introduction to game design, prototyping, and development: From concept to playable game with Unity and C#* (3rd ed.). Addison-Wesley. Chapter 29 "Apple Picker" and Appendix A.
+
+Unity 6.3 manual: Build Profiles, Scene List, Layer-based collision, PlayerPrefs. <https://docs.unity3d.com/6000.3/Documentation/Manual/>
+
+Unity Input System 1.18: Installation (`ENABLE_INPUT_SYSTEM`) and the Migration guide (`Mouse.current.position.ReadValue()`). <https://docs.unity3d.com/Packages/com.unity.inputsystem@1.18/manual/>
+
+uGUI 2.0: TextMesh Pro is included in the Editor. <https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/TextMeshPro/index.html>

@@ -99,9 +99,11 @@ These two rules pull in opposite directions, which we find a neat piece of balan
 
 A card normally plays in its plain form. Since March 2026, a deck has three special slots: an Evolution slot (unlocked at Arena 3), a Hero slot that also takes Champions (Arena 5) and a Wild slot for any form (Arena 10). There used to be four, and Supercell removed one to limit complexity (Supercell, n.d.-d, "Cards & Decks"; Supercell, 2026f).
 
-- **Evolutions** (since June 2023) unlock with six Evolution Shards. In battle, the card has to be cycled a set number of times, shown by diamonds that turn purple, before its next play arrives in evolved form with an automatic extra ability (Supercell, n.d.-d, "Card Evolution").
-- **Champions** (since October 2021) have an ability the player activates by paying Elixir. Since October 2025 they cycle like any other card (Supercell, 2025g).
-- **Heroes** (since December 2025) are golden versions of existing cards with an ability the player taps and pays Elixir for (Supercell, n.d.-d, "Heroes"). Since March 2026, players have chosen their Hero with 200 Hero Coins instead of receiving a random one (Supercell, 2026f). In August 2026, almost all Hero and Champion abilities became single-use per deployment, because Supercell felt cooldowns added complexity without enough meaningful play (Supercell, 2026a).
+**Evolutions** (since June 2023) unlock with six Evolution Shards. In battle, the card has to be cycled a set number of times, shown by diamonds that turn purple, before its next play arrives in evolved form with an automatic extra ability (Supercell, n.d.-d, "Card Evolution").
+
+**Champions** (since October 2021) have an ability the player activates by paying Elixir. Since October 2025 they cycle like any other card (Supercell, 2025g).
+
+**Heroes** (since December 2025) are golden versions of existing cards with an ability the player taps and pays Elixir for (Supercell, n.d.-d, "Heroes"). Since March 2026, players have chosen their Hero with 200 Hero Coins instead of receiving a random one (Supercell, 2026f). In August 2026, almost all Hero and Champion abilities became single-use per deployment, because Supercell felt cooldowns added complexity without enough meaningful play (Supercell, 2026a).
 
 Card forms add some of the best new decisions, such as whether two Elixir buys more as an ability or as another card. They also create the clearest power gap between accounts (Section 10).
 
@@ -115,12 +117,17 @@ Much of the economy is defined by what has gone: chest timers, keys and the Seas
 
 ### 4.6 Modes
 
-- **Trophy Road**, the main 1v1 ladder, runs to 14,000 Trophies across 32 arenas. Matchmaking uses Trophies only, and card levels are neither capped nor taken into account (Supercell, n.d.-d, "1v1 Battle").
-- **Ranked** has seven leagues and resets monthly. It opens at 13,000 Trophies according to the support page, while the blog schedule from July 2026 sets 13,500 for September and October (Supercell, n.d.-d, "Ranked"; Supercell, 2026i).
-- **Challenges** and **Global Tournaments** cap cards and towers at Level 11 (Supercell, n.d.-d, "Classic Challenges", "Global Tournaments"), as do QR-code Quickplay and, according to the wiki, **2v2** (Clash Royale Wiki, n.d., "2v2"; Supercell, 2026e).
-- **Merge Tactics** (June 2025) is a four-player, turn-based auto-battler built from the cancelled spin-off *Clash Mini* (Paananen, 2026; Supercell, 2025f).
-- **Time-limited modes** rotate monthly, such as C.H.A.O.S, where players pick card modifiers mid-match, and Princess Gambit, played without a deck or a King (Supercell, 2026d, 2026e).
-- **Clans** share cards through requests and donations, and Clan Wars 2 runs weekly, with up to four war decks per member that share no cards (Supercell, n.d.-d, "Requesting & Donating Cards", "About Clan Wars", "War Decks").
+**Trophy Road**, the main 1v1 ladder, runs to 14,000 Trophies across 32 arenas. Matchmaking uses Trophies only, and card levels are neither capped nor taken into account (Supercell, n.d.-d, "1v1 Battle").
+
+**Ranked** has seven leagues and resets monthly. It opens at 13,000 Trophies according to the support page, while the blog schedule from July 2026 sets 13,500 for September and October (Supercell, n.d.-d, "Ranked"; Supercell, 2026i).
+
+**Challenges** and **Global Tournaments** cap cards and towers at Level 11 (Supercell, n.d.-d, "Classic Challenges", "Global Tournaments"), as do QR-code Quickplay and, according to the wiki, **2v2** (Clash Royale Wiki, n.d., "2v2"; Supercell, 2026e).
+
+**Merge Tactics** (June 2025) is a four-player, turn-based auto-battler built from the cancelled spin-off *Clash Mini* (Paananen, 2026; Supercell, 2025f).
+
+**Time-limited modes** rotate monthly, such as C.H.A.O.S, where players pick card modifiers mid-match, and Princess Gambit, played without a deck or a King (Supercell, 2026d, 2026e).
+
+**Clans** share cards through requests and donations, and Clan Wars 2 runs weekly, with up to four war decks per member that share no cards (Supercell, n.d.-d, "Requesting & Donating Cards", "About Clan Wars", "War Decks").
 
 Table 2.2. Summary of Clash Royale's main systems (October 2026)
 

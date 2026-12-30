@@ -4,12 +4,12 @@ using UnityEngine;
 
 // Skeleton Legion: the Lich throws a cracked tombstone. Where it comes down it plants itself and three skeletons
 // claw their way out of the ground:
-//  * on the enemy's island (or against his fortress) they run to the nearest wall on foot, climb it (one to the
-//    bottom course, one half way up, one to the top) and each tears a block out of the wall (def.damage and a
-//    yank outwards), then falls apart. A skeleton that finds the commander's room open at its height leaps in
-//    and strikes him instead (CommanderDamage);
-//  * anywhere they cannot walk to an enemy (their own side, an island of nobody, across the sea) they rise,
-//    rattle and crumble: a miss. In the sea the tombstone just sinks.
+// on the enemy's island (or against his fortress) they run to the nearest wall on foot, climb it (one to the
+// bottom course, one half way up, one to the top) and each tears a block out of the wall (def.damage and a
+// yank outwards), then falls apart. A skeleton that finds the commander's room open at its height leaps in
+// and strikes him instead (CommanderDamage);
+// anywhere they cannot walk to an enemy (their own side, an island of nobody, across the sea) they rise,
+// rattle and crumble: a miss. In the sea the tombstone just sinks.
 // A block falling on a skeleton or a blast next to it turns it to bones, so a wall torn out above can bury the
 // skeleton below. The skeletons are projectiles of their own (they hold the turn and the camera follows them).
 public class Tombstone : Projectile {
