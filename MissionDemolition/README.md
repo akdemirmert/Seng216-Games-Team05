@@ -2,7 +2,7 @@
 
 **SENG 216 – Introduction to Game Design and Development · Group 5**
 
-Mert AKDEMİR · Mehmet BELEN · Cem ÇİFTÇİ · Ahmet Buğra KARA · Derviş Can TAM
+Mert AKDEMİR · Mehmet BELEN · Cem ÇİFTÇİ 
 
 The physics-game chapter's prototype, *Mission Demolition* (*Introduction to Game Design, Prototyping, and
 Development*, J. G. Bond), made in Unity 6.6: a slingshot game inspired by Angry Birds and the catapult games before
