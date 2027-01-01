@@ -5,8 +5,6 @@ Group members
   Mert Akdemir (202428001)
   Mehmet Belen (202428008)
   Cem Çiftçi (202428013)
-  Ahmet Buğra Kara (202228026)
-  Derviş Can Tam (202328051)
 
 Unity version: 6000.6.9f1 (Unity 6.6, Universal Render Pipeline)
 
