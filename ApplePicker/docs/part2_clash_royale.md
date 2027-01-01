@@ -53,9 +53,11 @@ Figure 2.1 shows the arena. Each player holds four cards, can see the next one, 
 
 The rules split a match into phases (Supercell, n.d.-d, "Elixir"):
 
-1. **Minutes 1 and 2, single Elixir.** Play is measured, since every card shown reveals part of a deck.
-2. **Minute 3, double Elixir.** Pushes grow and decisions speed up. Pocket Gamer's launch review praised this "frantic final scramble" (Slater, 2016).
-3. **Overtime.** If the Crowns are level, up to two minutes of sudden death follow, at double and then triple Elixir. If no tower falls, all towers lose health until the weakest one goes (Clash Royale Wiki, n.d., "Basics of Battle").
+**Minutes 1 and 2, single Elixir.** Play is measured, since every card shown reveals part of a deck.
+
+**Minute 3, double Elixir.** Pushes grow and decisions speed up. Pocket Gamer's launch review praised this "frantic final scramble" (Slater, 2016).
+
+**Overtime.** If the Crowns are level, up to two minutes of sudden death follow, at double and then triple Elixir. If no tower falls, all towers lose health until the weakest one goes (Clash Royale Wiki, n.d., "Basics of Battle").
 
 A match therefore lasts at most about five minutes, or less if a King Tower falls, and its tempo rises by rule whatever the players do. We think this is the game's best pacing decision, because the end of every match becomes its most intense part, even between two cautious players.
 
@@ -242,20 +244,29 @@ Table 2.5. Clash Royale in the Layered Tetrad (summary)
 
 ### 10.1 Strengths
 
-1. **A deep game in a small box.** One resource, eight cards and three minutes produce a long series of interesting decisions, many of them double-edged, such as whether to defend a tower or trade it. Reviewers praised the mix of easy access and depth from the start ("Clash Royale," n.d.), and Eurogamer named it a game of the decade for its focused eight-card decks and a simple strategy that can be refined for years (Donlan, 2019, as cited in "Clash Royale," n.d.).
-2. **Pacing written into the rules.** The Elixir schedule and sudden-death overtime give every match a rising curve and a natural break after a few minutes, as the course's advice on breaks in flow suggests.
-3. **A visual language built for a small screen.** Distinct silhouettes, a portrait layout and consistent colour coding make a crowded fight readable at a glance (Section 7).
-4. **Social and competitive structure at every scale.** Clans, 2v2, weekly Clan Wars and a world championship scene since 2017 give players reasons to stay beyond the ladder, and the course notes that community can hold players longer than narrative or mechanics (Gibson, n.d., "Design Goals").
-5. **A team willing to remove systems.** Supercell deleted chest timers, made Heroes a choice, cut a special slot, made abilities single-use, lowered the Ranked requirement and promised no Level 17 (Ibnu, 2026; Supercell, 2025a, 2026a, 2026f, 2026i). Already in February 2026, the CEO traced the 2025 revival partly to earlier simplification that removed extraneous systems (Paananen, 2026), and AppMagic estimates that player spending in 2025 rose by 149% (Astle, 2026). This is the other side of weakness 2, since some of what was removed had only just been added.
+**A deep game in a small box.** One resource, eight cards and three minutes produce a long series of interesting decisions, many of them double-edged, such as whether to defend a tower or trade it. Reviewers praised the mix of easy access and depth from the start ("Clash Royale," n.d.), and Eurogamer named it a game of the decade for its focused eight-card decks and a simple strategy that can be refined for years (Donlan, 2019, as cited in "Clash Royale," n.d.).
+
+**Pacing written into the rules.** The Elixir schedule and sudden-death overtime give every match a rising curve and a natural break after a few minutes, as the course's advice on breaks in flow suggests.
+
+**A visual language built for a small screen.** Distinct silhouettes, a portrait layout and consistent colour coding make a crowded fight readable at a glance (Section 7).
+
+**Social and competitive structure at every scale.** Clans, 2v2, weekly Clan Wars and a world championship scene since 2017 give players reasons to stay beyond the ladder, and the course notes that community can hold players longer than narrative or mechanics (Gibson, n.d., "Design Goals").
+
+**A team willing to remove systems.** Supercell deleted chest timers, made Heroes a choice, cut a special slot, made abilities single-use, lowered the Ranked requirement and promised no Level 17 (Ibnu, 2026; Supercell, 2025a, 2026a, 2026f, 2026i). Already in February 2026, the CEO traced the 2025 revival partly to earlier simplification that removed extraneous systems (Paananen, 2026), and AppMagic estimates that player spending in 2025 rose by 149% (Astle, 2026). This is the other side of weakness 2, since some of what was removed had only just been added.
 
 ### 10.2 Weaknesses
 
-1. **Pay-to-progress pressure and level gaps.** As Section 8 showed, levels are power on an uncapped ladder that ignores them in matchmaking, and Gems can buy upgrades. Supercell itself acknowledged "concerns about the fairness" of a second Evolution slot in 2024 (Supercell, 2024). It gave the slot only to King Tower Level 15 players and noted that 22% of battles were between Level 14 and Level 15 players, so a player with one Evolution could meet one with two.
-2. **Moving goalposts and lost trust.** The level cap rose to 15 in 2023 and to 16 in 2025, Elite Wild Cards came and went within two and a half years, and Hero unlocks went from random to chosen within four months of launch (Supercell, 2023b, 2025c, 2026f). The 2023 cuts to 2v2 rewards and higher Pass prices had already caused a backlash (Rees, 2023), and in July 2026 Supercell lowered the Ranked requirement only after complaints that it had been rising by 500 Trophies a month (Supercell, 2026i). At Gamescom 2026, Supercell's team said Heroes "quickly turned into villains" with players, and that removing the Season Shop without warning taught it never to surprise the community (Chapple, 2026). Trust, they added, is easy to break and slow to rebuild (Long, 2026).
-3. **Complexity creep.** Champions, Evolutions, Heroes, Tower Troops, the Wild slot and ability buttons have all arrived since 2021. Supercell's own fixes, fewer slots and simpler abilities, confirm the problem, and the dominance of a few Evolutions for over a year suggests that more parts did not bring a wider meta (Supercell, 2026a, 2026f).
-4. **Reliance on events and the fear of missing out.** Many rewards are tied to a time window. In October 2026, for example, the new Electro Giant Evolution is free only through an Album Event that ends on 2 November (Supercell, 2026h), and the daily chests need four wins every day. Catch-up rewards for missed days are still in testing and worth less than the daily ones (Supercell, n.d.-d, "Daily Battle Rewards"). In our reading, this rewards daily presence more than skill, which sits poorly with the course's call to respect players' time (Gibson, n.d., "The Layered Tetrad").
-5. **Accessibility gaps.** No accessibility features are declared on the App Store (Supercell, n.d.-b), forbidden ground seems to be shown by colour alone, and placement demands fine, fast finger control.
-6. **Almost no narrative.** The characters have more personality in advertising than in the game. This is partly a deliberate choice, but the course notes that narrative grabs attention more easily than mechanics (Gibson, n.d., "Design Goals"), so the game gives up a hook for players who are not already drawn to competition.
+**Pay-to-progress pressure and level gaps.** As Section 8 showed, levels are power on an uncapped ladder that ignores them in matchmaking, and Gems can buy upgrades. Supercell itself acknowledged "concerns about the fairness" of a second Evolution slot in 2024 (Supercell, 2024). It gave the slot only to King Tower Level 15 players and noted that 22% of battles were between Level 14 and Level 15 players, so a player with one Evolution could meet one with two.
+
+**Moving goalposts and lost trust.** The level cap rose to 15 in 2023 and to 16 in 2025, Elite Wild Cards came and went within two and a half years, and Hero unlocks went from random to chosen within four months of launch (Supercell, 2023b, 2025c, 2026f). The 2023 cuts to 2v2 rewards and higher Pass prices had already caused a backlash (Rees, 2023), and in July 2026 Supercell lowered the Ranked requirement only after complaints that it had been rising by 500 Trophies a month (Supercell, 2026i). At Gamescom 2026, Supercell's team said Heroes "quickly turned into villains" with players, and that removing the Season Shop without warning taught it never to surprise the community (Chapple, 2026). Trust, they added, is easy to break and slow to rebuild (Long, 2026).
+
+**Complexity creep.** Champions, Evolutions, Heroes, Tower Troops, the Wild slot and ability buttons have all arrived since 2021. Supercell's own fixes, fewer slots and simpler abilities, confirm the problem, and the dominance of a few Evolutions for over a year suggests that more parts did not bring a wider meta (Supercell, 2026a, 2026f).
+
+**Reliance on events and the fear of missing out.** Many rewards are tied to a time window. In October 2026, for example, the new Electro Giant Evolution is free only through an Album Event that ends on 2 November (Supercell, 2026h), and the daily chests need four wins every day. Catch-up rewards for missed days are still in testing and worth less than the daily ones (Supercell, n.d.-d, "Daily Battle Rewards"). In our reading, this rewards daily presence more than skill, which sits poorly with the course's call to respect players' time (Gibson, n.d., "The Layered Tetrad").
+
+**Accessibility gaps.** No accessibility features are declared on the App Store (Supercell, n.d.-b), forbidden ground seems to be shown by colour alone, and placement demands fine, fast finger control.
+
+**Almost no narrative.** The characters have more personality in advertising than in the game. This is partly a deliberate choice, but the course notes that narrative grabs attention more easily than mechanics (Gibson, n.d., "Design Goals"), so the game gives up a hook for players who are not already drawn to competition.
 
 ### 10.3 Possible improvements
 

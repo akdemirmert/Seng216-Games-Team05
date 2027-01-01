@@ -516,12 +516,17 @@ The course's Agile values apply: iterate on a simple prototype rather than wait 
 
 ### 8.1 Weaknesses of the tutorial prototype
 
-1. **No difficulty ramp.** Single-player balance asks for a difficulty appropriate to the player; here it never changes, so practised players are likely to drift out of flow.
-2. **Little feedback.** No sound, particles or animation: the game lacks the instant, "juicy" feedback the course asks of puzzles (Gibson, n.d., "Puzzles"), and misses show only as disappearances.
-3. **No start or game-over state.** Apples fall two seconds after loading, with no direct guidance (Gibson, n.d., "Guiding the Player").
-4. **Abrupt reset.** The third miss reloads the scene at once; the run's score is lost unless it became the high score.
-5. **Few interesting decisions.** One strategy is close to optimal, and nothing trades risk against reward.
-6. **Technical fragility.** String look-ups, aspect-dependent edges, mouse-only input and a Web high score that may not be saved.
+**No difficulty ramp.** Single-player balance asks for a difficulty appropriate to the player; here it never changes, so practised players are likely to drift out of flow.
+
+**Little feedback.** No sound, particles or animation: the game lacks the instant, "juicy" feedback the course asks of puzzles (Gibson, n.d., "Puzzles"), and misses show only as disappearances.
+
+**No start or game-over state.** Apples fall two seconds after loading, with no direct guidance (Gibson, n.d., "Guiding the Player").
+
+**Abrupt reset.** The third miss reloads the scene at once; the run's score is lost unless it became the high score.
+
+**Few interesting decisions.** One strategy is close to optimal, and nothing trades risk against reward.
+
+**Technical fragility.** String look-ups, aspect-dependent edges, mouse-only input and a Web high score that may not be saved.
 
 ### 8.2 Prioritised improvements
 

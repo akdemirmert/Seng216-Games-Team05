@@ -13,36 +13,45 @@ levels, game state management.
 ---------------------------------------------------------------------------------------------
 ## 1. Game rules
 
-* **Turn order**: teams alternate (player, enemy, player, ...). Inside a team the alive
-  fortresses take turns in rotation, so a 1v3 battle is player → enemy A → player → enemy B ...
-* **Aiming (mouse)**: press the left button anywhere on the battlefield, drag back like a
-  slingshot, release to fire. Drag direction = launch direction (reversed), drag length = power.
-  A dotted preview shows the first ~1 s of the arc (gravity only — wind is the player's job).
-  Right click / Esc cancels a drag. Keyboard: ←/→ angle, ↑/↓ power, Space/Enter fire, 1–4 weapon.
-* **Mid-air activation**: some weapons react to a left click while flying (bomb detonates,
-  drone blows up, lightning strikes, meteor/void open early, Heimdall's horn blows, the bats are
-  released, the UFO stops to hover, the clocks melt time). The Soldier's drone also follows the
-  mouse cursor while it flies. Blood Cloak and Space Warp are cast on yourself: one click, no aim.
-* **Wind**: a new horizontal wind (acceleration, m/s²) each turn; each weapon has a wind factor.
-* **Cooldowns**: slot 1 has none (except Lucky Guy, whose dice in slot 1 cool down and whose cards in slot 2 do not); other slots have 1–4 turns (counted on the owner's turns). When the selected weapon is cooling down, the first ready one is selected (bots too); a silence always leaves the first weapon that never cools down.
-* **Defeat** of a fortress: only when its Commander dies (HP 0, crushed, burned, or falls into the
-  sea). A ruined fortress does not lose by itself — it just leaves the commander exposed. A defeated
-  fortress collapses (remaining blocks crumble).
-* **Who starts**: in the campaign the player throws first; in a duel a coin toss decides, and a
-  rematch lets the other side start.
-* **Victory**: the last team with an undefeated fortress wins.
-* **Protected commanders**: every commander stands inside a walled, roofed chamber of his
-  fortress and throws from above its roof. Every intact block between a blast and a commander
-  lets only 40 % of the blast through (`Explosion.Cover`), so a fortress must be opened up
-  (or pierced, or struck from above) before its commander can be killed. Fortresses are built
-  to survive several hits: sturdy blocks, thick lower pillars, interlocking courses.
-* **Class identity**: a fortress and its commander show their class at a glance — Soldier:
-  granite, iron and oak, crenellations, banners; Wizard: rune-carved slate, violet glass,
-  pointed roofs, floating crystals; God: white marble and gold, columns, golden roofs. The Vampire,
-  Alien, Dalí, Lich, Lucky Guy and Candidate bring their own skins, decorations and commanders (`ClassLooks`); the Lich's
-  is a necropolis of rune-glowing basalt, obsidian spires, soulfire braziers and tombstones, the Lucky Guy's a
-  casino of green baize, mahogany and brass with neon suit signs, marquee bulbs, giant dice and chip stacks.
-  Physics is identical across skins; the team colour appears only on flags and small accents.
+**Turn order**: teams alternate (player, enemy, player, ...). Inside a team the alive
+fortresses take turns in rotation, so a 1v3 battle is player → enemy A → player → enemy B ...
+
+**Aiming (mouse)**: press the left button anywhere on the battlefield, drag back like a
+slingshot, release to fire. Drag direction = launch direction (reversed), drag length = power.
+A dotted preview shows the first ~1 s of the arc (gravity only — wind is the player's job).
+Right click / Esc cancels a drag. Keyboard: ←/→ angle, ↑/↓ power, Space/Enter fire, 1–4 weapon.
+
+**Mid-air activation**: some weapons react to a left click while flying (bomb detonates,
+drone blows up, lightning strikes, meteor/void open early, Heimdall's horn blows, the bats are
+released, the UFO stops to hover, the clocks melt time). The Soldier's drone also follows the
+mouse cursor while it flies. Blood Cloak and Space Warp are cast on yourself: one click, no aim.
+
+**Wind**: a new horizontal wind (acceleration, m/s²) each turn; each weapon has a wind factor.
+
+**Cooldowns**: slot 1 has none (except Lucky Guy, whose dice in slot 1 cool down and whose cards in slot 2 do not); other slots have 1–4 turns (counted on the owner's turns). When the selected weapon is cooling down, the first ready one is selected (bots too); a silence always leaves the first weapon that never cools down.
+
+**Defeat** of a fortress: only when its Commander dies (HP 0, crushed, burned, or falls into the
+sea). A ruined fortress does not lose by itself — it just leaves the commander exposed. A defeated
+fortress collapses (remaining blocks crumble).
+
+**Who starts**: in the campaign the player throws first; in a duel a coin toss decides, and a
+rematch lets the other side start.
+
+**Victory**: the last team with an undefeated fortress wins.
+
+**Protected commanders**: every commander stands inside a walled, roofed chamber of his
+fortress and throws from above its roof. Every intact block between a blast and a commander
+lets only 40 % of the blast through (`Explosion.Cover`), so a fortress must be opened up
+(or pierced, or struck from above) before its commander can be killed. Fortresses are built
+to survive several hits: sturdy blocks, thick lower pillars, interlocking courses.
+
+**Class identity**: a fortress and its commander show their class at a glance — Soldier:
+granite, iron and oak, crenellations, banners; Wizard: rune-carved slate, violet glass,
+pointed roofs, floating crystals; God: white marble and gold, columns, golden roofs. The Vampire,
+Alien, Dalí, Lich, Lucky Guy and Candidate bring their own skins, decorations and commanders (`ClassLooks`); the Lich's
+is a necropolis of rune-glowing basalt, obsidian spires, soulfire braziers and tombstones, the Lucky Guy's a
+casino of green baize, mahogany and brass with neon suit signs, marquee bulbs, giant dice and chip stacks.
+Physics is identical across skins; the team colour appears only on flags and small accents.
 
 ## 2. Classes and weapons (WeaponId order is fixed)
 
@@ -102,16 +111,14 @@ any arena, day or night, wind on/off.
 ---------------------------------------------------------------------------------------------
 ## 4. World conventions
 
-* Gameplay plane z = 0. +x = right. Player / Player 1 on the left, facing +1.
-* `World.Gravity` = 14 m/s² (Physics.gravity set at boot). Fixed step 1/60 s.
-* Island tops are at y = 0 or higher; sea surface `World.WaterY` = -5; anything below
-  `World.KillY` = -7 is lost (blocks count as destroyed, commanders die, projectiles end).
-* Blocks: depth (z) `World.BlockDepth` = 1.6 m. Rigidbodies of blocks and commanders are
-  constrained to the plane (freeze position Z, rotation X and Y). Debris is free 3D.
-* Layers (`Layers` class): Ground 8, Block 9, Projectile 10, Debris 11, Commander 12, Effect 13,
-  IconStage 14. Projectile↔Projectile, Projectile↔Debris, Debris↔Debris, Debris↔Commander and
-  everything↔Effect do **not** collide (set at boot).
-* Projectiles never collide with their own team's blocks and commanders.
+Gameplay plane z = 0. +x = right. Player / Player 1 on the left, facing +1. `World.Gravity` = 14 m/s²
+(Physics.gravity set at boot). Fixed step 1/60 s. Island tops are at y = 0 or higher; sea surface `World.WaterY` =
+-5; anything below `World.KillY` = -7 is lost (blocks count as destroyed, commanders die, projectiles end). Blocks:
+depth (z) `World.BlockDepth` = 1.6 m. Rigidbodies of blocks and commanders are constrained to the plane (freeze
+position Z, rotation X and Y). Debris is free 3D. Layers (`Layers` class): Ground 8, Block 9, Projectile 10, Debris
+11, Commander 12, Effect 13, IconStage 14. Projectile↔Projectile, Projectile↔Debris, Debris↔Debris, Debris↔Commander
+and everything↔Effect do **not** collide (set at boot). Projectiles never collide with their own team's blocks and
+commanders.
 
 ## 5. Code map (Assets/Scripts)
 
@@ -129,13 +136,11 @@ any arena, day or night, wind on/off.
 | Editor | SiegeBuilder (project settings, fonts, base materials, GameAssets, scenes, Windows build), PhysicsProbe (fortress stability check) |
 
 ### Rules for all code
-* C# 9, Unity 6000.6 API: `Rigidbody.linearVelocity`, `linearDamping`, `PhysicsMaterial`,
-  `FindAnyObjectByType`, `FindObjectsByType<T>()`, `GetEntityId()`, TMP `textWrappingMode`.
-* Input **only** through `UnityEngine.InputSystem` (`Mouse.current`, `Keyboard.current`);
-  the legacy `Input` class throws in this project.
-* **Never `Shader.Find` at runtime.** Materials come from `Mats` (copies of base materials in
-  `GameAssets`), textures from `TexKit`, meshes from `MeshKit` / `ModelKit`.
-* Visual-only parts must have **no colliders** (use `ModelKit.Part`, which strips them).
-* Anything that must finish before the turn ends adds a `TurnActor` component and removes it
-  (or destroys its GameObject) when done. The turn also has a hard timeout.
-* No namespaces (textbook style). Keep classes small; no speculative abstractions.
+C# 9, Unity 6000.6 API: `Rigidbody.linearVelocity`, `linearDamping`, `PhysicsMaterial`, `FindAnyObjectByType`,
+`FindObjectsByType<T>()`, `GetEntityId()`, TMP `textWrappingMode`. Input **only** through `UnityEngine.InputSystem`
+(`Mouse.current`, `Keyboard.current`); the legacy `Input` class throws in this project. **Never `Shader.Find` at
+runtime.** Materials come from `Mats` (copies of base materials in `GameAssets`), textures from `TexKit`, meshes
+from `MeshKit` / `ModelKit`. Visual-only parts must have **no colliders** (use `ModelKit.Part`, which strips them).
+Anything that must finish before the turn ends adds a `TurnActor` component and removes it (or destroys its
+GameObject) when done. The turn also has a hard timeout. No namespaces (textbook style). Keep classes small; no
+speculative abstractions.

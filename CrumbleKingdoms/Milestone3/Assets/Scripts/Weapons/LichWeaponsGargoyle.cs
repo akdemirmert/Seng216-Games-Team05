@@ -1,13 +1,13 @@
 using UnityEngine;
 
 // Gargoyle Dive: the Lich throws a crouching stone gargoyle, tumbling like any statue.
-//  * Asleep (no click): it lands like a heavy stone (StoneShare of def.damage on what it hits) and crumbles.
-//  * On a click (or the bot's hint) it wakes: its eyes light up green, its wings snap open for a moment and fold
-//    back, and it dives straight down at DiveSpeed with extra gravity. In the dive it smashes through up to
-//    MaxBreakThroughs blocks while its pierce budget lasts (def.pierce, like a piercing weapon: wood costs 1, stone
-//    1.6) or when the block gives way: each takes def.damage and it keeps BreakThroughKeep of its speed. Where it
-//    finally stops it bursts in a small blast (def.radius, BlastShare of def.damage). A commander in its way takes
-//    def.damage and stops it. In the sea it just sinks.
+// Asleep (no click): it lands like a heavy stone (StoneShare of def.damage on what it hits) and crumbles.
+// On a click (or the bot's hint) it wakes: its eyes light up green, its wings snap open for a moment and fold
+// back, and it dives straight down at DiveSpeed with extra gravity. In the dive it smashes through up to
+// MaxBreakThroughs blocks while its pierce budget lasts (def.pierce, like a piercing weapon: wood costs 1, stone
+// 1.6) or when the block gives way: each takes def.damage and it keeps BreakThroughKeep of its speed. Where it
+// finally stops it bursts in a small blast (def.radius, BlastShare of def.damage). A commander in its way takes
+// def.damage and stops it. In the sea it just sinks.
 public class GargoyleDive : Projectile {
     const float Mass = 4f, Radius = 0.38f;
     const float StoneShare = 0.6f, BlastShare = 0.8f;

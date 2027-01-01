@@ -3,9 +3,9 @@ using UnityEngine.UI;
 
 // Screen-space hyperspace streaks (radial lines that stretch outwards) and a colour flood, drawn on their own
 // canvas above the menu. Three users:
-//   - SpaceBackdrop.SetBase: a gentle streak level that follows how fast the camera is flying
-//   - Pulse: a short burst when a menu page changes
-//   - SetFlood + Block: the dive into a planet (the screen fills with the atmosphere colour, clicks are blocked)
+// SpaceBackdrop.SetBase: a gentle streak level that follows how fast the camera is flying
+// Pulse: a short burst when a menu page changes
+// SetFlood + Block: the dive into a planet (the screen fills with the atmosphere colour, clicks are blocked)
 // Created lazily, and only when something actually needs it.
 public class WarpOverlay : MonoBehaviour {
     const int Lines = 80;

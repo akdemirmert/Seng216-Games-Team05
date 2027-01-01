@@ -70,28 +70,37 @@ The scripts also compile in **Unity 2022.3 LTS**, the version the book's author 
 
 ## 1. Install Unity
 
-1. Download **Unity Hub** from <https://unity.com/download> and sign in with a Unity ID. When the Hub asks for a licence, choose **Unity Personal** (free for individuals and organisations with up to US$200,000 in annual revenue and funding).
-2. Go to Hub > **Installs** > **Install Editor** and pick **Unity 6.3 LTS (6000.3.x)**.
-3. Modules (on the install dialog, or later through **Installs > Manage (gear icon) > Add modules**): **Microsoft Visual Studio Community** (optional), a script editor. **Web Build Support**, needed only for the Web build in step 15. Windows builds use the Mono scripting backend. Check that the module list shows Windows build support as installed. *Windows Build Support (IL2CPP)* is not needed.
+Download **Unity Hub** from <https://unity.com/download> and sign in with a Unity ID. When the Hub asks for a licence, choose **Unity Personal** (free for individuals and organisations with up to US$200,000 in annual revenue and funding).
+
+Go to Hub > **Installs** > **Install Editor** and pick **Unity 6.3 LTS (6000.3.x)**.
+
+Modules (on the install dialog, or later through **Installs > Manage (gear icon) > Add modules**): **Microsoft Visual Studio Community** (optional), a script editor. **Web Build Support**, needed only for the Web build in step 15. Windows builds use the Mono scripting backend. Check that the module list shows Windows build support as installed. *Windows Build Support (IL2CPP)* is not needed.
 
 ## 2. Create the project and add the scripts
 
-1. Hub > **Projects** > **New project**.
-2. Editor version: **6000.3.x**. Template: **Universal 3D**. Click **Download template** if the Hub asks.
-3. Project name: **Apple Picker**. The book suggests adding your own name, e.g. "Apple Picker - Your Name". Choose a location, then click **Create project**.
-4. In File Explorer, copy this folder's **`Assets/__Scripts`** folder into the new project's `Assets` folder. Unity imports and compiles the scripts, and the Console should show **no red errors**.
-5. Leave **Edit > Project Settings > Player > Other Settings > Active Input Handling** as it is. `Basket.cs` works with all three options: *Input Manager (Old)*, *Input System Package (New)* (the Unity 6 default) and *Both*.
+Hub > **Projects** > **New project**.
+
+Editor version: **6000.3.x**. Template: **Universal 3D**. Click **Download template** if the Hub asks.
+
+Project name: **Apple Picker**. The book suggests adding your own name, e.g. "Apple Picker - Your Name". Choose a location, then click **Create project**.
+
+In File Explorer, copy this folder's **`Assets/__Scripts`** folder into the new project's `Assets` folder. Unity imports and compiles the scripts, and the Console should show **no red errors**.
+
+Leave **Edit > Project Settings > Player > Other Settings > Active Input Handling** as it is. `Basket.cs` works with all three options: *Input Manager (Old)*, *Input System Package (New)* (the Unity 6 default) and *Both*.
 
 ## 3. Folders and scene
 
-1. In the Project window, create the folders **`Assets/_Materials`** and **`Assets/_Prefabs`** (right-click > Create > Folder). `Assets/__Scripts` is already there. The underscores sort the folders to the top. This is our naming convention, and it matches the folders used in the book's later chapters.
-2. Open `Assets/Scenes/SampleScene` and rename it to **`__Scene_0`** (two underscores, as in the book's Appendix A). The name must match `SceneManager.LoadScene("__Scene_0")` in `ApplePicker.cs` exactly.
-3. Save with **Ctrl+S**. Save often from here on.
+In the Project window, create the folders **`Assets/_Materials`** and **`Assets/_Prefabs`** (right-click > Create > Folder). `Assets/__Scripts` is already there. The underscores sort the folders to the top. This is our naming convention, and it matches the folders used in the book's later chapters.
+
+Open `Assets/Scenes/SampleScene` and rename it to **`__Scene_0`** (two underscores, as in the book's Appendix A). The name must match `SceneManager.LoadScene("__Scene_0")` in `ApplePicker.cs` exactly.
+
+Save with **Ctrl+S**. Save often from here on.
 
 ## 4. Game view and Main Camera
 
-1. In the **Game** tab, open the aspect/resolution dropdown and choose **Full HD (1920x1080)**.
-2. Select **Main Camera** and set:
+In the **Game** tab, open the aspect/resolution dropdown and choose **Full HD (1920x1080)**.
+
+Select **Main Camera** and set:
 
 | Setting | Value |
 |---|---|
@@ -105,7 +114,7 @@ The scripts also compile in **Unity 2022.3 LTS**, the version the book's author 
 
 With an orthographic size of 16, the camera shows y from -16 to +16. At 16:9 it shows x from about -28.4 to +28.4.
 
-3. Leave the **Directional Light** as it is. The template's **Global Volume** (if your scene has one) adds tonemapping and vignette. You can untick it for flat, textbook-like colours. This is optional.
+Leave the **Directional Light** as it is. The template's **Global Volume** (if your scene has one) adds tonemapping and vignette. You can untick it for flat, textbook-like colours. This is optional.
 
 ## 5. Materials
 
@@ -124,30 +133,37 @@ To apply a material, drag it from the Project window onto the object in the Hier
 
 ### 6.1 AppleTree (stays in the scene)
 
-1. **GameObject > Create Empty**. Name it **AppleTree** and set Position **(0, 10, 0)**, Rotation (0, 0, 0), Scale **(2, 2, 2)**.
-2. Right-click **AppleTree** in the Hierarchy > **3D Object > Cylinder**. This creates the cylinder as a child. Name it **Trunk** and set local Position **(0, 0, 0)**, Rotation (0, 0, 0), Scale **(1, 1, 1)**. Material: **Mat_Wood**. Keep its Capsule Collider.
-3. Right-click **AppleTree** > **3D Object > Sphere**. Name it **Leaves** and set local Position **(0, 0.75, 0)**, Rotation (0, 0, 0), Scale **(3, 2, 3)**. Material: **Mat_Leaves**. Keep its Sphere Collider.
-4. Select **AppleTree** and choose **Add Component > Rigidbody**. Set **Use Gravity: off** and **Is Kinematic: on**. The script moves the tree through `transform.position`, and a kinematic Rigidbody tells the physics engine that these colliders move.
+**GameObject > Create Empty**. Name it **AppleTree** and set Position **(0, 10, 0)**, Rotation (0, 0, 0), Scale **(2, 2, 2)**.
+
+Right-click **AppleTree** in the Hierarchy > **3D Object > Cylinder**. This creates the cylinder as a child. Name it **Trunk** and set local Position **(0, 0, 0)**, Rotation (0, 0, 0), Scale **(1, 1, 1)**. Material: **Mat_Wood**. Keep its Capsule Collider.
+
+Right-click **AppleTree** > **3D Object > Sphere**. Name it **Leaves** and set local Position **(0, 0.75, 0)**, Rotation (0, 0, 0), Scale **(3, 2, 3)**. Material: **Mat_Leaves**. Keep its Sphere Collider.
+
+Select **AppleTree** and choose **Add Component > Rigidbody**. Set **Use Gravity: off** and **Is Kinematic: on**. The script moves the tree through `transform.position`, and a kinematic Rigidbody tells the physics engine that these colliders move.
 
 The parent's scale of 2 doubles everything. In world units the trunk is 4 tall (y 8 to 12), and the leaves are 6 wide and 4 tall, centred at y 11.5.
 
 ### 6.2 Apple (becomes a prefab)
 
-1. **GameObject > 3D Object > Sphere**. Name it **Apple** and set Position (0, 0, 0), Scale **(1, 1, 1)**. Material: **Mat_Apple**. Keep its Sphere Collider.
-2. **Add Component > Rigidbody** and keep the defaults: Mass 1, **Use Gravity: on**, **Is Kinematic: off**. The apple must be non-kinematic. Unity only sends `OnCollisionEnter` to the basket when one of the two colliders has a non-kinematic Rigidbody.
+**GameObject > 3D Object > Sphere**. Name it **Apple** and set Position (0, 0, 0), Scale **(1, 1, 1)**. Material: **Mat_Apple**. Keep its Sphere Collider.
+
+**Add Component > Rigidbody** and keep the defaults: Mass 1, **Use Gravity: on**, **Is Kinematic: off**. The apple must be non-kinematic. Unity only sends `OnCollisionEnter` to the basket when one of the two colliders has a non-kinematic Rigidbody.
 
 ### 6.3 Basket (becomes a prefab)
 
-1. **GameObject > 3D Object > Cube**. Name it **Basket** and set Position (0, 0, 0), Scale **(4, 1, 4)**. Material: **Mat_Basket**. Keep its Box Collider.
-2. **Add Component > Rigidbody**. Set **Use Gravity: off** and **Is Kinematic: on**. The script moves the basket, not physics.
+**GameObject > 3D Object > Cube**. Name it **Basket** and set Position (0, 0, 0), Scale **(4, 1, 4)**. Material: **Mat_Basket**. Keep its Box Collider.
+
+**Add Component > Rigidbody**. Set **Use Gravity: off** and **Is Kinematic: on**. The script moves the basket, not physics.
 
 ## 7. Tag and physics layers
 
-1. Go to **Edit > Project Settings > Tags and Layers**. **Tags**: click **+**, type **`Apple`** (capital A, exactly this spelling), and click Save. `ApplePicker.cs` calls `FindGameObjectsWithTag("Apple")`, which throws a `UnityException` if the tag does not exist. **Layers**: type **AppleTree**, **Apple** and **Basket** into three empty **User Layer** slots. The book's projects use slots 8, 9 and 10. The slot number does not matter, because no script uses it.
-2. Assign the tag and layers in the Inspector: **AppleTree**: set Layer to **AppleTree**, then answer **Yes, change children**. **Apple**: set Tag to **Apple** and Layer to **Apple**. **Basket**: set Layer to **Basket** (no tag).
-3. Go to **Edit > Project Settings > Physics > Settings > Shared > Layer Collision Matrix** and **untick** these two pairs: **AppleTree x Apple** and **Apple x Apple**.
+Go to **Edit > Project Settings > Tags and Layers**. **Tags**: click **+**, type **`Apple`** (capital A, exactly this spelling), and click Save. `ApplePicker.cs` calls `FindGameObjectsWithTag("Apple")`, which throws a `UnityException` if the tag does not exist. **Layers**: type **AppleTree**, **Apple** and **Basket** into three empty **User Layer** slots. The book's projects use slots 8, 9 and 10. The slot number does not matter, because no script uses it.
 
-   Leave every other box ticked, especially **Apple x Basket**, or nothing can be caught.
+Assign the tag and layers in the Inspector: **AppleTree**: set Layer to **AppleTree**, then answer **Yes, change children**. **Apple**: set Tag to **Apple** and Layer to **Apple**. **Basket**: set Layer to **Basket** (no tag).
+
+Go to **Edit > Project Settings > Physics > Settings > Shared > Layer Collision Matrix** and **untick** these two pairs: **AppleTree x Apple** and **Apple x Apple**.
+
+Leave every other box ticked, especially **Apple x Basket**, or nothing can be caught.
 
 Why this matters: each apple spawns at the tree's centre, inside the Trunk and Leaves colliders. Without these two unticked pairs, the tree's colliders would push new apples out sideways, and falling apples would bounce off each other.
 
@@ -165,10 +181,13 @@ Drag each script from `Assets/__Scripts` onto its object, or use **Add Component
 
 ## 9. Prefabs and Inspector fields
 
-1. Drag **Apple** from the Hierarchy into `Assets/_Prefabs`, then delete Apple from the Hierarchy.
-2. Drag **Basket** into `Assets/_Prefabs`, then delete Basket from the Hierarchy. `ApplePicker` creates the baskets when the game starts.
-3. *Optional, as in the book:* drag **AppleTree** into `Assets/_Prefabs` too, and **keep it in the scene**. Values you then change on the scene copy show as overrides (bold labels). **Overrides > Apply All** copies them into the prefab.
-4. Fill in the Inspector fields. Do this outside Play mode, because changes made during Play are lost when you stop.
+Drag **Apple** from the Hierarchy into `Assets/_Prefabs`, then delete Apple from the Hierarchy.
+
+Drag **Basket** into `Assets/_Prefabs`, then delete Basket from the Hierarchy. `ApplePicker` creates the baskets when the game starts.
+
+*Optional, as in the book:* drag **AppleTree** into `Assets/_Prefabs` too, and **keep it in the scene**. Values you then change on the scene copy show as overrides (bold labels). **Overrides > Apply All** copies them into the prefab.
+
+Fill in the Inspector fields. Do this outside Play mode, because changes made during Play are lost when you stop.
 
 | Object > Script | Field | Value |
 |---|---|---|
@@ -179,11 +198,15 @@ Drag each script from `Assets/__Scripts` onto its object, or use **Add Component
 
 ## 10. UI: score and high score (TextMeshPro)
 
-1. Choose **GameObject > UI > Text - TextMeshPro**. Depending on your 6.x version, the menu may read *UI (Canvas)* and the item *TextMesh Pro - Text*. Unity adds a **Canvas** and an **EventSystem**.
-2. The first time, the **TMP Importer** window appears. Click **Import TMP Essentials** and close the window. If you missed it, use **Window > TextMeshPro > Import TMP Essential Resources**.
-3. Rename the text object **`ScoreCounter`**, spelled exactly like this, because `Basket.cs` finds it with `GameObject.Find("ScoreCounter")`. Then **Add Component > ScoreCounter** on the same object. The script reads the text component next to it.
-4. Right-click **Canvas** > **UI > Text - TextMeshPro** again and rename the new object **`HighScore`**. Then **Add Component > HighScore** on the same object.
-5. Set both texts as follows:
+Choose **GameObject > UI > Text - TextMeshPro**. Depending on your 6.x version, the menu may read *UI (Canvas)* and the item *TextMesh Pro - Text*. Unity adds a **Canvas** and an **EventSystem**.
+
+The first time, the **TMP Importer** window appears. Click **Import TMP Essentials** and close the window. If you missed it, use **Window > TextMeshPro > Import TMP Essential Resources**.
+
+Rename the text object **`ScoreCounter`**, spelled exactly like this, because `Basket.cs` finds it with `GameObject.Find("ScoreCounter")`. Then **Add Component > ScoreCounter** on the same object. The script reads the text component next to it.
+
+Right-click **Canvas** > **UI > Text - TextMeshPro** again and rename the new object **`HighScore`**. Then **Add Component > HighScore** on the same object.
+
+Set both texts as follows:
 
 | Setting | ScoreCounter (top-right) | HighScore (top-centre) |
 |---|---|---|
@@ -266,18 +289,25 @@ name **`"__Scene_0"`** (`ApplePicker.AppleMissed`); the object name **`"ScoreCou
 
 ### Windows
 
-1. Open **File > Build Profiles** and select **Windows** under Platforms. If it is not active, click **Switch Platform**.
-2. Check that **Scene List** has `__Scene_0` ticked.
-3. Optional: under **Player Settings**, set the Company Name and Product Name. A Windows build stores PlayerPrefs in the registry under these names.
-4. Click **Build** and choose an empty folder outside `Assets`, such as `Builds/Windows`. Alternatively, click **Build and Run**.
-5. Run the `.exe` named after the Product Name (`Apple Picker.exe` if you kept the project name "Apple Picker"). Keep it together with the matching `<name>_Data` folder, `UnityPlayer.dll` and the other files, and zip the whole folder to share it. The high score is saved when the game quits.
+Open **File > Build Profiles** and select **Windows** under Platforms. If it is not active, click **Switch Platform**.
+
+Check that **Scene List** has `__Scene_0` ticked.
+
+Optional: under **Player Settings**, set the Company Name and Product Name. A Windows build stores PlayerPrefs in the registry under these names.
+
+Click **Build** and choose an empty folder outside `Assets`, such as `Builds/Windows`. Alternatively, click **Build and Run**.
+
+Run the `.exe` named after the Product Name (`Apple Picker.exe` if you kept the project name "Apple Picker"). Keep it together with the matching `<name>_Data` folder, `UnityPlayer.dll` and the other files, and zip the whole folder to share it. The high score is saved when the game quits.
 
 ### Web (optional)
 
-1. Install **Web Build Support** (Hub > Installs > Manage > Add modules).
-2. Open **File > Build Profiles**, select **Web**, and click **Switch Platform**.
-3. Apply the book's Appendix A settings under **Player Settings**: Resolution and Presentation: **Default Canvas Width 1280**, **Height 720**, **Run In Background off**. Publishing Settings: **Compression Format: Disabled**. A plain static web host can then serve the build without special server headers.
-4. Click **Build and Run**. Unity serves the build locally and opens a browser. Alternatively, **Build** into `Builds/Web` and serve that folder with `python -m http.server`. Opening `index.html` straight from disk does not work.
+Install **Web Build Support** (Hub > Installs > Manage > Add modules).
+
+Open **File > Build Profiles**, select **Web**, and click **Switch Platform**.
+
+Apply the book's Appendix A settings under **Player Settings**: Resolution and Presentation: **Default Canvas Width 1280**, **Height 720**, **Run In Background off**. Publishing Settings: **Compression Format: Disabled**. A plain static web host can then serve the build without special server headers.
+
+Click **Build and Run**. Unity serves the build locally and opens a browser. Alternatively, **Build** into `Builds/Web` and serve that folder with `python -m http.server`. Opening `index.html` straight from disk does not work.
 
 Caveat: a Web build stores PlayerPrefs in the browser (IndexedDB). Unity normally saves PlayerPrefs when the game quits, but the Web platform does not support `OnApplicationQuit`, and these scripts (like the book's) never call `PlayerPrefs.Save()`. A Web build may therefore forget the high score when the tab closes. Adding `PlayerPrefs.Save();` at the end of the `SCORE` setter in `HighScore.cs` would fix it. That line is left out to stay with the book's code.
 

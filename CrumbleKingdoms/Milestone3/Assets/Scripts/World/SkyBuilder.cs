@@ -2,11 +2,11 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 // The sky and the distant world behind the battlefield.
-// - "At infinity", on a SkyAnchor that follows the camera (so they never show an edge or a parallax error):
-//   the gradient sky, the sun or the moon with its glow, stars, aurora curtains and the falling snow.
-// - Fixed in the world, so they slide past with real parallax: three ridges of distant land fading into the
-//   haze, a wall of haze where the sea meets the sky, drifting clouds and each theme's landmark: Bifrost and
-//   floating rocks over Asgard, a smoking volcano and drifting embers, icebergs, desert dunes and mesas.
+// "At infinity", on a SkyAnchor that follows the camera (so they never show an edge or a parallax error):
+// the gradient sky, the sun or the moon with its glow, stars, aurora curtains and the falling snow.
+// Fixed in the world, so they slide past with real parallax: three ridges of distant land fading into the
+// haze, a wall of haze where the sea meets the sky, drifting clouds and each theme's landmark: Bifrost and
+// floating rocks over Asgard, a smoking volcano and drifting embers, icebergs, desert dunes and mesas.
 // Nothing here has a collider or casts a shadow. Depth layering, for a camera that can pull back to z = -110:
 // land and clouds stay within ~625 m of it (far ridge crest z <= 512), the sun, stars and aurora sit between
 // 630 and 700 m (behind every mountain), and the opaque sky quad closes everything at WorldTextures.SkyDistance.

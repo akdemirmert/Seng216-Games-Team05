@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // A deliberately simple bot:
-//   1. pick the enemy to shoot at (players first, then the nearest),
-//   2. pick a weapon (the biggest ready one half of the time, otherwise any ready one),
-//   3. work out the perfect throw at that enemy's commander (Ballistics.Solve),
-//   4. spoil it with random error: large on early levels, small on late ones (AIProfile), and a little
-//      smaller with every shot the bot fires in the same battle, so it "finds its range".
+// pick the enemy to shoot at (players first, then the nearest),
+// pick a weapon (the biggest ready one half of the time, otherwise any ready one),
+// work out the perfect throw at that enemy's commander (Ballistics.Solve),
+// spoil it with random error: large on early levels, small on late ones (AIProfile), and a little
+// smaller with every shot the bot fires in the same battle, so it "finds its range".
 public class BotShotController : MonoBehaviour {
     readonly Dictionary<Fortress, int> shotsFired = new Dictionary<Fortress, int>();
     AimVisuals visuals;

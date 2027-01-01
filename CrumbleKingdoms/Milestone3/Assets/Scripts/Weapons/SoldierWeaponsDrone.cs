@@ -5,10 +5,10 @@ using UnityEngine.InputSystem;
 // throw; SpinUpTime later its four rotors spin up and it flies itself for BatteryTime seconds, with no gravity and
 // no wind. It heads for a goal at CruiseSpeed and changes its velocity by at most Accel per second, so it curves
 // and banks like a drone; a hard throw keeps its extra speed while the goal is far ahead and loses it gradually.
-//  * Human pilot: the goal is the mouse cursor on the battle plane (the drone slows down and hovers on it). Until
-//    the mouse is moved the drone flies straight on in the direction it was thrown. A click blows it up.
-//  * Bot: the goal is the point the bot aimed at (the enemy commander), reached along a path over the top of his
-//    fortress: to a point at a safe height in front of it, on to the point above the target, then a dive onto it.
+// Human pilot: the goal is the mouse cursor on the battle plane (the drone slows down and hovers on it). Until
+// the mouse is moved the drone flies straight on in the direction it was thrown. A click blows it up.
+// Bot: the goal is the point the bot aimed at (the enemy commander), reached along a path over the top of his
+// fortress: to a point at a safe height in front of it, on to the point above the target, then a dive onto it.
 // It explodes on its first contact with anything that is not its own team (blocks, commanders, the ground). When
 // the battery is flat it powers down: gravity returns, the rotors wind down and it tumbles down trailing smoke, to
 // blow up where it lands. In the sea it splashes and fizzles out. Its red light blinks faster as the battery

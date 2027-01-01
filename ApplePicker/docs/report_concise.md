@@ -190,9 +190,11 @@ The course slides describe two readings of MDA (Gibson, n.d., "Game Analysis Fra
 
 **Player's reading: mechanics → dynamics → aesthetics.** Followed from the rules outward, three chains explain most of the game's problems.
 
-1. **Levels against Challenge.** Uncapped levels, Trophy-only matchmaking and upgrades bought with Gems produce matches between unequal decks, so some losses feel unwinnable and Challenge turns into frustration.
-2. **Deadlines against Submission.** Daily win rewards and time-limited events produce a daily log-in habit, so a pastime starts to feel like an obligation.
-3. **Card forms against Sensation and Expression.** Each new form adds abilities, buttons and visual states, a few dominant combinations follow, and the screen gets busier while decks grow more alike.
+**Levels against Challenge.** Uncapped levels, Trophy-only matchmaking and upgrades bought with Gems produce matches between unequal decks, so some losses feel unwinnable and Challenge turns into frustration.
+
+**Deadlines against Submission.** Daily win rewards and time-limited events produce a daily log-in habit, so a pastime starts to feel like an obligation.
+
+**Card forms against Sensation and Expression.** Each new form adds abilities, buttons and visual states, a few dominant combinations follow, and the screen gets busier while decks grow more alike.
 
 ## 3.6 Critical evaluation
 

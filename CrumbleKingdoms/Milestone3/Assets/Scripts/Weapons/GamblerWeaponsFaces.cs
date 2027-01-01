@@ -6,19 +6,19 @@ using UnityEngine;
 // announced the card and calls these with the Deck's aimed velocity (gravity 0.6, wind 0.3). Every damage, blast radius
 // and pierce budget here is multiplied by the Gambler's lucky streak (GamblerLuck.Damage, GamblerLuck.Radius), read once
 // when the card is thrown; the King's healing is not.
-//  * King, "the King's sword" (GamblerKing, GamblerKingSword): he heals himself and throws a sword, point first, along
-//    the aim. It pierces like a knife (budget 6: about four stone blocks; 35 a block, 50 to a commander) with sparks at
-//    every block, and stays stuck where it stops for a while before it fades away.
-//  * Ace, "the Ace falls" (GamblerAce, GamblerAceCard, GamblerAceBlade, GamblerAceRemains): a small ace spins along the
-//    aim. 22 m above the first thing of the other side it strikes (the ace finds its mark: above the commander of the
-//    enemy fortress it struck, or of one within SnapRange of where it struck the ground) a giant copy of it appears, hangs a moment with a gleam running along its
-//    lower edge, then drops straight down edge first like a guillotine blade: a narrow sweep that cuts through every
-//    block (40 a block, 35 to a commander) down to the commander or the ground and bursts there (radius 3, 30). The card is left standing in the rubble, sinks
-//    a little and turns edge-on out of sight. An ace lost at sea calls nothing.
-//  * Joker, "the Joker juggles" (GamblerJoker, GamblerJokerJester, GamblerJokerPin): a jester pops up in confetti by
-//    the throw point, tosses six bowling pins underhand along the aim, one every 0.22 s with a little scatter, bows and
-//    vanishes in confetti. Each pin tumbles end over end and bursts (radius 2.4, 32) on the first thing it touches; one
-//    that falls into the sea only splashes.
+// King, "the King's sword" (GamblerKing, GamblerKingSword): he heals himself and throws a sword, point first, along
+// the aim. It pierces like a knife (budget 6: about four stone blocks; 35 a block, 50 to a commander) with sparks at
+// every block, and stays stuck where it stops for a while before it fades away.
+// Ace, "the Ace falls" (GamblerAce, GamblerAceCard, GamblerAceBlade, GamblerAceRemains): a small ace spins along the
+// aim. 22 m above the first thing of the other side it strikes (the ace finds its mark: above the commander of the
+// enemy fortress it struck, or of one within SnapRange of where it struck the ground) a giant copy of it appears, hangs a moment with a gleam running along its
+// lower edge, then drops straight down edge first like a guillotine blade: a narrow sweep that cuts through every
+// block (40 a block, 35 to a commander) down to the commander or the ground and bursts there (radius 3, 30). The card is left standing in the rubble, sinks
+// a little and turns edge-on out of sight. An ace lost at sea calls nothing.
+// Joker, "the Joker juggles" (GamblerJoker, GamblerJokerJester, GamblerJokerPin): a jester pops up in confetti by
+// the throw point, tosses six bowling pins underhand along the aim, one every 0.22 s with a little scatter, bows and
+// vanishes in confetti. Each pin tumbles end over end and bursts (radius 2.4, 32) on the first thing it touches; one
+// that falls into the sea only splashes.
 // The turn waits for every part: the sword; the small ace and then the giant one until its blast; the jester and every pin.
 
 // ====================================================================== King
