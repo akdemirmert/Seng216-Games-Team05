@@ -1,6 +1,6 @@
 # SENG 216 – Group 5 Unity Projects
 
-Four textbook prototypes from Part III of *Introduction to Game Design, Prototyping, and Development* (J. G. Bond)
+Five textbook prototypes from Part III of *Introduction to Game Design, Prototyping, and Development* (J. G. Bond)
 and our own game, Crumble Kingdoms, each in its own folder as a separate Unity project:
 
 | Folder | Project | Unity |
@@ -9,6 +9,7 @@ and our own game, Crumble Kingdoms, each in its own folder as a separate Unity p
 | [`MissionDemolition/`](MissionDemolition) | Mission Demolition | 6000.6.9f1 |
 | [`SpaceSHMUP/`](SpaceSHMUP) | Space SHMUP (Chapters 31–32) | 6000.6.9f1 |
 | [`Prospector/`](Prospector) | Prospector Solitaire (Chapters 33–34) | 6000.6.9f1 |
+| [`DungeonDelver/`](DungeonDelver) | Dungeon Delver (Chapters 35–36) | 6000.6.9f1 |
 | [`CrumbleKingdoms/`](CrumbleKingdoms) | Crumble Kingdoms (our turn-based, physics-based castle destruction game) | 6000.6.9f1 |
 | [`CrumbleKingdoms/Milestone3/`](CrumbleKingdoms/Milestone3) | Crumble Kingdoms, the Milestone 3 version | 6000.6.9f1 |
 
