@@ -1,5 +1,7 @@
 # SENG 216 – Group 5 Unity Projects
 
+Mert AKDEMİR · Mehmet BELEN · Cem ÇİFTÇİ
+
 Five textbook prototypes from Part III of *Introduction to Game Design, Prototyping, and Development* (J. G. Bond)
 and our own game, Crumble Kingdoms, each in its own folder as a separate Unity project:
 
